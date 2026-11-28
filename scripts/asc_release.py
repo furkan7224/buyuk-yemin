@@ -17,12 +17,14 @@ WHATS_NEW = {
            "• Harekâtlar artık kuvvetine uygun: havacıya hava, denizciye deniz harekâtı. 8 yeni harekât (keşif uçuşu, üs savunması, hava savunma bastırma, mayın temizleme, deniz ablukası ve daha fazlası).\n"
            "• Doğru emir artık seçeneklerin uzunluğundan ya da etiketinden belli olmuyor; okuyup düşünerek karar ver.\n"
            "• Cumhurbaşkanlığı dengesi: ekonomiyi büyüten kararlar sonraki günlerde onaya yansır. Yeni Ekonomi masası ve 16 yeni devlet dosyası.\n"
+           "• Hikâye modu baştan yazıldı: Esir, Efsane Birlik, Köstebek ve Kriz Masası yepyeni olaylar, sürprizler ve sonlarla geldi. Sahnelerin ve kapakların hepsi yeni sinematik çizimlerle yenilendi.\n"
            "• Komuta zaferinin nasıl kazanılacağı artık rütbe ekranında yazıyor; dokununca Diplomasi'ye gider.\n"
            "• Küçük iyileştirmeler ve hata düzeltmeleri."),
     'en-US': ("An update shaped by player reviews:\n"
               "• Operations now match your branch: air missions for the air force, naval missions for the navy. 8 new operations (recon flight, air base defence, air-defence suppression, mine clearance, naval blockade and more).\n"
               "• The right order is no longer given away by option length or tags; read and think before you decide.\n"
               "• Presidency balance: decisions that grow the economy pay off in approval over the following days. New Economy desk and 16 new state files.\n"
+              "• Story mode rewritten from scratch: Captive, Legendary Company, The Mole and Crisis Room return with new plots, twists and endings. Every scene and cover has new cinematic art.\n"
               "• The rank screen now explains how to earn command victories; tap it to jump to Diplomacy.\n"
               "• Minor improvements and bug fixes."),
 }

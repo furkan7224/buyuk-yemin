@@ -1153,3 +1153,16 @@ button:focus-visible{outline:2px solid color-mix(in srgb,var(--acc) 80%,#fff);ou
 .nat41 .nat41-c{color:#e3b341;display:flex;flex:none}.nat41 b{display:block;color:#f3dfa6;font-size:14px}.nat41 small{display:block;color:var(--muted);font-size:11.5px;line-height:1.3;margin-top:2px}
 .nat41-b{flex:none;font-weight:800;color:#17120a;background:linear-gradient(90deg,#f3dfa6,#e3b341);border:0;padding:8px 10px;border-radius:9px;font-size:13px}
 .nat41-x{flex:none;background:none;border:0;color:var(--muted);font-size:20px;padding:0 2px}
+
+/* v52 · sinematik hikâye çizimleri */
+@keyframes kb52{0%{transform:scale(1.001) translate(0,0)}100%{transform:scale(1.045) translate(-1.2%,-.8%)}}
+@keyframes fi52{from{opacity:0;filter:brightness(.4)}to{opacity:1;filter:none}}
+.tart32{position:relative;border:1px solid rgba(255,255,255,.07);border-radius:14px;animation:fi52 .7s ease both}
+.tart32 svg{transform-origin:60% 50%;animation:kb52 18s ease-in-out infinite alternate}
+.tart32::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 -40px 50px -30px rgba(0,0,0,.55);pointer-events:none}
+.ti2-art svg{animation:kb52 22s ease-in-out infinite alternate;transform-origin:50% 60%}
+.tposter .tp-art svg,.ti2-art svg,.tpk-mini svg,.tpw-grid svg{border-radius:0!important}
+.tposter{box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--tc) 30%,transparent)}
+.tposter .tp-ov b.stencil{text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.tbody32 h3{letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.tart32 svg,.ti2-art svg{animation:none}}
