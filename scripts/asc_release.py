@@ -7,24 +7,24 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.5')
+VERSION = os.environ.get('VERSION', '1.1.7')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("• Canlı harekât: Mareşal ve devlet makamında tertibi ve desteği seç, harekâtı İHA görüntüsünden canlı izle, tim liderine telsizden duruma göre emir ver.\n"
-           "• Harekât haritası: Fethettiğin bölgeler artık haritada. Bölgeye dokun, güvenliğini, ticaretini ve halkını yönet.\n"
-           "• Dilediğin ülkeyle savaş: Müttefikin olsa bile ittifakı bozup harekât başlatabilirsin.\n"
-           "• Yüksek rütbelere uygun olaylar: Komutanlar artık er olaylarıyla uğraşmıyor.\n"
-           "• Günlük ödül, yeni askerlere özel Acemi Paketi ve mağazada Ücretsiz/Premium karşılaştırması.\n"
-           "• Başlık ekranı düzeltmesi, küçük iyileştirmeler ve hata düzeltmeleri."),
-    'en-US': ("• Live operations: as Marshal or in state office, choose formation and support, watch the operation live through the drone feed and give situational orders to the team leader by radio.\n"
-              "• Operations map: your conquered regions are now on a map. Tap a region to manage its security, trade and people.\n"
-              "• Go to war with anyone: break an alliance and launch an operation, even against an ally.\n"
-              "• Rank-appropriate events: commanders no longer deal with private-level events.\n"
-              "• Daily reward, a Recruit Pack for new players and a Free vs Premium comparison in the store.\n"
-              "• Title screen fix, minor improvements and bug fixes."),
+    'tr': ("Oyuncu yorumlarıyla gelen güncelleme:\n"
+           "• Harekâtlar artık kuvvetine uygun: havacıya hava, denizciye deniz harekâtı. 8 yeni harekât (keşif uçuşu, üs savunması, hava savunma bastırma, mayın temizleme, deniz ablukası ve daha fazlası).\n"
+           "• Doğru emir artık seçeneklerin uzunluğundan ya da etiketinden belli olmuyor; okuyup düşünerek karar ver.\n"
+           "• Cumhurbaşkanlığı dengesi: ekonomiyi büyüten kararlar sonraki günlerde onaya yansır. Yeni Ekonomi masası ve 16 yeni devlet dosyası.\n"
+           "• Komuta zaferinin nasıl kazanılacağı artık rütbe ekranında yazıyor; dokununca Diplomasi'ye gider.\n"
+           "• Küçük iyileştirmeler ve hata düzeltmeleri."),
+    'en-US': ("An update shaped by player reviews:\n"
+              "• Operations now match your branch: air missions for the air force, naval missions for the navy. 8 new operations (recon flight, air base defence, air-defence suppression, mine clearance, naval blockade and more).\n"
+              "• The right order is no longer given away by option length or tags; read and think before you decide.\n"
+              "• Presidency balance: decisions that grow the economy pay off in approval over the following days. New Economy desk and 16 new state files.\n"
+              "• The rank screen now explains how to earn command victories; tap it to jump to Diplomacy.\n"
+              "• Minor improvements and bug fixes."),
 }
 IAP_TEXT = {
     'altin_kucuk': {'ref': '50.000 TL Oyun Parasi',
