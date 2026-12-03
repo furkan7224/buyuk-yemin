@@ -350,6 +350,13 @@ def iapnew():
 
 
 def iapinfo():
+    try:
+        aa = call('GET', f'/v1/apps/{APP_ID}/appAvailabilityV2', ok=(200, 404))
+        if aa.get('data'):
+            ta = call('GET', f"/v2/appAvailabilities/{aa['data']['id']}/territoryAvailabilities?limit=200")['data']
+            on = [t for t in ta if t['attributes'].get('available')]
+            log('UYGULAMA_ULKE', len(on), '/', len(ta), sorted({t['attributes'].get('contentStatuses', ['?'])[0] for t in ta}))
+    except SystemExit: pass
     iaps = call('GET', f'/v1/apps/{APP_ID}/inAppPurchasesV2?limit=50')['data']
     for p in iaps:
         pid = p['attributes']['productId'].split('.')[-1]
@@ -358,6 +365,17 @@ def iapinfo():
             if not sch.get('included'): log('SCH', pid, json.dumps(sch)[:300])
             pp = {x['id']: x['attributes'].get('customerPrice') for x in sch.get('included', []) if x['type'] == 'inAppPurchasePricePoints'}
             log('FIYAT', pid, p['attributes'].get('inAppPurchaseType'), p['attributes']['state'], sorted(set(pp.values()))[:6])
+        except SystemExit: pass
+        try:
+            av = call('GET', f"/v2/inAppPurchases/{p['id']}/inAppPurchaseAvailability", ok=(200, 404))
+            if av.get('data'):
+                aid = av['data']['id']; nt = av['data']['attributes'].get('availableInNewTerritories')
+                ts = call('GET', f"/v1/inAppPurchaseAvailabilities/{aid}/availableTerritories?limit=200")
+                codes = [t['id'] for t in ts['data']]
+                log('ULKE', pid, len(codes), 'yeniUlkeler=', nt, codes[:12])
+            else: log('ULKE', pid, 'YOK', json.dumps(av)[:200])
+            terr = sorted({x['id'] for x in sch.get('included', []) if x['type'] == 'territories'})
+            log('FIYAT_ULKE', pid, terr)
         except SystemExit: pass
         ls = call('GET', f"/v2/inAppPurchases/{p['id']}/inAppPurchaseLocalizations?limit=20")['data']
         log(pid, p['attributes']['state'], json.dumps([(x['id'][:8], x['attributes']) for x in ls], ensure_ascii=False))
