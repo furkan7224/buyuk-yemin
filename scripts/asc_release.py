@@ -7,25 +7,25 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.7')
+VERSION = os.environ.get('VERSION', '1.1.8')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Oyuncu yorumlarıyla gelen güncelleme:\n"
-           "• Harekâtlar artık kuvvetine uygun: havacıya hava, denizciye deniz harekâtı. 8 yeni harekât (keşif uçuşu, üs savunması, hava savunma bastırma, mayın temizleme, deniz ablukası ve daha fazlası).\n"
-           "• Doğru emir artık seçeneklerin uzunluğundan ya da etiketinden belli olmuyor; okuyup düşünerek karar ver.\n"
-           "• Cumhurbaşkanlığı dengesi: ekonomiyi büyüten kararlar sonraki günlerde onaya yansır. Yeni Ekonomi masası ve 16 yeni devlet dosyası.\n"
-           "• Hikâye modu baştan yazıldı: Esir, Efsane Birlik, Köstebek ve Kriz Masası yepyeni olaylar, sürprizler ve sonlarla geldi. Sahnelerin ve kapakların hepsi yeni sinematik çizimlerle yenilendi.\n"
-           "• Komuta zaferinin nasıl kazanılacağı artık rütbe ekranında yazıyor; dokununca Diplomasi'ye gider.\n"
+    'tr': ("Büyük premium güncelleme:\n"
+           "• Harekâta gidiş artık sinematik: denizci gemiyle, karacı zırhlı konvoyla, havacı jetle yola çıkar. Rütben yükseldikçe filon da büyür; direklerde ülkenin bayrağı dalgalanır.\n"
+           "• Harekât adımları, cephanelikteki tüm silahlar, rütbe portreleri ve terfi törenleri yepyeni gerçekçi görsellerle yenilendi.\n"
+           "• Mareşal sonrası devlet makamları, kampanya ve devlet dosyaları premium görünüme kavuştu.\n"
+           "• Bölgeler haritası uydu görünümünde; her bölgenin kendi görseli var.\n"
+           "• Hikâye modları (Esir, Efsane Birlik, Köstebek, Kriz Masası) tamamen yeni sinematik sahne görselleriyle geldi.\n"
            "• Küçük iyileştirmeler ve hata düzeltmeleri."),
-    'en-US': ("An update shaped by player reviews:\n"
-              "• Operations now match your branch: air missions for the air force, naval missions for the navy. 8 new operations (recon flight, air base defence, air-defence suppression, mine clearance, naval blockade and more).\n"
-              "• The right order is no longer given away by option length or tags; read and think before you decide.\n"
-              "• Presidency balance: decisions that grow the economy pay off in approval over the following days. New Economy desk and 16 new state files.\n"
-              "• Story mode rewritten from scratch: Captive, Legendary Company, The Mole and Crisis Room return with new plots, twists and endings. Every scene and cover has new cinematic art.\n"
-              "• The rank screen now explains how to earn command victories; tap it to jump to Diplomacy.\n"
+    'en-US': ("A big premium update:\n"
+              "• Deployment is now cinematic: sailors head out by ship, soldiers by armoured convoy, pilots by jet. Your force grows as you rise in rank, flying your nation's flag.\n"
+              "• Operation stages, every weapon in the armoury, rank portraits and promotion ceremonies have brand-new realistic art.\n"
+              "• Post-Marshal state offices, the campaign and state files have a premium new look.\n"
+              "• The regions map now has a satellite view, and every region has its own image.\n"
+              "• Story modes (Captive, Legendary Company, The Mole, Crisis Room) come with all-new cinematic scene art.\n"
               "• Minor improvements and bug fixes."),
 }
 IAP_TEXT = {
