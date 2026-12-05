@@ -21,18 +21,18 @@ scene=function(t){if(typeof UI!=='undefined'&&UI._sc53)return `<div class="p53 s
 /* ---------- harekât aşaması görseli: kuvvete göre, intikal ağırlıklı ---------- */
 /* her kuvvet: ic = araçta/gemide askerler, yak = yola çıkış (bayraklı), kri = hedefe yanaşma, krz = temas, hed = hedef, thl = dönüş */
 const SEQ53={
- deniz:{brief:'op_deniz_int',int:'op_deniz_yak',yak:'op_deniz_ic',kri:'op_deniz_bot',krz:'op_deniz_krz',hed:'op_deniz_hed',thl:'op_deniz_thl',tr:{int:'tr_deniz_yak',kri:'tr_deniz_pruva'}},
- kara:{brief:'op_kara_int',int:'op_kara_yak',yak:'op_kara_ic',kri:'sc_dag',krz:'op_kara_krz',hed:'op_kara_hed',thl:'op_kara_thl',tr:{thl:'tr_zafer'}},
- hava:{brief:'op_hava_int',int:'op_hava_yak',yak:'op_hava_ic',kri:'sc_hava',krz:'op_hava_krz',hed:'op_hava_hed',thl:'op_hava_thl'},
- jan:{brief:'op_kara_int',int:'op_jan_yak',yak:'op_jan_ic',kri:'sc_dag',krz:'op_kara_krz',hed:'op_jan_hed',thl:'op_kara_thl',tr:{thl:'tr_zafer'}},
- ozel:{brief:'op_kara_int',int:'op_ozel_yak',yak:'sc_dag',kri:'sc_gece',krz:'op_kara_krz',hed:'op_ozel_hed',thl:'op_kara_thl',tr:{thl:'tr_zafer'}}};
+ deniz:{brief:'op_deniz_int',int:'op_deniz_yak',yak:'op_deniz_ic',kri:'op_deniz_bot',krz:'op_deniz_krz',hed:'op_deniz_hed',thl:'op_deniz_thl',tr:{int:'tr_deniz_yak',yak:'tr_deniz_ic',kri:'tr_deniz_pruva'}},
+ kara:{brief:'op_kara_int',int:'op_kara_yak',yak:'op_kara_ic',kri:'sc_dag',krz:'op_kara_krz',hed:'op_kara_hed',thl:'op_kara_thl',tr:{int:'tr_kara_yak',yak:'tr_kara_ic',thl:'tr_zafer'}},
+ hava:{brief:'op_hava_int',int:'op_hava_yak',yak:'op_hava_kok',kri:'op_hava_ic',krz:'op_hava_krz',hed:'op_hava_hed',thl:'op_hava_thl',tr:{int:'tr_hava_yak',kri:'tr_hava_ic'}},
+ jan:{brief:'op_kara_int',int:'op_jan_yak',yak:'op_jan_ic',kri:'sc_dag',krz:'op_kara_krz',hed:'op_jan_hed',thl:'op_kara_thl',tr:{int:'tr_jan_yak',thl:'tr_zafer'}},
+ ozel:{brief:'op_kara_int',int:'op_ozel_ic',yak:'op_ozel_yak',kri:'sc_gece',krz:'op_kara_krz',hed:'op_ozel_hed',thl:'op_kara_thl',tr:{yak:'tr_ozel_yak',thl:'tr_zafer'}}};
 const TRF53={deniz:[['ic','yak'],['int','int'],['kri','kri']],kara:[['brief','brief'],['int','int'],['ic','yak']],hava:[['brief','brief'],['int','int'],['yak','yak']],jan:[['brief','brief'],['int','int'],['ic','yak']],ozel:[['brief','brief'],['int','int'],['yak','yak']]};
 const CAP53={
  deniz:{brief:'Harekât merkezi · görev brifingi',int:'Görev grubu harekât bölgesine seyrediyor',yak:'Gemideyiz · tim teçhizatını hazırlıyor',kri:'Botlar suya indi · kıyıya yanaşıyoruz',krz:'Temas! Gemiden ateş desteği',hed:'Hedef ateş altında',thl:'Görev grubu üsse dönüyor'},
  kara:{brief:'Harekât çadırı · görev brifingi',int:'Birlik harekât bölgesine intikal ediyor',yak:'Zırhlı araçtayız · hedefe yaklaşıyoruz',kri:'Araçlardan indik · yaya ilerleyiş',krz:'Temas! Mevzi alın',hed:'Hedef ateş altında',thl:'Bölge kontrol altında'},
- hava:{brief:'Brifing odası · görev planı',int:'Filo harekât bölgesine uçuyor',yak:'Uçaktayız · hedef bölgesine yaklaşılıyor',kri:'Hedef bölgesine giriliyor',krz:'Tehdit! Karşı tedbir',hed:'Hedef vuruldu',thl:'Filo üsse dönüyor'},
+ hava:{brief:'Brifing odası · görev planı',int:'Filo harekât bölgesine uçuyor',yak:'Kokpitteyiz · hedef bölgesine yaklaşılıyor',kri:'Hedef bölgesine giriliyor',krz:'Tehdit! Karşı tedbir',hed:'Hedef vuruldu',thl:'Filo üsse dönüyor'},
  jan:{brief:'Harekât çadırı · görev brifingi',int:'Birlik harekât bölgesine intikal ediyor',yak:'Zırhlı araçtayız · hedefe yaklaşıyoruz',kri:'Araçlardan indik · yaya ilerleyiş',krz:'Temas! Mevzi alın',hed:'Hedef kuşatıldı',thl:'Bölge kontrol altında'},
- ozel:{brief:'Harekât çadırı · görev brifingi',int:'Tim helikopterden iniş noktasına indi',yak:'Tim hedefe doğru ilerliyor',kri:'Gece · hedefe sızılıyor',krz:'Temas! Mevzi alın',hed:'Baskın başladı',thl:'Tim tahliye ediliyor'},
+ ozel:{brief:'Harekât çadırı · görev brifingi',int:'Helikopterdeyiz · iniş noktasına uçuş',yak:'Tim helikopterden iniş noktasına indi',kri:'Gece · hedefe sızılıyor',krz:'Temas! Mevzi alın',hed:'Baskın başladı',thl:'Tim tahliye ediliyor'},
  masa:{int:'Karargâh · harekât merkezi',yak:'Birlikler sahada · canlı yayın',kri:'Kritik an · karargâh izliyor',krz:'Alarm! Karargâh müdahale ediyor',hed:'Hedef ekranda',thl:'Harekât tamamlandı'}};
 function phase53(o){if(!o.prep)return 'brief';if(S.mDone){const r=(S.mRes||{}).res;return r===0?'krz':'thl'}
  const s=(o.steps||[])[o.st];if(!s)return 'yak';if(s.t==='int')return 'int';if(s.t==='thl')return 'thl';if(s.t==='cmd')return 'cmd';if(s.t==='krz'||s.t==='mod')return 'krz';
@@ -62,7 +62,7 @@ function transit53(){const o=S.op;if(!o)return;const key=S.day+'|'+o.id;if(o._tr
  const nx=()=>{if(gone)return;i++;if(i>=fr.length)return end();imgs.forEach((m,j)=>m.classList.toggle('on',j===i));dots.forEach((m,j)=>m.classList.toggle('on',j<=i));const b=el.querySelector('#tr53b');if(b)b.textContent=fr[i][1];setTimeout(nx,2000)};
  const end=()=>{if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
  el.addEventListener('click',end);setTimeout(nx,2000)}
-if(typeof opPrep==='function'){const _op53=opPrep;opPrep=function(v){const had=!!(S.op&&S.op.prep);const r=_op53.apply(this,arguments);try{if(!had&&S.op&&S.op.prep)(typeof transit54==='function'?transit54:transit53)()}catch(e){}return r}}
+if(typeof opPrep==='function'){const _op53=opPrep;opPrep=function(v){const had=!!(S.op&&S.op.prep);const r=_op53.apply(this,arguments);try{if(!had&&S.op&&S.op.prep)(typeof transit55==='function'?transit55:transit53)()}catch(e){}return r}}
 
 /* ---------- devlet makamları: makama göre oda, makam yolu, seçim ---------- */
 if(typeof vState==='function'){const _vS53=vState;vState=function(){let h=_vS53.apply(this,arguments);try{
@@ -93,7 +93,7 @@ function deco53(){
  if(tab==='hq')n='tab_hq';else if(tab==='train')n='tab_train';else if(tab==='life')n='tab_life';else if(tab==='prof')n=rankImg53();
  else if(tab==='world'){const s=UI.wsub||'strateji';n={strateji:'tab_world',diplo:'st_diplo',haber:'st_press',bolge:'rg_capital'}[s]}
  else if(tab==='mission'){const s=UI.msub||'op';if(s==='unit'){const k=brK53();n=k==='deniz'?'op_deniz_yak':k==='hava'?'op_hava_yak':k==='jan'?'op_jan_yak':k==='ozel'?'op_ozel_yak':'op_kara_yak'}}
- try{const o=S.op;if(tab==='mission'&&(UI.msub||'op')==='op'&&o&&o.prep&&!S.mDone&&(o.st||0)<=1&&o._tr53!==S.day+'|'+o.id&&!document.querySelector('.tr53'))setTimeout(typeof transit54==='function'?transit54:transit53,50)}catch(e){}
+ try{const o=S.op;if(tab==='mission'&&(UI.msub||'op')==='op'&&o&&o.prep&&!S.mDone&&(o.st||0)<=1&&o._tr53!==S.day+'|'+o.id&&!document.querySelector('.tr53'))setTimeout(typeof transit55==='function'?transit55:transit53,50)}catch(e){}
  if(n)hero53(scr,n);else{const f=scr.firstElementChild;if(f&&f.classList.contains('hero53'))f.remove()}
  /* bölgeler */
  scr.querySelectorAll('button[data-a="reg"]').forEach(b=>{const card=b.closest('.card');if(!card||card.querySelector('.rg53'))return;const c=(b.dataset.v||'').split('|')[0];const d=document.createElement('div');d.className='p53 rg53';d.innerHTML=`<img src="${IMG53(rgImg53(c))}" alt="" decoding="async"><span class="tk53">${ico('pin',12)}</span>`;card.insertBefore(d,card.firstChild)});
@@ -198,5 +198,7 @@ Zırhlı araçtayız · hedefe yaklaşıyoruz|In the armored vehicle · closing 
 Araçlardan indik · yaya ilerleyiş|Dismounted · advancing on foot|下車 · 徒歩で前進|Desembarcados · avance a pie|Débarqués · progression à pied|Abgesessen · Vormarsch zu Fuß
 Uçaktayız · hedef bölgesine yaklaşılıyor|On the aircraft · nearing the target area|機内 · 目標空域に接近中|En el avión · cerca de la zona objetivo|Dans l'avion · approche de la zone cible|Im Flugzeug · Annäherung an das Zielgebiet
 Gece · hedefe sızılıyor|Night · infiltrating the target|夜間 · 目標へ潜入中|Noche · infiltración hacia el objetivo|Nuit · infiltration vers la cible|Nacht · Infiltration zum Ziel
+Kokpitteyiz · hedef bölgesine yaklaşılıyor|In the cockpit · nearing the target area|コックピット · 目標空域に接近中|En la cabina · cerca de la zona objetivo|Dans le cockpit · approche de la zone cible|Im Cockpit · Annäherung an das Zielgebiet
+Helikopterdeyiz · iniş noktasına uçuş|In the helicopter · flying to the landing zone|ヘリ内 · 降下地点へ飛行中|En el helicóptero · rumbo a la zona de aterrizaje|Dans l'hélicoptère · vol vers la zone d'atterrissage|Im Hubschrauber · Flug zur Landezone
 Geçmek için dokun|Tap to skip|タップでスキップ|Toca para saltar|Touchez pour passer|Tippen zum Überspringen
 `);
