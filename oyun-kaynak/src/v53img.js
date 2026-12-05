@@ -21,18 +21,17 @@ scene=function(t){if(typeof UI!=='undefined'&&UI._sc53)return `<div class="p53 s
 /* ---------- harekât aşaması görseli: kuvvete göre, intikal ağırlıklı ---------- */
 /* her kuvvet: ic = araçta/gemide askerler, yak = yola çıkış (bayraklı), kri = hedefe yanaşma, krz = temas, hed = hedef, thl = dönüş */
 const SEQ53={
- deniz:{int:'op_deniz_ic',yak:'op_deniz_yak',kri:'op_deniz_bot',krz:'op_deniz_krz',hed:'op_deniz_hed',thl:'op_deniz_thl',tr:{int:'tr_deniz_ic',yak:'tr_deniz_yak',kri:'tr_deniz_pruva'}},
- kara:{int:'op_kara_ic',yak:'op_kara_yak',kri:'op_kara_int',krz:'op_kara_krz',hed:'op_kara_hed',thl:'op_kara_thl',tr:{int:'tr_kara_ic',yak:'tr_kara_yak',thl:'tr_zafer'}},
- hava:{int:'op_hava_int',yak:'op_hava_yak',kri:'op_hava_kok',krz:'op_hava_krz',hed:'op_hava_hed',thl:'op_hava_thl',tr:{yak:'tr_hava_yak'}},
- jan:{int:'op_jan_ic',yak:'op_jan_yak',kri:'op_kara_int',krz:'op_kara_krz',hed:'op_jan_hed',thl:'op_kara_thl',tr:{yak:'tr_jan_yak',thl:'tr_zafer'}},
- ozel:{int:'op_ozel_ic',yak:'op_ozel_yak',kri:'op_kara_int',krz:'op_kara_krz',hed:'op_ozel_hed',thl:'op_kara_thl',tr:{yak:'tr_ozel_yak',thl:'tr_zafer'}},
- hava_para:{int:'op_hava_ic'}};
+ deniz:{int:'op_deniz_ic',yak:'op_deniz_yak',kri:'op_deniz_bot',krz:'op_deniz_krz',hed:'op_deniz_hed',thl:'op_deniz_thl',tr:{yak:'tr_deniz_yak',kri:'tr_deniz_pruva'}},
+ kara:{int:'op_kara_ic',yak:'op_kara_yak',kri:'op_kara_int',krz:'op_kara_krz',hed:'op_kara_hed',thl:'op_kara_thl',tr:{thl:'tr_zafer'}},
+ hava:{int:'op_hava_int',yak:'op_hava_yak',kri:'op_hava_ic',krz:'op_hava_krz',hed:'op_hava_hed',thl:'op_hava_thl'},
+ jan:{int:'op_jan_ic',yak:'op_jan_yak',kri:'op_kara_int',krz:'op_kara_krz',hed:'op_jan_hed',thl:'op_kara_thl',tr:{thl:'tr_zafer'}},
+ ozel:{int:'op_ozel_yak',yak:'sc_dag',kri:'op_kara_int',krz:'op_kara_krz',hed:'op_ozel_hed',thl:'op_kara_thl',tr:{thl:'tr_zafer'}}};
 const CAP53={
  deniz:{int:'Gemideyiz · tim teçhizatını hazırlıyor',yak:'Görev grubu harekât bölgesine seyrediyor',kri:'Botlar suya indi · kıyıya yanaşıyoruz',krz:'Temas! Gemiden ateş desteği',hed:'Hedef ateş altında',thl:'Görev grubu üsse dönüyor'},
  kara:{int:'Zırhlı araçtayız · harekât bölgesine intikal',yak:'Birlik harekât bölgesine intikal ediyor',kri:'Hedef bölgesine yaklaşıldı',krz:'Temas! Mevzi alın',hed:'Hedef ateş altında',thl:'Bölge kontrol altında'},
- hava:{int:'Brifing odası · görev planı',yak:'Filo harekât bölgesine uçuyor',kri:'Hedef bölgesine giriliyor',krz:'Tehdit! Karşı tedbir',hed:'Hedef vuruldu',thl:'Filo üsse dönüyor'},
+ hava:{int:'Brifing odası · görev planı',yak:'Filo harekât bölgesine uçuyor',kri:'Uçaktayız · atlama noktasına yaklaşılıyor',krz:'Tehdit! Karşı tedbir',hed:'Hedef vuruldu',thl:'Filo üsse dönüyor'},
  jan:{int:'Zırhlı araçtayız · harekât bölgesine intikal',yak:'Birlik harekât bölgesine intikal ediyor',kri:'Hedef bölgesine yaklaşıldı',krz:'Temas! Mevzi alın',hed:'Hedef kuşatıldı',thl:'Bölge kontrol altında'},
- ozel:{int:'Helikopterdeyiz · iniş noktasına uçuş',yak:'Tim iniş noktasına indi',kri:'Hedefe sızılıyor',krz:'Temas! Mevzi alın',hed:'Baskın başladı',thl:'Tim tahliye ediliyor'},
+ ozel:{int:'Tim helikopterden iniş noktasına indi',yak:'Tim hedefe doğru ilerliyor',kri:'Hedefe sızılıyor',krz:'Temas! Mevzi alın',hed:'Baskın başladı',thl:'Tim tahliye ediliyor'},
  masa:{int:'Karargâh · harekât merkezi',yak:'Birlikler sahada · canlı yayın',kri:'Kritik an · karargâh izliyor',krz:'Alarm! Karargâh müdahale ediyor',hed:'Hedef ekranda',thl:'Harekât tamamlandı'}};
 function phase53(o){if(!o.prep)return 'int';if(S.mDone){const r=(S.mRes||{}).res;return r===0?'krz':'thl'}
  const s=(o.steps||[])[o.st];if(!s)return 'yak';if(s.t==='int')return 'int';if(s.t==='thl')return 'thl';if(s.t==='cmd')return 'cmd';if(s.t==='krz'||s.t==='mod')return 'krz';
@@ -42,7 +41,6 @@ function opPick53(o,def){let g=o.g;if(!g){try{g=grp51(def)}catch(e){g='kara'}}
  if(g==='masa'||ph==='cmd'){const m={int:'int',yak:'yak',kri:'krz',krz:'krz',hed:'hed',thl:'thl',cmd:'krz'}[ph];return {img:'op_masa_'+m,cap:CAP53.masa[m==='krz'?'krz':m]||''}}
  if(g==='deniz'&&k!=='deniz')k='deniz';else if(g==='hava'&&k!=='hava')k='hava';
  const Q=SEQ53[k]||SEQ53.kara;let img=(TR53()&&Q.tr&&Q.tr[ph])||Q[ph]||Q.yak;
- if(k==='hava'&&ph==='int'&&(def&&/inis|indir|para/i.test(def.id||'')))img='op_hava_ic';
  return {img,cap:(CAP53[k]||CAP53.kara)[ph]||''}}
 function opImg53(o,def){return opPick53(o,def).img}
 if(typeof vMission==='function'){const _vM53=vMission;vMission=function(){
@@ -179,8 +177,9 @@ Tehdit! Karşı tedbir|Threat! Countermeasures|脅威！対抗手段|¡Amenaza! 
 Hedef vuruldu|Target hit|目標命中|Objetivo alcanzado|Cible touchée|Ziel getroffen
 Filo üsse dönüyor|The squadron is returning to base|飛行隊が帰投中|El escuadrón regresa a la base|L'escadron rentre à la base|Die Staffel kehrt zur Basis zurück
 Hedef kuşatıldı|Target surrounded|目標を包囲|Objetivo rodeado|Cible encerclée|Ziel umstellt
-Helikopterdeyiz · iniş noktasına uçuş|In the helicopter · flying to the landing zone|ヘリ内 · 降下地点へ飛行中|En el helicóptero · rumbo a la zona de aterrizaje|Dans l'hélicoptère · vol vers la zone d'atterrissage|Im Hubschrauber · Flug zur Landezone
-Tim iniş noktasına indi|The team has landed at the drop zone|チームが降下地点に到着|El equipo aterrizó en la zona|L'équipe s'est posée sur la zone|Das Team ist in der Landezone
+Tim helikopterden iniş noktasına indi|The team has fast-roped into the landing zone|チームがヘリから降下地点へ降下|El equipo descendió del helicóptero a la zona|L'équipe est descendue de l'hélicoptère sur la zone|Das Team hat sich aus dem Hubschrauber abgeseilt
+Tim hedefe doğru ilerliyor|The team is advancing on the target|チームが目標へ前進中|El equipo avanza hacia el objetivo|L'équipe progresse vers la cible|Das Team rückt auf das Ziel vor
+Uçaktayız · atlama noktasına yaklaşılıyor|On the aircraft · nearing the jump point|機内 · 降下地点に接近中|En el avión · cerca del punto de salto|Dans l'avion · approche du point de saut|Im Flugzeug · Annäherung an den Absprungpunkt
 Hedefe sızılıyor|Infiltrating the target|目標へ潜入中|Infiltrándonos en el objetivo|Infiltration vers la cible|Infiltration zum Ziel
 Baskın başladı|The raid has begun|強襲開始|Comenzó el asalto|L'assaut a commencé|Der Zugriff hat begonnen
 Tim tahliye ediliyor|The team is being extracted|チームを撤収中|El equipo está siendo evacuado|L'équipe est exfiltrée|Das Team wird ausgeflogen
