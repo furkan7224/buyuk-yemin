@@ -62,7 +62,7 @@ function transit53(){const o=S.op;if(!o)return;const key=S.day+'|'+o.id;if(o._tr
  const nx=()=>{if(gone)return;i++;if(i>=fr.length)return end();imgs.forEach((m,j)=>m.classList.toggle('on',j===i));dots.forEach((m,j)=>m.classList.toggle('on',j<=i));const b=el.querySelector('#tr53b');if(b)b.textContent=fr[i][1];setTimeout(nx,2000)};
  const end=()=>{if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
  el.addEventListener('click',end);setTimeout(nx,2000)}
-if(typeof opPrep==='function'){const _op53=opPrep;opPrep=function(v){const had=!!(S.op&&S.op.prep);const r=_op53.apply(this,arguments);try{if(!had&&S.op&&S.op.prep)transit53()}catch(e){}return r}}
+if(typeof opPrep==='function'){const _op53=opPrep;opPrep=function(v){const had=!!(S.op&&S.op.prep);const r=_op53.apply(this,arguments);try{if(!had&&S.op&&S.op.prep)(typeof transit54==='function'?transit54:transit53)()}catch(e){}return r}}
 
 /* ---------- devlet makamları: makama göre oda, makam yolu, seçim ---------- */
 if(typeof vState==='function'){const _vS53=vState;vState=function(){let h=_vS53.apply(this,arguments);try{
@@ -93,7 +93,7 @@ function deco53(){
  if(tab==='hq')n='tab_hq';else if(tab==='train')n='tab_train';else if(tab==='life')n='tab_life';else if(tab==='prof')n=rankImg53();
  else if(tab==='world'){const s=UI.wsub||'strateji';n={strateji:'tab_world',diplo:'st_diplo',haber:'st_press',bolge:'rg_capital'}[s]}
  else if(tab==='mission'){const s=UI.msub||'op';if(s==='unit'){const k=brK53();n=k==='deniz'?'op_deniz_yak':k==='hava'?'op_hava_yak':k==='jan'?'op_jan_yak':k==='ozel'?'op_ozel_yak':'op_kara_yak'}}
- try{const o=S.op;if(tab==='mission'&&(UI.msub||'op')==='op'&&o&&o.prep&&!S.mDone&&(o.st||0)<=1&&o._tr53!==S.day+'|'+o.id&&!document.querySelector('.tr53'))setTimeout(transit53,50)}catch(e){}
+ try{const o=S.op;if(tab==='mission'&&(UI.msub||'op')==='op'&&o&&o.prep&&!S.mDone&&(o.st||0)<=1&&o._tr53!==S.day+'|'+o.id&&!document.querySelector('.tr53'))setTimeout(typeof transit54==='function'?transit54:transit53,50)}catch(e){}
  if(n)hero53(scr,n);else{const f=scr.firstElementChild;if(f&&f.classList.contains('hero53'))f.remove()}
  /* bölgeler */
  scr.querySelectorAll('button[data-a="reg"]').forEach(b=>{const card=b.closest('.card');if(!card||card.querySelector('.rg53'))return;const c=(b.dataset.v||'').split('|')[0];const d=document.createElement('div');d.className='p53 rg53';d.innerHTML=`<img src="${IMG53(rgImg53(c))}" alt="" decoding="async"><span class="tk53">${ico('pin',12)}</span>`;card.insertBefore(d,card.firstChild)});
