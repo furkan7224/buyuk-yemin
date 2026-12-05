@@ -11,44 +11,75 @@ function tierN53(r){r=r==null?(S&&S.rank)||0:r;if(r>=RANKS.length-1)return 'mare
 const rankImg53=r=>'r_'+brK53()+'_'+tierN53(r);
 const SC53={gece:'sc_gece',dag:'sc_dag',sehir:'sc_sehir',deniz:'sc_deniz',hava:'sc_hava',masa:'sc_masa',kisla:'sc_kisla',atis:'sc_atis'};
 
+/* ---------- bayrak rozeti: oyuncunun ülkesi ve kuvveti ---------- */
+function flag53(){let nm='',br='';try{nm=NAT[S.nation].n;br=String(B().n||'').split('·')[0].trim()}catch(e){}
+ return `<div class="flag53"><svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${typeof flagInner==='function'?flagInner(S.nation):''}</svg><span><b>${esc(nm)}</b>${br?`<small>${esc(br)}</small>`:''}</span></div>`}
+const TR53=()=>S&&S.nation==='TR';
 /* ---------- olay pencereleri ve brifing çizimi ---------- */
-scene=function(t){if(typeof UI!=='undefined'&&UI._sc53)return pimg53(UI._sc53,'sc op53');return pimg53(SC53[t]||'sc_kisla','sc')};
+scene=function(t){if(typeof UI!=='undefined'&&UI._sc53)return `<div class="p53 sc op53"><img src="${IMG53(UI._sc53)}" alt="" decoding="async">${flag53()}</div>`;return pimg53(SC53[t]||'sc_kisla','sc')};
 
-/* ---------- harekât aşaması görseli (kuvvete göre) ---------- */
-function opImg53(o,def){
- let g=o.g;if(!g){try{g=grp51(def)}catch(e){g='kara'}}if(!['kara','deniz','hava','masa'].includes(g))g='kara';
- const k=brK53();
- const nm=ph=>{if(g==='kara'&&(k==='jan'||k==='ozel')&&(ph==='yak'||ph==='hed'))return 'op_'+k+'_'+ph;return 'op_'+g+'_'+ph};
- if(!o.prep)return nm('int');
- if(S.mDone){const r=(S.mRes||{}).res;return nm(r===0?'krz':'thl')}
- const s=(o.steps||[])[o.st];if(!s)return nm('yak');
- if(s.t==='int')return nm('int');
- if(s.t==='thl')return nm('thl');
- if(s.t==='cmd')return 'op_masa_'+(['int','yak','krz','hed'][Math.min(3,(s.lv||2)-1)]);
- if(s.t==='krz'||s.t==='mod')return nm('krz');
- if(s.t==='core')return nm(s.k==='yak'?'yak':s.k==='kri'?'krz':'hed');
- return nm('yak')}
+/* ---------- harekât aşaması görseli: kuvvete göre, intikal ağırlıklı ---------- */
+/* her kuvvet: ic = araçta/gemide askerler, yak = yola çıkış (bayraklı), kri = hedefe yanaşma, krz = temas, hed = hedef, thl = dönüş */
+const SEQ53={
+ deniz:{int:'op_deniz_ic',yak:'op_deniz_yak',kri:'op_deniz_bot',krz:'op_deniz_krz',hed:'op_deniz_hed',thl:'op_deniz_thl',tr:{int:'tr_deniz_ic',yak:'tr_deniz_yak',kri:'tr_deniz_pruva'}},
+ kara:{int:'op_kara_ic',yak:'op_kara_yak',kri:'op_kara_int',krz:'op_kara_krz',hed:'op_kara_hed',thl:'op_kara_thl',tr:{int:'tr_kara_ic',yak:'tr_kara_yak',thl:'tr_zafer'}},
+ hava:{int:'op_hava_int',yak:'op_hava_yak',kri:'op_hava_kok',krz:'op_hava_krz',hed:'op_hava_hed',thl:'op_hava_thl',tr:{yak:'tr_hava_yak'}},
+ jan:{int:'op_jan_ic',yak:'op_jan_yak',kri:'op_kara_int',krz:'op_kara_krz',hed:'op_jan_hed',thl:'op_kara_thl',tr:{yak:'tr_jan_yak',thl:'tr_zafer'}},
+ ozel:{int:'op_ozel_ic',yak:'op_ozel_yak',kri:'op_kara_int',krz:'op_kara_krz',hed:'op_ozel_hed',thl:'op_kara_thl',tr:{yak:'tr_ozel_yak',thl:'tr_zafer'}},
+ hava_para:{int:'op_hava_ic'}};
+const CAP53={
+ deniz:{int:'Gemideyiz · tim teçhizatını hazırlıyor',yak:'Görev grubu harekât bölgesine seyrediyor',kri:'Botlar suya indi · kıyıya yanaşıyoruz',krz:'Temas! Gemiden ateş desteği',hed:'Hedef ateş altında',thl:'Görev grubu üsse dönüyor'},
+ kara:{int:'Zırhlı araçtayız · harekât bölgesine intikal',yak:'Birlik harekât bölgesine intikal ediyor',kri:'Hedef bölgesine yaklaşıldı',krz:'Temas! Mevzi alın',hed:'Hedef ateş altında',thl:'Bölge kontrol altında'},
+ hava:{int:'Brifing odası · görev planı',yak:'Filo harekât bölgesine uçuyor',kri:'Hedef bölgesine giriliyor',krz:'Tehdit! Karşı tedbir',hed:'Hedef vuruldu',thl:'Filo üsse dönüyor'},
+ jan:{int:'Zırhlı araçtayız · harekât bölgesine intikal',yak:'Birlik harekât bölgesine intikal ediyor',kri:'Hedef bölgesine yaklaşıldı',krz:'Temas! Mevzi alın',hed:'Hedef kuşatıldı',thl:'Bölge kontrol altında'},
+ ozel:{int:'Helikopterdeyiz · iniş noktasına uçuş',yak:'Tim iniş noktasına indi',kri:'Hedefe sızılıyor',krz:'Temas! Mevzi alın',hed:'Baskın başladı',thl:'Tim tahliye ediliyor'},
+ masa:{int:'Karargâh · harekât merkezi',yak:'Birlikler sahada · canlı yayın',kri:'Kritik an · karargâh izliyor',krz:'Alarm! Karargâh müdahale ediyor',hed:'Hedef ekranda',thl:'Harekât tamamlandı'}};
+function phase53(o){if(!o.prep)return 'int';if(S.mDone){const r=(S.mRes||{}).res;return r===0?'krz':'thl'}
+ const s=(o.steps||[])[o.st];if(!s)return 'yak';if(s.t==='int')return 'int';if(s.t==='thl')return 'thl';if(s.t==='cmd')return 'cmd';if(s.t==='krz'||s.t==='mod')return 'krz';
+ if(s.t==='core')return s.k==='yak'?'yak':s.k==='kri'?'kri':'hed';return 'yak'}
+function opPick53(o,def){let g=o.g;if(!g){try{g=grp51(def)}catch(e){g='kara'}}
+ const ph=phase53(o);let k=brK53();
+ if(g==='masa'||ph==='cmd'){const m={int:'int',yak:'yak',kri:'krz',krz:'krz',hed:'hed',thl:'thl',cmd:'krz'}[ph];return {img:'op_masa_'+m,cap:CAP53.masa[m==='krz'?'krz':m]||''}}
+ if(g==='deniz'&&k!=='deniz')k='deniz';else if(g==='hava'&&k!=='hava')k='hava';
+ const Q=SEQ53[k]||SEQ53.kara;let img=(TR53()&&Q.tr&&Q.tr[ph])||Q[ph]||Q.yak;
+ if(k==='hava'&&ph==='int'&&(def&&/inis|indir|para/i.test(def.id||'')))img='op_hava_ic';
+ return {img,cap:(CAP53[k]||CAP53.kara)[ph]||''}}
+function opImg53(o,def){return opPick53(o,def).img}
 if(typeof vMission==='function'){const _vM53=vMission;vMission=function(){
- try{const o=S.op;if(o&&(UI.msub||'op')==='op'&&!S.izin){const def=OPS.find(x=>x.id===o.id);UI._sc53=opImg53(o,def)}}catch(e){UI._sc53=null}
- try{return _vM53.apply(this,arguments)}finally{UI._sc53=null}}}
+ let pk=null;try{const o=S.op;if(o&&(UI.msub||'op')==='op'&&!S.izin){const def=OPS.find(x=>x.id===o.id);pk=opPick53(o,def);UI._sc53=pk.img}}catch(e){UI._sc53=null}
+ let h;try{h=_vM53.apply(this,arguments)}finally{UI._sc53=null}
+ try{if(pk&&h.indexOf('<section id="evc"')>=0){h=h.replace(/(<section id="evc"[^>]*>\s*<div class="evc-bar">[\s\S]*?<\/div>)/,`$1<div class="p53 evimg53"><img src="${IMG53(pk.img)}" alt="" decoding="async">${flag53()}<div class="cap53">${esc(pk.cap)}</div></div>`)}}catch(e){}
+ return h}}
 
-/* ---------- intikal sahnesi: birlik kendi yoluyla harekâta gider ---------- */
-function transit53(){const o=S.op;if(!o)return;const def=OPS.find(x=>x.id===o.id);
- let g=o.g;if(!g){try{g=grp51(def)}catch(e){g='kara'}}const k=brK53();
- const img=g==='kara'&&(k==='jan'||k==='ozel')?'op_'+k+'_yak':'op_'+(['kara','deniz','hava','masa'].includes(g)?g:'kara')+'_yak';
- const cap={kara:'Birliğin harekât bölgesine intikal ediyor',deniz:'Görev grubu harekât bölgesine seyrediyor',hava:'Filo harekât bölgesine uçuyor',masa:'Karargâh harekâtı yönetiyor'}[g]||'Birliğin harekât bölgesine intikal ediyor';
+/* ---------- intikal sahnesi: üç kare, kuvvete ve ülkeye göre ---------- */
+function transit53(){const o=S.op;if(!o)return;const def=OPS.find(x=>x.id===o.id);let g=o.g;if(!g){try{g=grp51(def)}catch(e){g='kara'}}
+ let k=brK53();if(g==='deniz')k='deniz';else if(g==='hava')k='hava';
+ const Q=SEQ53[k]||SEQ53.kara,C=CAP53[k]||CAP53.kara,T_=x=>(TR53()&&Q.tr&&Q.tr[x])||Q[x];
+ const fr=g==='masa'?[['op_masa_int',CAP53.masa.int],['op_masa_yak',CAP53.masa.yak]]:[[T_('int'),C.int],[T_('yak'),C.yak],[T_('kri'),C.kri]];
  const el=document.createElement('div');el.className='tr53';
- el.innerHTML=`<img src="${IMG53(img)}" alt=""><div class="tr53c"><small>Harekât ${esc(o.code||'')}</small><b>${cap}</b><span>${esc((o.city&&o.city[0])||'')}</span><i>Geçmek için dokun</i></div>`;
- document.body.appendChild(el);let gone=false;const end=()=>{if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
- el.addEventListener('click',end);setTimeout(end,3200)}
+ el.innerHTML=fr.map(([im],i)=>`<img class="f${i}" src="${IMG53(im)}" alt="">`).join('')+flag53()+`<div class="tr53c"><small>Harekât ${esc(o.code||'')} · ${esc((o.city&&o.city[0])||'')}</small><b id="tr53b">${esc(fr[0][1])}</b><i>Geçmek için dokun</i></div>`;
+ document.body.appendChild(el);let gone=false,i=0;const imgs=el.querySelectorAll('img');imgs[0].classList.add('on');
+ const nx=()=>{if(gone)return;i++;if(i>=fr.length)return end();imgs.forEach((m,j)=>m.classList.toggle('on',j===i));const b=el.querySelector('#tr53b');if(b)b.textContent=fr[i][1];setTimeout(nx,1700)};
+ const end=()=>{if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
+ el.addEventListener('click',end);setTimeout(nx,1700)}
 if(typeof opPrep==='function'){const _op53=opPrep;opPrep=function(v){const had=!!(S.op&&S.op.prep);const r=_op53.apply(this,arguments);try{if(!had&&S.op&&S.op.prep&&!RM())transit53()}catch(e){}return r}}
 
-/* ---------- devlet makamları ---------- */
+/* ---------- devlet makamları: makama göre oda, makam yolu, seçim ---------- */
 if(typeof vState==='function'){const _vS53=vState;vState=function(){let h=_vS53.apply(this,arguments);try{
- const P=S.pol;let top='st_office';try{const cur=gov().o[P.i][0];if(/Genelkurmay|Kuvvet Komutan/.test(cur))top='op_masa_int'}catch(e){}
- h=h.replace('<div class="card hero gov">',`<div class="card hero gov">${pimg53(P?top:'st_cabinet','hero53 in')}`);
- const M={'SAVUNMA SANAYİİ':'st_economy','SAVUNMA':'st_war','İÇ İŞLERİ':'sc_sehir','EKONOMİ':'st_economy','DIŞ POLİTİKA':'st_diplo','DEVLET':'st_cabinet'};
+ const P=S.pol;const top=P?'off_'+Math.max(0,Math.min(4,P.i)):'st_cabinet';
+ h=h.replace('<div class="card hero gov">',`<div class="card hero gov"><div class="p53 hero53 in"><img src="${IMG53(top)}" alt="" decoding="async">${flag53()}</div>`);
+ let gi=0;h=h.replace(/<div class="gl">([\s\S]*?)<\/div><\/div>(?=\s*<|$)/,m=>m);
+ h=h.replace(/<div class="(ok|now|lock)"><i>/g,(m,c)=>{const n=Math.min(4,gi++);return `<div class="${c} g53" style="--im:url(${IMG53('off_'+n)})"><i>`});
+ const M={'SAVUNMA SANAYİİ':'st_economy','SAVUNMA':'st_war','İÇ İŞLERİ':'off_2','EKONOMİ':'st_economy','DIŞ POLİTİKA':'st_diplo','DEVLET':'st_cabinet'};
  h=h.replace(/<div class="card dos"><div class="dz-top"><span>DEVLET DOSYASI · ([^<]+?)<\/span>/g,(m,c)=>`<div class="card dos">${pimg53(M[c.trim()]||'st_cabinet','strip53')}`+m.slice('<div class="card dos">'.length))}catch(e){}return h}}
+if(typeof campCard==='function'){const _cc53=campCard;campCard=function(){return pimg53('st_campaign','strip53')+_cc53.apply(this,arguments)}}
+
+/* ---------- haritalar: uydu görüntüsü üstünde taktik ızgara ---------- */
+function map53(h){if(typeof h!=='string')return h;
+ return h.replace(/<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)" fill="#0[ac]1[24]1[68]"\/>/,(m,x,y,w,hh)=>`<image href="${IMG53('map_bg')}" x="${x}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="xMidYMid slice"/><rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#06121a" fill-opacity=".35"/>`)
+  .replace(/fill-opacity="0?\.45"/g,'fill-opacity=".3"').replace(/fill-opacity="0?\.95"/g,'fill-opacity=".62"')}
+if(typeof regMap49==='function'){const _rm53=regMap49;regMap49=function(){return map53(_rm53.apply(this,arguments))}}
+if(typeof mapSVG==='function'){const _ms53=mapSVG;mapSVG=function(){return map53(_ms53.apply(this,arguments))}}
 
 /* ---------- ekran süsleme: sekme başlıkları, bölgeler, kürsü, ekonomi ---------- */
 function hero53(scr,n){if(!scr)return;const f=scr.firstElementChild;if(f&&f.classList.contains('hero53')&&f.dataset.n===n)return;if(f&&f.classList.contains('hero53'))f.remove();
@@ -103,7 +134,7 @@ new MutationObserver(()=>{const c=document.querySelector('.cer');if(c&&!c.queryS
 .cer .cbg53{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;z-index:1;animation:kb53 20s ease-in-out infinite alternate}
 .cer .cin{position:relative;z-index:4}
 .tr53{position:fixed;inset:0;z-index:9000;background:#000;display:flex;align-items:flex-end;animation:fi53 .5s ease;cursor:pointer}
-.tr53 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kz53 3.4s ease-out forwards}
+.tr53 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kz53 6s ease-out forwards}
 .tr53::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.85))}
 .tr53c{position:relative;z-index:1;padding:0 20px calc(env(safe-area-inset-bottom,0px) + 34px);display:flex;flex-direction:column;gap:4px;animation:up53 .8s ease .2s both}
 .tr53c small{font:700 12px var(--font-c);letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
@@ -112,6 +143,18 @@ new MutationObserver(()=>{const c=document.querySelector('.cer');if(c&&!c.queryS
 .tr53c i{font-style:normal;font:600 11px var(--font-c);opacity:.55;margin-top:8px;letter-spacing:.12em;text-transform:uppercase}
 .tr53.out{opacity:0;transition:opacity .45s}
 @keyframes fi53{from{opacity:0}}@keyframes kz53{from{transform:scale(1.18)}to{transform:scale(1.02)}}@keyframes up53{from{opacity:0;transform:translateY(14px)}}
+.flag53{position:absolute;left:10px;top:10px;z-index:3;display:flex;align-items:center;gap:7px;padding:5px 9px 5px 6px;border-radius:9px;background:rgba(6,7,5,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12)}
+.flag53 svg{width:30px;height:20px;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.5);transform-origin:left center;animation:wv53 2.6s ease-in-out infinite}
+.flag53 span{display:flex;flex-direction:column;line-height:1.05}.flag53 b{font:700 12px var(--font-c);letter-spacing:.06em;text-transform:uppercase}.flag53 small{font:600 10px var(--font-c);letter-spacing:.08em;opacity:.75;text-transform:uppercase}
+@keyframes wv53{50%{transform:skewY(-3deg) scaleX(.96)}}
+.evimg53{aspect-ratio:16/8;margin:0 0 4px}
+.evimg53 img{animation:kb53 14s ease-in-out infinite alternate}
+.evimg53::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 50%,rgba(4,14,22,.85));pointer-events:none}
+.cap53{position:absolute;left:12px;right:12px;bottom:9px;z-index:2;font:700 14px var(--font-c);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 8px #000}
+.tr53 img{opacity:0;transition:opacity .7s}.tr53 img.on{opacity:1}
+.tr53 .flag53{top:calc(env(safe-area-inset-top,0px) + 16px);left:16px}
+.gl>div.g53{background:linear-gradient(90deg,rgba(12,12,9,.94) 35%,rgba(12,12,9,.55)),var(--im) center/cover no-repeat}
+.rg49-map,.mapwrap svg{border-radius:10px}
 @media (prefers-reduced-motion:reduce){.p53 img,.tr53 img,.title .bg53,.cer .cbg53{animation:none}}
 `;document.head.appendChild(st)})();
 
@@ -121,5 +164,31 @@ Birliğin harekât bölgesine intikal ediyor|Your unit is moving to the operatio
 Görev grubu harekât bölgesine seyrediyor|The task group is sailing to the operation area|任務部隊が作戦海域へ航行中|El grupo de combate navega hacia la zona de operaciones|Le groupe aéronaval fait route vers la zone d'opération|Der Kampfverband läuft ins Einsatzgebiet
 Filo harekât bölgesine uçuyor|The squadron is flying to the operation area|飛行隊が作戦空域へ飛行中|El escuadrón vuela hacia la zona de operaciones|L'escadron vole vers la zone d'opération|Die Staffel fliegt ins Einsatzgebiet
 Karargâh harekâtı yönetiyor|Headquarters is directing the operation|司令部が作戦を指揮中|El cuartel general dirige la operación|Le QG dirige l'opération|Das Hauptquartier leitet den Einsatz
+Gemideyiz · tim teçhizatını hazırlıyor|Aboard ship · the team is preparing its gear|艦上 · チームが装備を準備中|A bordo · el equipo prepara su equipo|À bord · l'équipe prépare son matériel|An Bord · das Team bereitet die Ausrüstung vor
+Botlar suya indi · kıyıya yanaşıyoruz|Boats in the water · closing in on the shore|ボート着水 · 海岸へ接近中|Botes al agua · nos acercamos a la costa|Embarcations à l'eau · approche de la côte|Boote im Wasser · wir nähern uns der Küste
+Temas! Gemiden ateş desteği|Contact! Fire support from the ship|交戦！艦から火力支援|¡Contacto! Apoyo de fuego desde el buque|Contact ! Appui-feu depuis le navire|Feindkontakt! Feuerunterstützung vom Schiff
+Hedef ateş altında|Target under fire|目標を攻撃中|Objetivo bajo fuego|Cible sous le feu|Ziel unter Beschuss
+Görev grubu üsse dönüyor|The task group is returning to base|任務部隊が帰投中|El grupo de combate regresa a la base|Le groupe naval rentre à la base|Der Kampfverband kehrt zur Basis zurück
+Zırhlı araçtayız · harekât bölgesine intikal|In the armored vehicle · moving to the operation area|装甲車内 · 作戦地域へ移動中|En el blindado · rumbo a la zona de operaciones|Dans le blindé · en route vers la zone d'opération|Im Panzerfahrzeug · auf dem Weg ins Einsatzgebiet
+Hedef bölgesine yaklaşıldı|Approaching the target area|目標地域に接近|Nos acercamos a la zona objetivo|Approche de la zone cible|Annäherung an das Zielgebiet
+Temas! Mevzi alın|Contact! Take cover|交戦！遮蔽を取れ|¡Contacto! ¡A cubierto!|Contact ! À couvert !|Feindkontakt! In Deckung!
+Bölge kontrol altında|Area secured|地域を制圧|Zona asegurada|Zone sécurisée|Gebiet gesichert
+Brifing odası · görev planı|Briefing room · mission plan|ブリーフィング室 · 作戦計画|Sala de briefing · plan de misión|Salle de briefing · plan de mission|Besprechungsraum · Einsatzplan
+Hedef bölgesine giriliyor|Entering the target area|目標空域へ進入|Entrando en la zona objetivo|Entrée dans la zone cible|Einflug ins Zielgebiet
+Tehdit! Karşı tedbir|Threat! Countermeasures|脅威！対抗手段|¡Amenaza! Contramedidas|Menace ! Contre-mesures|Bedrohung! Gegenmaßnahmen
+Hedef vuruldu|Target hit|目標命中|Objetivo alcanzado|Cible touchée|Ziel getroffen
+Filo üsse dönüyor|The squadron is returning to base|飛行隊が帰投中|El escuadrón regresa a la base|L'escadron rentre à la base|Die Staffel kehrt zur Basis zurück
+Hedef kuşatıldı|Target surrounded|目標を包囲|Objetivo rodeado|Cible encerclée|Ziel umstellt
+Helikopterdeyiz · iniş noktasına uçuş|In the helicopter · flying to the landing zone|ヘリ内 · 降下地点へ飛行中|En el helicóptero · rumbo a la zona de aterrizaje|Dans l'hélicoptère · vol vers la zone d'atterrissage|Im Hubschrauber · Flug zur Landezone
+Tim iniş noktasına indi|The team has landed at the drop zone|チームが降下地点に到着|El equipo aterrizó en la zona|L'équipe s'est posée sur la zone|Das Team ist in der Landezone
+Hedefe sızılıyor|Infiltrating the target|目標へ潜入中|Infiltrándonos en el objetivo|Infiltration vers la cible|Infiltration zum Ziel
+Baskın başladı|The raid has begun|強襲開始|Comenzó el asalto|L'assaut a commencé|Der Zugriff hat begonnen
+Tim tahliye ediliyor|The team is being extracted|チームを撤収中|El equipo está siendo evacuado|L'équipe est exfiltrée|Das Team wird ausgeflogen
+Karargâh · harekât merkezi|Headquarters · operations center|司令部 · 作戦センター|Cuartel general · centro de operaciones|QG · centre des opérations|Hauptquartier · Operationszentrale
+Birlikler sahada · canlı yayın|Units in the field · live feed|部隊展開中 · ライブ映像|Unidades sobre el terreno · en directo|Unités sur le terrain · en direct|Einheiten im Feld · Live-Bild
+Kritik an · karargâh izliyor|Critical moment · HQ is watching|重大局面 · 司令部が監視中|Momento crítico · el cuartel observa|Moment critique · le QG observe|Kritischer Moment · das HQ beobachtet
+Alarm! Karargâh müdahale ediyor|Alert! HQ is stepping in|警報！司令部が介入|¡Alerta! El cuartel interviene|Alerte ! Le QG intervient|Alarm! Das HQ greift ein
+Hedef ekranda|Target on screen|目標を画面に捕捉|Objetivo en pantalla|Cible à l'écran|Ziel auf dem Schirm
+Harekât tamamlandı|Operation complete|作戦完了|Operación completada|Opération terminée|Einsatz abgeschlossen
 Geçmek için dokun|Tap to skip|タップでスキップ|Toca para saltar|Touchez pour passer|Tippen zum Überspringen
 `);
