@@ -100,8 +100,8 @@ new MutationObserver(()=>{const c=document.querySelector('.cer');if(c&&!c.queryS
 .wpn.lock .w53{filter:grayscale(1) brightness(.5)}
 .title .bg53{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.75;animation:kb53 30s ease-in-out infinite alternate;pointer-events:none}
 .title{position:relative;overflow:hidden}.title>*:not(.bg53):not(canvas){position:relative;z-index:1}
-.cer .cbg53{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;z-index:0;animation:kb53 20s ease-in-out infinite alternate}
-.cer .cin,.cer .cflag,.cer .spot{position:relative;z-index:2}
+.cer .cbg53{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;z-index:0;animation:kb53 20s ease-in-out infinite alternate}
+.cer .cin{position:relative;z-index:2}
 .tr53{position:fixed;inset:0;z-index:9000;background:#000;display:flex;align-items:flex-end;animation:fi53 .5s ease;cursor:pointer}
 .tr53 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kz53 3.4s ease-out forwards}
 .tr53::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.85))}
