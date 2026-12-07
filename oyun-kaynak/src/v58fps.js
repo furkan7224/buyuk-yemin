@@ -53,7 +53,7 @@ function fpsStart58(){
  F58={kind,tier,air,wl,w:wl[0],ammo,imgs,stage:0,en:[],queue:[],fx:[],t:0,st:0,hp:100,cam:.35,camT:.35,aimY:.12,ads:0,expose:0,firing:0,cd:0,relT:0,heat:0,hurt:0,shots:0,hits:0,heads:0,kills:0,total:0,lastHit:-9,phase:'fight',trans:0,shake:0,bob:0,drift:0,done:0,maxCon:2+Math.floor(tier/2)};
  SND58.init();
  const go2d=()=>{fpsUI58();fpsStage58(0);requestAnimationFrame(fpsLoop58)};
- if(fpsGL58()){F58.mode3=1;F58.loading=1;fpsUI58();fpsLoad3D58(()=>{const g=F58;if(!g)return;try{g.m3=window.FPS3D.create({canvas:document.getElementById('fc58'),base:'img/g/',model:'models/soldier.glb',kind:g.kind,tier:g.tier,
+ if(fpsGL58()){F58.mode3=1;F58.loading=1;fpsUI58();fpsLoad3D58(()=>{const g=F58;if(!g)return;try{g.m3=window.FPS3D.create({canvas:document.getElementById('fc58'),base:'img/g/',model:'models/soldier.json',kind:g.kind,tier:g.tier,
    onReady:()=>{if(!F58)return;F58.loading=0;const ld=document.getElementById('fld58');if(ld)ld.remove();fpsStage58(0)},onError:()=>{fpsFallback58()},onHurt:()=>SND58.hurt(),onBoom:()=>SND58.boom()});if(!g.m3)return fpsFallback58();g.fit()}catch(e){fpsFallback58()}},()=>fpsFallback58());requestAnimationFrame(fpsLoop58)}
  else go2d()}
 function fpsGL58(){try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}

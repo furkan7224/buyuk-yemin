@@ -334,7 +334,11 @@ export function create(opts) {
 
   /* ---------- load assets ---------- */
   const loader = new GLTFLoader();
-  loader.load(model, gl => { soldierGLTF = gl; onReady && onReady(); }, undefined, err => { onError && onError(err); });
+  // embedded buffers are turned into blob: URLs (some hosts forbid fetching data: URIs)
+  fetch(model).then(r => r.json()).then(j => {
+    (j.buffers || []).forEach(b => { if (b.uri && b.uri.startsWith('data:')) { const bin = atob(b.uri.slice(b.uri.indexOf(',') + 1)); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); b.uri = URL.createObjectURL(new Blob([u8], { type: 'application/octet-stream' })); } });
+    loader.parse(JSON.stringify(j), '', gl => { soldierGLTF = gl; onReady && onReady(); }, err => { onError && onError(err); });
+  }).catch(err => { onError && onError(err); });
 
   return { resize, render, update, spawn, raycast, blast, impact, blood, explosion, setStage, project, textAt, remove, dispose, cam };
 }
