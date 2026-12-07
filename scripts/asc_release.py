@@ -7,25 +7,23 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.8')
+VERSION = os.environ.get('VERSION', '1.1.9')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Büyük premium güncelleme:\n"
-           "• Harekâta gidiş artık sinematik: denizci gemiyle, karacı zırhlı konvoyla, havacı jetle yola çıkar. Rütben yükseldikçe filon da büyür; direklerde ülkenin bayrağı dalgalanır.\n"
-           "• Harekât adımları, cephanelikteki tüm silahlar, rütbe portreleri ve terfi törenleri yepyeni gerçekçi görsellerle yenilendi.\n"
-           "• Mareşal sonrası devlet makamları, kampanya ve devlet dosyaları premium görünüme kavuştu.\n"
-           "• Bölgeler haritası uydu görünümünde; her bölgenin kendi görseli var.\n"
-           "• Hikâye modları (Esir, Efsane Birlik, Köstebek, Kriz Masası) tamamen yeni sinematik sahne görselleriyle geldi.\n"
+    'tr': ("Yeni: Savaşa gir!\n"
+           "• Harekâtları artık kendin oynayabilirsin: 3D savaş alanında siperden sipere ilerle, tüfek, makineli ve roketatarla düşmanı temizle, tank ve helikopterlere karşı koy.\n"
+           "• Her harekâtın kendi savaş alanı var: şehir sokakları, gece ormanı, dağ geçidi, tünel, çıkarma sahili, liman, gemi güvertesi, siper hattı, havaalanı ve helikopterden hava desteği.\n"
+           "• Taktik kumanda: birliklerini haritada yönet, harekâtı adım adım kazan.\n"
+           "• Hikâye modları artık ana ekranda ve karargâhta; ilk bölüm ücretsiz.\n"
            "• Küçük iyileştirmeler ve hata düzeltmeleri."),
-    'en-US': ("A big premium update:\n"
-              "• Deployment is now cinematic: sailors head out by ship, soldiers by armoured convoy, pilots by jet. Your force grows as you rise in rank, flying your nation's flag.\n"
-              "• Operation stages, every weapon in the armoury, rank portraits and promotion ceremonies have brand-new realistic art.\n"
-              "• Post-Marshal state offices, the campaign and state files have a premium new look.\n"
-              "• The regions map now has a satellite view, and every region has its own image.\n"
-              "• Story modes (Captive, Legendary Company, The Mole, Crisis Room) come with all-new cinematic scene art.\n"
+    'en-US': ("New: Enter the battle!\n"
+              "• Play operations yourself: push from cover to cover on a 3D battlefield with rifle, machine gun and rocket launcher, and take on tanks and helicopters.\n"
+              "• Every operation has its own battlefield: city streets, night forest, mountain pass, tunnel, landing beach, port, ship deck, trench line, airfield and helicopter air support.\n"
+              "• Tactical command: lead your units on the map and win the operation step by step.\n"
+              "• Story modes are now on the home screen and at headquarters; the first chapter is free.\n"
               "• Minor improvements and bug fixes."),
 }
 IAP_TEXT = {
