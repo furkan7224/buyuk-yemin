@@ -86,7 +86,8 @@ export function create(opts) {
   sun.castShadow = !P.under; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0005;
   Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 160 });
   scene.add(sun); scene.add(sun.target);
-  if (NIGHTM) { const fl = new THREE.SpotLight(0xfff1d6, P.under ? 26 : 40, P.under ? 34 : 46, .42, .55, 1.2); fl.position.set(.25, -.15, 0); cam.add(fl); fl.target.position.set(0, -.3, -10); cam.add(fl.target); }
+  let flL = null, flI = 0;
+  if (NIGHTM) { const fl = flL = new THREE.SpotLight(0xfff1d6, P.under ? 26 : 40, P.under ? 34 : 46, .42, .55, 1.2); fl.position.set(.25, -.15, 0); cam.add(fl); fl.target.position.set(0, -.3, -10); cam.add(fl.target); flI = fl.intensity; }
 
   /* backdrop: the Gemini panorama's sky/skyline on a far cylinder */
   const backdrop = new THREE.Mesh(new THREE.CylinderGeometry(320, 320, 220, 64, 1, true, Math.PI * 0.6, Math.PI * 0.8), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, depthWrite: false }));
@@ -123,6 +124,13 @@ export function create(opts) {
   const tree = (x, z, h = rnd(7, 12)) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: treeTex, color: NIGHTM ? 0x4a5670 : 0xd8d8d0, fog: true })); s.scale.set(h * .5, h, 1); s.position.set(x, h / 2 - .1, z); world.add(s); };
   const bush = (x, z, h = rnd(1, 1.8)) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: bushTex, color: NIGHTM ? 0x4a5670 : 0xd0d0c8, fog: true })); s.scale.set(h * 1.4, h, 1); s.position.set(x, h / 2 - .05, z); world.add(s); };
   const plankM = mat('tx_plank', 1);
+  const wreckM = matR('tx_metal', 2, 1, { color: 0xe0b896 }), wreckM2 = matR('tx_metal', 1, 1, { color: 0xb09080 }), tyreM = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 1 }), glassM = new THREE.MeshStandardMaterial({ color: 0x1c2228, roughness: .4, metalness: .3 });
+  const wreck = (x, y, z, ry) => { const g = new THREE.Group(); const add = (m) => { m.castShadow = m.receiveShadow = true; g.add(m); return m; };
+    add(new THREE.Mesh(new THREE.BoxGeometry(1.9, .62, 4.2), wreckM)).position.y = .55;
+    const cab = add(new THREE.Mesh(new THREE.BoxGeometry(1.7, .55, 2.1), wreckM2)); cab.position.set(0, 1.12, -.2); cab.rotation.z = rnd(-.06, .06);
+    [-1, 1].forEach(sx => { const w = add(new THREE.Mesh(new THREE.BoxGeometry(.02, .38, 1.7), glassM)); w.position.set(sx * .86, 1.14, -.2); });
+    [[-.9, 1.35], [.9, 1.35], [-.9, -1.35], [.9, -1.35]].forEach(([wx, wz]) => { const t = add(new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .28, 12), tyreM)); t.rotation.z = Math.PI / 2; t.position.set(wx, .3, wz); });
+    g.position.set(x, 0, z); g.rotation.y = ry; g.rotation.z = rnd(-.04, .04); world.add(g); return g; };
   const crate = (x, z, s = 1.1) => box(s, s, s, plankM, x, s / 2, z, rnd(-.3, .3));
   const water = (w, d, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: texR('tx_water', w / 20, d / 20), roughness: .3, metalness: .1, color: NIGHTM ? 0x56607a : 0xffffff })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); world.add(m); (world.userData.waters = world.userData.waters || []).push(m); return m; };
   const wire = (x, z, len) => { const m = new THREE.MeshStandardMaterial({ color: 0x3a3632, metalness: .6, roughness: .5 }); for (let i = 0; i < len; i += .9) { const c = new THREE.Mesh(new THREE.TorusGeometry(.35, .015, 4, 10), m); c.position.set(x - len / 2 + i, .35, z); c.rotation.y = Math.PI / 2 + rnd(-.3, .3); world.add(c); } };
@@ -140,7 +148,7 @@ export function create(opts) {
   const A = arena;
   if (A === 'sehir' || A === 'kontrol' || A === 'yerleske' || A === 'hvt') {
     for (let z = 10; z > -150; z -= 16) { building(-11, z - 8, 8, rnd(7, 11), 15, 1); building(11, z - 8, 8, rnd(7, 11), 15, -1); }
-    for (let i = 0; i < 4; i++) box(1.9, 1.2, 4.2, new THREE.MeshStandardMaterial({ color: 0x2a2420, roughness: .9 }), rnd(-5, 5), .7, -rnd(10, 120), rnd(-.4, .4));
+    for (let i = 0; i < 4; i++) wreck(rnd(-5, 5), 0, -rnd(10, 120), rnd(-.4, .4));
     lane([0, -38, -76], 6, 4.5, 7, 15, A === 'kontrol' ? ['conc', 'conc', 'sand'] : ['conc', 'sand', 'crate'], pz => [{ x: -3.5, z: pz - 19 }, { x: 3.5, z: pz - 21 }], (pz, si) => { coverAt(pz, A === 'kontrol' ? 'conc' : 'sand'); for (let i = 0; i < 3; i++) rubble(rnd(-5, 5), pz - rnd(4, 20), .8);
       if (A === 'kontrol' && si === 0) { box(2.2, 2.6, 2.2, concM, -6, 1.3, pz - 6); for (let k = 0; k < 4; k++) box(1.8, .9, .6, concM, -3 + k * 2.2, .45, pz - 9 - (k % 2) * 2); }
       if (A === 'hvt' || A === 'yerleske') { lamp(rnd(-6, 6), 4.5, pz - rnd(10, 25), A === 'hvt' ? 0xffb060 : 0xffe0b0, A === 'hvt' ? 12 : 0, 18); } });
@@ -153,7 +161,7 @@ export function create(opts) {
       const deckM = matR('tx_concrete', 2, 12); box(8, .8, 52, deckM, 0, -.4, -37); [-4, 4].forEach(x => box(.3, 1.0, 52, concM, x, .5, -37));
       for (let z = -15; z > -60; z -= 12) box(1.6, 4, 1.6, concM, -3, -2.4, z), box(1.6, 4, 1.6, concM, 3, -2.4, z);
       lane([0, -30, -64], 6, 3.2, 7, 15, ['sand', 'conc', 'crate'], pz => [{ x: -1.8, z: pz - 18 }, { x: 1.8, z: pz - 20 }], (pz, si) => { coverAt(pz, si === 1 ? 'conc' : 'sand'); });
-      box(1.9, 1.2, 4.2, new THREE.MeshStandardMaterial({ color: 0x2a2420 }), 1.5, .7, -24, .3);
+      wreck(1.5, 0, -24, .3);
     } else if (A === 'karakol') {
       // our outpost: sandbag ring around the player, watchtower behind; enemies come out of the forest
       [[0, -1.3, 0], [-3.4, 0, Math.PI / 2], [3.4, 0, Math.PI / 2]].forEach(([x, z, r]) => sandbagWall(x, z, 3.4, r));
@@ -400,6 +408,7 @@ export function create(opts) {
   function resize(w, h) { W = w; H = h; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   const yawR = AIR ? 1.0 : .75;
   function render(g, dt) {
+    if (flL) flL.intensity = flI * (.22 + .78 * Math.min(1, Math.max(0, g.expose || 0)));
     // player transform: crouch behind cover → stand when exposed
     const st = stages[stage] || stages[0];
     if (g.phase === 'move' && stages[stage + 1]) { const k = Math.min(1, g.trans / 1.1); playerZ = st.pz + (stages[stage + 1].pz - st.pz) * (k * k * (3 - 2 * k)); }
