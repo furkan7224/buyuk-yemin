@@ -7,11 +7,15 @@ on:
         required: true
         default: status
         type: choice
-        options: [status, prepare, submit, iapinfo, withdraw, resubmit, release, ship, swap, iapnew]
+        options: [status, sales, prepare, submit, iapinfo, withdraw, resubmit, release, ship, swap, iapnew]
       yayin:
         description: "MANUAL / AFTER_APPROVAL"
         required: false
         default: MANUAL
+      vendor:
+        description: "Satıcı numarası (satış raporu için)"
+        required: false
+        default: ""
       surum:
         description: "Sürüm numarası"
         required: true
@@ -38,4 +42,5 @@ jobs:
           VERSION: ${{ inputs.surum }}
           RELEASE_TYPE: ${{ inputs.yayin }}
           MIN_BUILD: '36'
+          VENDOR: ${{ inputs.vendor }}
         run: python scripts/asc_release.py ${{ inputs.islem }}

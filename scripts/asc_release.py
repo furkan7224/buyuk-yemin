@@ -378,4 +378,28 @@ def iapinfo():
         ls = call('GET', f"/v2/inAppPurchases/{p['id']}/inAppPurchaseLocalizations?limit=20")['data']
         log(pid, p['attributes']['state'], json.dumps([(x['id'][:8], x['attributes']) for x in ls], ensure_ascii=False))
 
-{'prepare': prepare, 'submit': submit, 'status': status, 'iapinfo': iapinfo, 'withdraw': withdraw, 'resubmit': resubmit, 'release': release, 'ship': ship, 'swap': swap, 'iapnew': iapnew}[MODE]()
+def sales():
+    import gzip, io, datetime as dt
+    vn = os.environ.get('VENDOR', '')
+    if not vn:
+        r = S.request('GET', BASE + '/v1/salesReports?filter[frequency]=DAILY&filter[reportType]=SALES&filter[reportSubType]=SUMMARY&filter[vendorNumber]=0', headers={'Authorization': 'Bearer ' + token()})
+        log('VENDOR_YOK', r.status_code, r.text[:400]); return
+    tot = {}
+    for d in range(int(os.environ.get('GUN', '30')), 0, -1):
+        day = (dt.date.today() - dt.timedelta(days=d)).isoformat()
+        r = S.request('GET', BASE + f'/v1/salesReports?filter[frequency]=DAILY&filter[reportType]=SALES&filter[reportSubType]=SUMMARY&filter[vendorNumber]={vn}&filter[reportDate]={day}', headers={'Authorization': 'Bearer ' + token()})
+        if r.status_code != 200:
+            log('GUN', day, r.status_code, r.text[:120].replace(chr(10), ' ')); continue
+        rows = gzip.decompress(r.content).decode().splitlines()
+        h = rows[0].split('\t'); ix = {k: i for i, k in enumerate(h)}
+        inst = iap = 0; rev = 0.0; per = {}; ctry = {}
+        for line in rows[1:]:
+            c = line.split('\t'); t = c[ix['Product Type Identifier']]; u = int(float(c[ix['Units']] or 0))
+            pr = float(c[ix['Developer Proceeds']] or 0) * u
+            if t in ('1', '1F', '1T', 'F1'): inst += u; ctry[c[ix['Country Code']]] = ctry.get(c[ix['Country Code']], 0) + u
+            elif t.startswith('IA') or t in ('FI1',):
+                iap += u; rev += pr; k = c[ix['SKU']]; per[k] = per.get(k, 0) + u
+        log('GUN', day, 'indirme', inst, 'satin_alma', iap, 'gelir', round(rev, 2), c[ix['Currency of Proceeds']] if rows[1:] else '', per, sorted(ctry.items(), key=lambda x: -x[1])[:4])
+
+
+{'prepare': prepare, 'sales': sales, 'submit': submit, 'status': status, 'iapinfo': iapinfo, 'withdraw': withdraw, 'resubmit': resubmit, 'release': release, 'ship': ship, 'swap': swap, 'iapnew': iapnew}[MODE]()
