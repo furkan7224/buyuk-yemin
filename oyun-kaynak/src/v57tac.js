@@ -19,7 +19,7 @@ const TAC57={
     sam:{img:'te_sam',sz:.10,hp:115,rng:.38,dmg:19,rate:1.7,spd:0,sh:'msl',obj:1,aa:1},
     radar:{img:'te_radar',sz:.11,hp:125,rng:0,dmg:0,rate:9,spd:0,obj:1}},
  OWN:{deniz:[['boat','boat'],['boat','boat','boat'],['frigate','boat','boat'],['frigate','boat','boat','heli'],['frigate','frigate','boat','boat','heli']],
-      kara:[['squad','squad'],['squad','squad','squad'],['apc','squad','squad'],['tank','apc','squad'],['tank','tank','apc','heli']],
+      kara:[['squad','squad','squad'],['apc','squad','squad'],['apc','squad','squad'],['tank','apc','squad'],['tank','tank','apc','heli']],
       hava:[['heli'],['heli','heli'],['jet','jet'],['jet','jet','heli'],['jet','jet','jet','jet']]},
  FOE:{deniz:[['battery',.3,.11],['battery',.72,.13],['eboat',.22,.32],['eboat',.55,.36],['eboat',.82,.29],['eboat',.4,.24,2],['battery',.5,.07,3]],
       kara:[['bunker',.34,.11],['bunker',.66,.13],['etank',.28,.33],['etank',.72,.31],['etank',.5,.25,2],['bunker',.5,.06,3]],
@@ -36,7 +36,7 @@ function tacStart57(){
  if(!tacAvail57())return;const o=S.op;const kind=tacKind57(),tier=tacTier57();const night=(typeof B==='function'&&B().k==='ozel')||(S.wx&&S.wx.n==='Sisli');
  const sup=TAC57.SUP[(o.prep&&o.prep.s)||'yok']||TAC57.SUP.yok;
  const own=TAC57.OWN[kind][tier].map((t,i,a)=>{const d=TAC57.U[t];const x=(i+1)/(a.length+1);return {t,own:1,d,x,y:d.d==='air'?.86:.88+(i%2)*.04,a:0,hp:Math.round(d.hp*1.25),mx:Math.round(d.hp*1.25),cd:Math.random()*.5,sel:1,hide:0,tx:null,ty:null,tgt:null,ph:Math.random()*6}});
- const hk=1+.1*tier;
+ const hk=1.2+.1*tier;
  const foe=TAC57.FOE[kind].filter(f=>!(f[3]>tier)).map(([t,x,y])=>{const d=TAC57.E[t];return {t,own:0,d,x,y,a:Math.PI,hp:Math.round(d.hp*hk),mx:Math.round(d.hp*hk),cd:1+Math.random()*1.5,ox:x,oy:y,ph:Math.random()*6}});
  const imgs={};const need=new Set(['tm_'+kind,...own.map(u=>u.d.img),...foe.map(u=>u.d.img)]);
  G57={kind,tier,night,own,foe,fx:[],pr:[],imgs,t:0,lim:110,sup:{n:sup[0],c:sup[1]},supMode:0,strikes:[],salvoCd:0,ret:0,done:0,last:0,marks:[],hint:1};
@@ -90,7 +90,7 @@ function tacBtn57(t){const g=G57;if(!g||g.done)return;const sel=g.own.filter(u=>
  tacHud57(1)}
 function tacNear57(u,list,rng,pref){let b=null,bd=1e9;for(const e of list){if(e.hp<=0)continue;let d=dist57(u,e);if(pref)d*=pref(e);if(d<bd){bd=d;b=e}}return b&&(rng==null||dist57(u,b)<=rng)?b:null}
 function tacShoot57(u,e,mul=1){const g=G57;const sh=u.d.sh;const sp=sh==='mg'?2.4:sh==='shell'?1.4:sh==='msl'?1.1:1.8;
- g.pr.push({x:u.x,y:u.y,sx:u.x,sy:u.y,e,own:u.own,dmg:u.d.dmg*mul*(u.hide?.6:1)*(.85+Math.random()*.3)*(u.own?1:.5*(e.d.d==='air'&&!u.d.aa?.55:1))*(u.d.aa&&e.d.d!=='air'?.35:1),sh,t:0,dur:Math.max(.12,dist57(u,e)/sp),arc:sh==='shell'?.04:0});
+ g.pr.push({x:u.x,y:u.y,sx:u.x,sy:u.y,e,own:u.own,dmg:u.d.dmg*mul*(u.hide?.6:1)*(.85+Math.random()*.3)*(u.own?1:.66*(e.d.d==='air'&&!u.d.aa?.55:1))*(u.d.aa&&e.d.d!=='air'?.35:1),sh,t:0,dur:Math.max(.12,dist57(u,e)/sp),arc:sh==='shell'?.04:0});
  g.fx.push({k:'flash',x:u.x,y:u.y,a:u.a,t:.12,s:u.d.sz})}
 function tacBoom57(x,y,s,big){const g=G57;g.fx.push({k:'boom',x,y,t:big?.9:.55,T:big?.9:.55,s});for(let i=0;i<(big?14:6);i++)g.fx.push({k:'smoke',x:x+(Math.random()-.5)*s*.3,y:y+(Math.random()-.5)*s*.3,vx:(Math.random()-.5)*.02,vy:-.01-Math.random()*.02,t:1.6+Math.random(),T:2.4,s:s*(.3+Math.random()*.4)})}
 function tacHit57(e,dmg){const g=G57;if(e.hp<=0)return;const d=dmg*(e.hide?.4:1);e.hp=Math.max(0,e.hp-d);g.fx.push({k:'num',x:e.x,y:e.y,t:.9,v:Math.round(d),own:e.own});
@@ -105,7 +105,7 @@ function tacUpd57(dt){
   else if(u.tx!=null){mv=[u.tx,u.ty];if(Math.hypot(u.tx-u.x,u.ty-u.y)<.012){u.tx=null;mv=null}}
   if(d.d==='air'&&!mv&&!u.hide){const c=u.cx==null?(u.cx=u.x,u.cy=u.y):0;const r=d.t==='heli'||u.t==='heli'?.012:.07;const w=u.t==='jet'?1.4:.6;mv=null;const ang=u.ph*w;const nx=u.cx+Math.cos(ang)*r*.8,ny=u.cy+Math.sin(ang)*r*.5;u.a=Math.atan2(nx-u.x,-(ny-u.y))||u.a;u.x=nx;u.y=ny}
   else if(mv){u.cx=null;const dx=mv[0]-u.x,dy=mv[1]-u.y,l=Math.hypot(dx,dy)||1;const s=d.spd*dt*(u.t==='jet'?1:1);u.x+=dx/l*Math.min(s,l);u.y+=dy/l*Math.min(s,l)*1;const ta=Math.atan2(dx,-dy);u.a+=((ta-u.a+Math.PI*3)%(Math.PI*2)-Math.PI)*Math.min(1,dt*(u.t==='jet'?4:3));
-   if(d.d==='sea'&&Math.random()<dt*14)g.fx.push({k:'wake',x:u.x-Math.sin(u.a)*d.sz*.12,y:u.y+Math.cos(u.a)*d.sz*.2,t:1.4,T:1.4,s:d.sz*.25});
+   if(d.d==='sea'&&Math.random()<dt*14)g.fx.push({k:'wake',x:u.x-Math.sin(u.a)*d.sz*.12,y:u.y+Math.cos(u.a)*d.sz*.2,t:1.2,T:1.2,s:d.sz*.11});
    if(d.d==='land'&&Math.random()<dt*8)g.fx.push({k:'dust',x:u.x,y:u.y+d.sz*.15,t:1,T:1,s:d.sz*.3})}
   else if(e){const ta=Math.atan2(e.x-u.x,-(e.y-u.y));u.a+=((ta-u.a+Math.PI*3)%(Math.PI*2)-Math.PI)*Math.min(1,dt*3)}
   u.cd-=dt*(u.hide?.6:1);if(e&&u.cd<=0&&dist57(u,e)<=d.rng){tacShoot57(u,e);u.cd=d.rate*(.85+Math.random()*.3)}}
@@ -141,7 +141,7 @@ function tacDraw57(){
    if(air){c.save();c.translate(x+s*.22,y+s*.32);c.rotate(u.a);c.globalAlpha=.35;c.filter='brightness(0) blur(3px)';c.drawImage(im,-w/2,-h/2,w,h);c.restore();c.filter='none';c.globalAlpha=1}
    else{c.save();c.translate(x+s*.04,y+s*.05);c.rotate(u.a);c.globalAlpha=.35;c.filter='brightness(0) blur(2px)';c.drawImage(im,-w/2,-h/2,w,h);c.restore();c.filter='none';c.globalAlpha=1}
    c.save();c.translate(x,y+(air?Math.sin(u.ph*2)*2*g.dp:0));c.rotate(u.a);if(u.flash>0)c.filter='brightness(1.8)';c.drawImage(im,-w/2,-h/2,w,h);c.restore();c.filter='none';
-   if(u.t==='heli'){c.save();c.translate(x,y);c.rotate(u.ph*30);c.strokeStyle='rgba(30,30,30,.35)';c.lineWidth=3*g.dp;c.beginPath();c.moveTo(-s*.5,0);c.lineTo(s*.5,0);c.moveTo(0,-s*.5);c.lineTo(0,s*.5);c.stroke();c.restore()}}
+   if(u.t==='heli'){c.save();c.translate(x,y);c.fillStyle='rgba(40,40,40,.18)';c.beginPath();c.arc(0,0,s*.5,0,7);c.fill();c.rotate(u.ph*25);c.strokeStyle='rgba(20,20,20,.28)';c.lineWidth=4*g.dp;c.beginPath();c.moveTo(-s*.5,0);c.lineTo(s*.5,0);c.stroke();c.restore()}}
   else{c.fillStyle=u.own?'#6f8f4a':'#8a3a30';c.beginPath();c.arc(x,y,s*.3,0,7);c.fill()}
   const bw=s*.7,bh=5*g.dp,by=y-s*.62;c.fillStyle='rgba(0,0,0,.6)';c.fillRect(x-bw/2,by,bw,bh);c.fillStyle=u.own?(u.hp/u.mx>.35?'#8fd16a':'#e0b84a'):'#e0503c';c.fillRect(x-bw/2,by,bw*u.hp/u.mx,bh)};
  g.foe.forEach(drawU);g.own.filter(u=>u.d.d!=='air').forEach(drawU);
