@@ -334,9 +334,32 @@ export function create(opts) {
   function isEnemyPart(obj) { let p = obj; while (p) { if (enemies.some(o => o.m === p)) return true; p = p.parent; } return false; }
   function blast(point, radius) { const out = []; for (const o of enemies) { if (o.dead || o.e.hp <= 0) continue; const d = o.m.position.distanceTo(point) - (o.veh ? 2.5 : 0); if (d < radius) out.push({ e: o.e, f: d < radius * .4 ? 1 : .6 }); } explosion(point, 2.6); return out; }
 
+
+  /* ---------- bayraklar (oyuncunun ülkesi): siper hattına dikili, dalgalanan ---------- */
+  const flags = [];
+  (function () {
+    if (!opts.flagSvg) return;
+    const cv = document.createElement('canvas'); cv.width = 300; cv.height = 200; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+    const im = new Image(); im.onload = () => { const c = cv.getContext('2d'); c.drawImage(im, 0, 0, 300, 200); tex.needsUpdate = true; };
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(opts.flagSvg);
+    const fm = new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: .85, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: NIGHTM ? .2 : .1 });
+    const pm = new THREE.MeshStandardMaterial({ color: 0xb8b8b0, metalness: .6, roughness: .4 });
+    const add = (x, y, z, s = 1, flip = 1) => {
+      const g = new THREE.Group(); const H = 3.1 * s;
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(.035 * s, .045 * s, H, 8), pm); pole.position.y = H / 2; pole.castShadow = true; g.add(pole);
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(.07 * s, 10, 8), new THREE.MeshStandardMaterial({ color: 0xd8b04a, metalness: .8, roughness: .3 })); knob.position.y = H + .04 * s; g.add(knob);
+      const W = 1.35 * s, Hf = .9 * s; const geo = new THREE.PlaneGeometry(W, Hf, 18, 6); geo.translate(W / 2, 0, 0);
+      const fl = new THREE.Mesh(geo, fm); fl.position.set(0, H - Hf / 2 - .05 * s, 0); fl.scale.x = flip; fl.castShadow = true; g.add(fl);
+      g.position.set(x, y, z); scene.add(g); flags.push({ fl, base: geo.attributes.position.array.slice(), W, ph: Math.random() * 6 });
+    };
+    if (AIR) return;
+    const y0 = arena === 'gemi' ? 0 : 0;
+    stages.forEach((st, i) => { add(2.4, y0, st.pz - 6.2, .85, -1); add(-3.1, y0, st.pz - 7.0, .9, 1); });
+  })();
+  function waveFlags(t) { for (const f of flags) { const a = f.fl.geometry.attributes.position; const b = f.base; for (let i = 0; i < a.count; i++) { const x = b[i * 3], y = b[i * 3 + 1]; const k = x / f.W; a.array[i * 3 + 2] = Math.sin(x * 4.2 - t * 6 + f.ph) * .12 * k + Math.sin(y * 3 + t * 4) * .03 * k; a.array[i * 3 + 1] = y - k * k * .06; } a.needsUpdate = true; f.fl.geometry.computeVertexNormals(); } }
   /* ---------- per-frame AI ---------- */
   function update(g, dt) {
-    const cp = camPos(); g.t3 = (g.t3 || 0) + dt;
+    const cp = camPos(); g.t3 = (g.t3 || 0) + dt; waveFlags(g.t3);
     for (const o of enemies) {
       const e = o.e; o.k += dt; o.ph += dt;
       if (e.hp <= 0 && !o.dead) { o.dead = true; o.k = 0; if (o.veh) { explosion(o.m.position.clone().add(new V3(0, 1.5, 0)), o.fly ? 4 : 3.5); o.m.traverse(c => { if (c.isMesh) { c.material = c.material.clone(); c.material.color = new THREE.Color(0x2a2622); if (c.material.map) c.material.map = null; } }); if (o.fly) o.fall = 1; } else { o.mx && o.mx.stopAllAction(); o.fallDir = Math.random() < .5 ? 1 : -1; } }
@@ -408,7 +431,7 @@ export function create(opts) {
   function resize(w, h) { W = w; H = h; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   const yawR = AIR ? 1.0 : .75;
   function render(g, dt) {
-    if (flL) flL.intensity = flI * (.22 + .78 * Math.min(1, Math.max(0, g.expose || 0)));
+    if (flL) flL.intensity = flI * (.07 + .93 * Math.min(1, Math.max(0, g.expose || 0)));
     // player transform: crouch behind cover → stand when exposed
     const st = stages[stage] || stages[0];
     if (g.phase === 'move' && stages[stage + 1]) { const k = Math.min(1, g.trans / 1.1); playerZ = st.pz + (stages[stage + 1].pz - st.pz) * (k * k * (3 - 2 * k)); }
