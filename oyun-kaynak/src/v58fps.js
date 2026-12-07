@@ -16,6 +16,7 @@ const FPS58={
     rpg:{img:'fe_rpg',hp:100,h:.30,dmg:15,aim:[2.6,3.6],kind:'inf'},
     truck:{img:'fe_truck',hp:320,h:.26,dmg:4,aim:[1.6,2.4],kind:'veh',burst:4},
     tank:{img:'fe_tank',hp:720,h:.27,dmg:20,aim:[3.4,4.4],kind:'veh',boss:1},
+    boat:{img:'fe_truck',hp:340,h:.26,dmg:4,aim:[1.6,2.4],kind:'veh',burst:4},
     heli:{img:'fe_heli',hp:520,h:.24,dmg:12,aim:[2.6,3.4],kind:'veh',boss:1,fly:1}},
  // stage plans: [pano, foreground, waves, boss]
  ST:{kara:[['fps_kara1','fg_sandbag',['rifle','rifle','kneel','rifle','kneel'],null],
@@ -28,6 +29,17 @@ const FPS58={
            ['fps_hava2','heli',['rifle','rpg','truck','rifle','tank','kneel'],null],
            ['fps_hava3','heli',['rifle','rpg','rifle','truck'],'heli']]},
  STAGEN:['Giriş hattı','Ara hedef','Ana hedef'],
+ // operation → 3D battlefield
+ OPA:{devriye:'orman',pusu:'orman',kesif:'dag',karakol:'karakol',kontrol:'kontrol',konvoy:'konvoy',koy:'sehir',tepe:'dag',hat:'cephe',kusatma:'cephe',
+  onleme:'gemi',denizalti:'gemi',cikarma:'sahil',kurtarma:'gemi',onleme_hava:'hava_us',yhd:'hava_cephe',radar:'radar',kacak:'dag',hvt:'hvt',kopru:'kopru',
+  csar:'dag',tunel:'tunel',avci:'sehir',elcilik:'yerleske',liman:'liman',havaalani:'havaalani',kesif_ucus:'hava_us',us_savunma:'hava_us',sead:'hava_us',
+  hava_kopru:'hava_us',tanker:'hava_us',mayin:'gemi',abluka:'gemi',batan_tekne:'gemi'},
+ // stage-2 vehicle and final boss per battlefield
+ ARV:{sehir:['truck','tank'],kontrol:['truck','truck'],yerleske:['truck','truck'],hvt:['truck','truck'],orman:['truck','truck'],karakol:['truck','truck'],kopru:['truck','truck'],
+  radar:['truck','heli'],dag:['truck','heli'],konvoy:['truck','tank'],tunel:[null,null],sahil:['truck','heli'],liman:['truck','heli'],gemi:['boat','heli'],
+  hava_us:['truck','heli'],hava_cephe:['truck','tank'],havaalani:['truck','heli'],cephe:['truck','tank']},
+ ARN:{sehir:'Şehir',kontrol:'Kontrol noktası',yerleske:'Elçilik yerleşkesi',hvt:'Gece baskını',orman:'Gece ormanı',karakol:'Karakol',kopru:'Köprü',radar:'Radar tesisi',
+  dag:'Dağ geçidi',konvoy:'Konvoy yolu',tunel:'Tünel',sahil:'Çıkarma sahili',liman:'Liman',gemi:'Gemi güvertesi',hava_us:'Hava üssü',hava_cephe:'Cephe üstü',havaalani:'Havaalanı',cephe:'Siper hattı'},
  // panorama ground geometry: horizon, feet band, size factor, horizontal band
  PM:{fps_kara1:[.52,.64,.86,1.25,.03,.97],fps_kara2:[.5,.64,.86,1.25,.03,.97],fps_kara3:[.62,.74,.9,1.25,.05,.95],
      fps_deniz1:[.34,.4,.56,1.55,.02,.6],fps_deniz2:[.48,.62,.86,1.25,.03,.97],fps_deniz3:[.55,.66,.86,1.25,.15,.85],
@@ -45,21 +57,29 @@ const SND58=(function(){let ctx=null,nb=null,on=true;try{if(localStorage.getItem
 
 function fpsStart58(){
  if(!fpsAvail58())return;const kind=fpsKind58();let tier=0;try{tier=typeof tacTier57==='function'?tacTier57():0}catch(e){}
- const o=S.op;const air=kind==='hava';
+ const o=S.op;const arena=fpsArena58(kind);const air=/^hava_/.test(arena);
  const wl=air?['mini','rkt']:(tier>=2?['rifle','mg','rpg']:['rifle','rpg']);
  const ammo={};wl.forEach(k=>{const w=FPS58.W[k];ammo[k]={m:w.mag,r:w.res+(k==='rpg'||k==='rkt'?tier:0)}});
  const imgs={};const need=new Set();FPS58.ST[kind].forEach(s=>{need.add(s[0]);if(s[1]!=='heli')need.add(s[1]);s[2].forEach(e=>need.add(FPS58.E[e].img));if(s[3])need.add(FPS58.E[s[3]].img)});wl.forEach(k=>need.add(FPS58.W[k].img));
  need.forEach(n=>{const im=new Image();im.decoding='async';im.src='img/g/'+n+'.webp';imgs[n]=im});
- F58={kind,tier,air,wl,w:wl[0],ammo,imgs,stage:0,en:[],queue:[],fx:[],t:0,st:0,hp:100,cam:.35,camT:.35,aimY:.12,ads:0,expose:0,firing:0,cd:0,relT:0,heat:0,hurt:0,shots:0,hits:0,heads:0,kills:0,total:0,lastHit:-9,phase:'fight',trans:0,shake:0,bob:0,drift:0,done:0,maxCon:2+Math.floor(tier/2)};
+ F58={kind,arena,tier,air,wl,w:wl[0],ammo,imgs,stage:0,en:[],queue:[],fx:[],t:0,st:0,hp:100,cam:.35,camT:.35,aimY:.12,ads:0,expose:0,firing:0,cd:0,relT:0,heat:0,hurt:0,shots:0,hits:0,heads:0,kills:0,total:0,lastHit:-9,phase:'fight',trans:0,shake:0,bob:0,drift:0,done:0,maxCon:2+Math.floor(tier/2)};
  SND58.init();
  const go2d=()=>{fpsUI58();fpsStage58(0);requestAnimationFrame(fpsLoop58)};
- if(fpsGL58()){F58.mode3=1;F58.loading=1;fpsUI58();fpsLoad3D58(()=>{const g=F58;if(!g)return;try{g.m3=window.FPS3D.create({canvas:document.getElementById('fc58'),base:'img/g/',model:'models/soldier.json',kind:g.kind,tier:g.tier,
+ if(fpsGL58()){F58.mode3=1;F58.loading=1;fpsUI58();fpsLoad3D58(()=>{const g=F58;if(!g)return;try{g.m3=window.FPS3D.create({canvas:document.getElementById('fc58'),base:'img/g/',model:'models/soldier.json',kind:g.kind,tier:g.tier,arena:g.arena,
    onReady:()=>{if(!F58)return;F58.loading=0;const ld=document.getElementById('fld58');if(ld)ld.remove();fpsStage58(0)},onError:()=>{fpsFallback58()},onHurt:(dm,a)=>{SND58.hurt();if(F58){(F58.dirHits=F58.dirHits||[]).push({a:a||0,t:1.2})}},onBoom:()=>SND58.boom()});if(!g.m3)return fpsFallback58();g.fit()}catch(e){fpsFallback58()}},()=>fpsFallback58());requestAnimationFrame(fpsLoop58)}
  else go2d()}
+function fpsArena58(kind){let a=null;try{a=FPS58.OPA[S.op&&S.op.id]}catch(e){}
+ const k=(typeof B==='function'&&B().k)||'kara';
+ if(S&&S.op&&S.op.id==='cephe')a=k==='hava'?'hava_cephe':(k==='deniz'||k==='sahil')?'sahil':'cephe';
+ if(S&&S.op&&S.op.id==='kacak'&&k==='sahil')a='liman';
+ if(S&&S.op&&S.op.id==='havaalani'&&k==='hava')a='hava_us';
+ return a||(kind==='hava'?'hava_us':kind==='deniz'?'sahil':'sehir')}
 function fpsGL58(){try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function fpsLoad3D58(ok,bad){if(window.FPS3D)return ok();const sc=document.createElement('script');sc.src='fps3d.js';sc.onload=()=>window.FPS3D?ok():bad();sc.onerror=bad;document.head.appendChild(sc)}
 function fpsFallback58(){const g=F58;if(!g)return;const el=document.getElementById('fps58');if(el)el.remove();g.mode3=0;g.m3=null;g.loading=0;fpsUI58();fpsStage58(0)}
-function fpsStage58(i){const g=F58;const s=FPS58.ST[g.kind][i];g.stage=i;g.en=[];g.queue=s[2].slice();const extra=Math.min(3,g.tier);for(let k=0;k<extra;k++)g.queue.push(['rifle','kneel','rpg'][k%3]);
+function fpsStage58(i){const g=F58;const s=FPS58.ST[g.kind][i];g.stage=i;g.en=[];g.queue=s[2].slice();
+ if(g.mode3){const v=FPS58.ARV[g.arena]||['truck','tank'];g.queue=[['rifle','rifle','kneel','rifle','kneel'],['rifle','rpg','kneel','rifle',v[0]||'rpg','rifle'],['rifle','kneel','rpg','rifle','rpg']][i].slice();if(i===2&&v[1])g.queue.push(v[1]);if(i===2&&!v[1])g.queue.push('rpg','rpg');
+  const extra=Math.min(3,g.tier);for(let k=0;k<extra;k++)g.queue.push(['rifle','kneel','rpg'][k%3]);g.total+=g.queue.length;g.spawnT=1.2;g.phase='fight';if(g.m3){g.m3.setStage(i);g.cam=g.camT=.5;g.aimY=0}fpsHud58(1);return}const extra=Math.min(3,g.tier);for(let k=0;k<extra;k++)g.queue.push(['rifle','kneel','rpg'][k%3]);
  if(s[3])g.queue.push(s[3]);g.total+=g.queue.length;g.spawnT=1.2;g.phase='fight';if(g.m3){g.m3.setStage(i);g.cam=g.camT=.5;g.aimY=0}else g.cam=g.camT=.35;fpsHud58(1)}
 function fpsUI58(){const g=F58;const el=document.createElement('div');el.className='fps58';el.id='fps58';
  el.innerHTML=`<div class="fpsr58" id="fpsr58"><canvas id="fc58"></canvas>${g.mode3?'<canvas id="fo58" class="fo58"></canvas><div class="fld58" id="fld58"><div class="fldi58"><b>Cephe hazırlanıyor…</b><i></i></div></div>':''}
@@ -195,7 +215,7 @@ function fpsDraw58(){const g=F58,c=g.cx,V=fpsView58();const {W,H}=V;c.save();c.c
  const cr=document.getElementById('fcross58');if(cr){cr.style.top=((.47+(g.aimY||0))*100)+'%';cr.style.opacity=g.expose>.3?1:.35;cr.classList.toggle('ads',!!g.ads);cr.classList.toggle('hit',g.t-(g.lastShotHit||-9)<.1)}}
 function fpsHud58(force){const g=F58;if(!g)return;if(!force&&g.t-(g.lh||0)<.15)return;g.lh=g.t;
  const s=FPS58.ST[g.kind][g.stage];const left=g.queue.length+g.en.filter(e=>e.hp>0).length;
- const sg=document.getElementById('fstg58');if(sg)sg.textContent=(g.stage+1)+'/3 '+FPS58.STAGEN[g.stage];
+ const sg=document.getElementById('fstg58');if(sg)sg.innerHTML=(g.mode3&&FPS58.ARN[g.arena]?`<span>${FPS58.ARN[g.arena]}</span> · `:'')+`<span>${FPS58.STAGEN[g.stage]}</span> ${g.stage+1}/3`;
  const ob=document.getElementById('fobj58');if(ob)ob.innerHTML=g.phase==='clear'?'<b class="g58">Bölge temizlendi</b>':`Düşman <b>${left}</b> · Etkisiz <b>${g.kills}</b>`;
  const hb=document.getElementById('fhpb58');if(hb){hb.style.width=g.hp+'%';hb.style.background=g.hp>50?'#8fd16a':g.hp>25?'#e0b84a':'#e0503c'}const ht=document.getElementById('fhpt58');if(ht)ht.textContent=Math.ceil(g.hp);
  const w=FPS58.W[g.w],am=g.ammo[g.w];const ae=document.getElementById('fam58');if(ae)ae.textContent=w.heat?('Isı %'+Math.round(g.heat*100)):g.relT>0?'Dolduruluyor':(am.m+' / '+am.r);
@@ -300,4 +320,22 @@ Etkisiz düşman|Enemies down|撃破数|Enemigos abatidos|Ennemis neutralisés|F
 İsabet|Accuracy|命中率|Precisión|Précision|Treffer
 Kafadan vuruş|Headshots|ヘッドショット|Tiros a la cabeza|Tirs à la tête|Kopftreffer
 Hat|Lines|戦線|Líneas|Lignes|Linien
+Şehir|City|市街地|Ciudad|Ville|Stadt
+Kontrol noktası|Checkpoint|検問所|Puesto de control|Point de contrôle|Kontrollpunkt
+Elçilik yerleşkesi|Embassy compound|大使館敷地|Recinto de la embajada|Enceinte de l'ambassade|Botschaftsgelände
+Gece baskını|Night raid|夜襲|Asalto nocturno|Raid nocturne|Nachtangriff
+Gece ormanı|Night forest|夜の森|Bosque nocturno|Forêt de nuit|Nachtwald
+Karakol|Outpost|前哨基地|Puesto avanzado|Avant-poste|Außenposten
+Köprü|Bridge|橋|Puente|Pont|Brücke
+Radar tesisi|Radar site|レーダー施設|Estación de radar|Site radar|Radarstation
+Dağ geçidi|Mountain pass|山道|Paso de montaña|Col de montagne|Gebirgspass
+Konvoy yolu|Convoy road|輸送路|Ruta del convoy|Route du convoi|Konvoistraße
+Tünel|Tunnel|トンネル|Túnel|Tunnel|Tunnel
+Çıkarma sahili|Landing beach|上陸海岸|Playa de desembarco|Plage de débarquement|Landungsstrand
+Liman|Harbour|港|Puerto|Port|Hafen
+Gemi güvertesi|Ship deck|甲板|Cubierta del barco|Pont du navire|Schiffsdeck
+Hava üssü|Air base|空軍基地|Base aérea|Base aérienne|Luftwaffenstützpunkt
+Cephe üstü|Over the front|前線上空|Sobre el frente|Au-dessus du front|Über der Front
+Havaalanı|Airport|空港|Aeropuerto|Aéroport|Flughafen
+Siper hattı|Trench line|塹壕線|Línea de trincheras|Ligne de tranchées|Schützengraben
 Cephe hazırlanıyor…|Preparing the front…|前線を準備中…|Preparando el frente…|Préparation du front…|Front wird vorbereitet…`);
