@@ -23,9 +23,9 @@ function smokeTex() {
 
 /* ---------- world presets ---------- */
 const PRESET = {
-  kara: { fog: 0xc29a78, fogN: 22, fogF: 130, hemiS: 0xffe0bf, hemiG: 0x4b3a2a, hemiI: 1.15, sun: 0xffc48a, sunI: 2.7, sunPos: [-30, 22, -40], ground: 'tx_dirt', gRep: 26, tint: 0xa79a84, pano: 'fps_kara1' },
-  deniz: { fog: 0xb4c0c8, fogN: 20, fogF: 140, hemiS: 0xdfe9f2, hemiG: 0x5a5448, hemiI: 1.25, sun: 0xfff1dc, sunI: 2.2, sunPos: [25, 30, -40], ground: 'tx_sand', gRep: 30, tint: 0x9a927e, pano: 'fps_deniz1' },
-  hava: { fog: 0xd8bf95, fogN: 60, fogF: 260, hemiS: 0xfff0d8, hemiG: 0x8a6c48, hemiI: 1.3, sun: 0xffe2b0, sunI: 2.8, sunPos: [-40, 60, -20], ground: 'tx_sand', gRep: 40, tint: 0xa0927a, pano: 'fps_hava1' }
+  kara: { fog: 0xc29a78, fogN: 22, fogF: 130, hemiS: 0xffe0bf, hemiG: 0x4b3a2a, hemiI: 1.15, sun: 0xffc48a, sunI: 2.7, sunPos: [-30, 22, -40], ground: 'tx_dirt', gRep: 26, tint: 0x8f977a, pano: 'fps_kara1' },
+  deniz: { fog: 0xb4c0c8, fogN: 20, fogF: 140, hemiS: 0xdfe9f2, hemiG: 0x5a5448, hemiI: 1.25, sun: 0xfff1dc, sunI: 2.2, sunPos: [25, 30, -40], ground: 'tx_sand', gRep: 30, tint: 0x8f977a, pano: 'fps_deniz1' },
+  hava: { fog: 0xd8bf95, fogN: 60, fogF: 260, hemiS: 0xfff0d8, hemiG: 0x8a6c48, hemiI: 1.3, sun: 0xffe2b0, sunI: 2.8, sunPos: [-40, 60, -20], ground: 'tx_sand', gRep: 40, tint: 0x8f977a, pano: 'fps_hava1' }
 };
 
 export function create(opts) {
@@ -194,6 +194,8 @@ export function create(opts) {
   const sparkT = radialTex([[0, 'rgba(255,255,255,1)'], [.4, 'rgba(255,220,150,.8)'], [1, 'rgba(255,180,80,0)']], 32);
   const fx = [];
   const sprite = (t, pos, s, life, o = {}) => { const m = new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, blending: o.add ? THREE.AdditiveBlending : THREE.NormalBlending, color: o.color || 0xffffff, opacity: o.op ?? 1, fog: !o.add }); const sp = new THREE.Sprite(m); sp.position.copy(pos); sp.scale.set(s, s, s); fxGroup.add(sp); fx.push({ sp, life, T: life, grow: o.grow || 0, vel: o.vel || null, fade: o.fade ?? 1, s0: s }); return sp; };
+  const beamGeo = new THREE.CylinderGeometry(1, 1, 1, 6, 1, true); beamGeo.rotateX(Math.PI / 2); beamGeo.translate(0, 0, .5);
+  const beam = (a, b, col, w, life) => { const m = new THREE.Mesh(beamGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); m.position.copy(a); m.lookAt(b); m.scale.set(w, w, a.distanceTo(b)); fxGroup.add(m); fx.push({ beam: m, life, T: life }); };
   const tracer = (a, b, col = 0xffe2a0, life = .07) => { const g = new THREE.BufferGeometry().setFromPoints([a.clone(), b.clone()]); const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false })); fxGroup.add(l); fx.push({ line: l, life, T: life }); };
   const explosion = (p, s = 3) => { sprite(fireT, p.clone().add(new V3(0, s * .3, 0)), s * 1.4, .55, { add: 1, grow: s * 3 }); for (let i = 0; i < 9; i++) sprite(smT, p.clone().add(new V3(rnd(-1, 1) * s * .4, rnd(.2, 1) * s * .5, rnd(-1, 1) * s * .4)), s * rnd(.8, 1.4), rnd(2.2, 3.4), { color: 0x2c2824, op: .85, grow: s * .8, vel: new V3(rnd(-.4, .4), rnd(.8, 1.6), rnd(-.4, .4)) }); for (let i = 0; i < 10; i++) sprite(sparkT, p.clone().add(new V3(0, .5, 0)), .35, rnd(.4, .8), { add: 1, vel: new V3(rnd(-6, 6), rnd(3, 9), rnd(-6, 6)) }); };
   const impact = (p, veh) => { sprite(sparkT, p, veh ? .5 : .3, .15, { add: 1 }); sprite(smT, p, veh ? .6 : .45, .6, { color: veh ? 0x777777 : 0xa08a6a, op: .7, grow: .8 }); };
@@ -227,7 +229,7 @@ export function create(opts) {
     enemies.push(o); e._o = o; return o;
   }
   const camPos = () => cam.getWorldPosition(tmp2);
-  function faceTo(obj, p, rate, dt) { const dx = p.x - obj.position.x, dz = p.z - obj.position.z; const ta = Math.atan2(dx, dz); let d = ta - obj.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); obj.rotation.y += d * Math.min(1, rate * dt); }
+  function faceTo(obj, p, rate, dt, off = 0) { const dx = p.x - obj.position.x, dz = p.z - obj.position.z; const ta = Math.atan2(dx, dz) + off; let d = ta - obj.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); obj.rotation.y += d * Math.min(1, rate * dt); }
   function hitBoxes(o) {
     const p = o.m.position;
     if (o.veh) { const [w, h, d] = o.m.userData.hb; const c = new V3(p.x, p.y + h / 2 + (o.fly ? -h / 2 : 0), p.z); return [{ min: new V3(c.x - w / 2, c.y - h / 2, c.z - d / 2), max: new V3(c.x + w / 2, c.y + h / 2, c.z + d / 2), head: false }]; }
@@ -270,8 +272,8 @@ export function create(opts) {
         if (o.state === 'enter' && (L <= .5 || o.k > 10)) { o.state = 'aim'; o.k = 0; }
       } else {
         // soldier
-        if (o.state === 'enter') { const d = o.target.clone().sub(o.m.position); d.y = 0; const L = d.length(); if (L > .25) { faceTo(o.m, o.target, 6, dt); o.m.position.addScaledVector(d.normalize(), Math.min(L, dt * 4.2)); } else { o.state = 'aim'; o.k = 0; o.play('Idle'); } }
-        else { faceTo(o.m, cp, 5, dt); }
+        if (o.state === 'enter') { const d = o.target.clone().sub(o.m.position); d.y = 0; const L = d.length(); if (L > .25) { faceTo(o.m, o.target, 6, dt, Math.PI); o.m.position.addScaledVector(d.normalize(), Math.min(L, dt * 4.2)); } else { o.state = 'aim'; o.k = 0; o.play('Idle'); } }
+        else { faceTo(o.m, cp, 5, dt, Math.PI); }
         // duck behind cover / pop up
         const wantDuck = e.st === 'duck'; o.duckY = (o.duckY || 0) + ((wantDuck ? 1.05 : (o.crouchH || 0)) - (o.duckY || 0)) * Math.min(1, dt * 7); o.m.position.y = -o.duckY;
         o.mx.update(dt);
@@ -290,7 +292,7 @@ export function create(opts) {
       if (e.st === 'duck') { e.k += dt; if (e.k > 1.1 + Math.random() * .8) { e.st = 'aim'; e.k = 0; } }
     }
     // fx
-    for (let i = fx.length - 1; i >= 0; i--) { const f = fx[i]; f.life -= dt; const k = Math.max(0, f.life / f.T); if (f.sp) { if (f.grow) { const s = f.sp.scale.x + f.grow * dt; f.sp.scale.set(s, s, s); } if (f.vel) { f.sp.position.addScaledVector(f.vel, dt); f.vel.y -= f.sp.material.blending === THREE.AdditiveBlending ? 9 * dt : 0; } f.sp.material.opacity = (f.sp.material.userData.o0 ?? (f.sp.material.userData.o0 = f.sp.material.opacity)) * (f.fade ? k : 1); } if (f.line) f.line.material.opacity = k; if (f.life <= 0) { if (f.sp) { fxGroup.remove(f.sp); f.sp.material.dispose(); } if (f.line) { fxGroup.remove(f.line); f.line.geometry.dispose(); } fx.splice(i, 1); } }
+    for (let i = fx.length - 1; i >= 0; i--) { const f = fx[i]; f.life -= dt; const k = Math.max(0, f.life / f.T); if (f.sp) { if (f.grow) { const s = f.sp.scale.x + f.grow * dt; f.sp.scale.set(s, s, s); } if (f.vel) { f.sp.position.addScaledVector(f.vel, dt); f.vel.y -= f.sp.material.blending === THREE.AdditiveBlending ? 9 * dt : 0; } f.sp.material.opacity = (f.sp.material.userData.o0 ?? (f.sp.material.userData.o0 = f.sp.material.opacity)) * (f.fade ? k : 1); } if (f.line) f.line.material.opacity = k; if (f.beam) f.beam.material.opacity = k; if (f.life <= 0) { if (f.sp) { fxGroup.remove(f.sp); f.sp.material.dispose(); } if (f.line) { fxGroup.remove(f.line); f.line.geometry.dispose(); } if (f.beam) { fxGroup.remove(f.beam); f.beam.material.dispose(); } fx.splice(i, 1); } }
     if (world.userData.water) { const t = world.userData.water.material.map; t.offset.y += dt * .01; t.offset.x = Math.sin(g.t3 * .3) * .02; }
   }
   function muzzleWorld(o) {
@@ -298,13 +300,16 @@ export function create(opts) {
     if (o.gun) { return o.gun.localToWorld(new V3(0, 0, o.t === 'rpg' ? .7 : .6)); }
     return o.m.position.clone().add(new V3(0, 1.4, 0));
   }
+  function shooterAngle(o) { const v = o.m.position.clone().sub(cam.position); const f = new V3(0, 0, -1).applyQuaternion(cam.quaternion); f.y = 0; v.y = 0; const a = Math.atan2(v.x, -v.z) - Math.atan2(f.x, -f.z); return Math.atan2(Math.sin(a), Math.cos(a)); }
+  function hitFlash(o) { if (!o || o.veh) return; o.m.traverse(c => { if (c.isMesh && c.material.emissive) { c.material.emissive.setRGB(.9, .15, .1); clearTimeout(c.userData.hf); c.userData.hf = setTimeout(() => c.material.emissive.setRGB(0, 0, 0), 90); } }); }
+  function playerTracer(to) { const a = cam.localToWorld(new V3(.22, -.2, -.5)); beam(a, to, 0xffe9a8, .012, .06); }
   function fireAt(g, o) {
     const e = o.e; const mz = muzzleWorld(o); const cp = camPos();
     const n = e.d.burst || 1; const big = e.d.dmg >= 15;
-    for (let i = 0; i < n; i++) setTimeout(() => { if (o.dead) return; const m2 = muzzleWorld(o); sprite(flashT, m2, o.veh ? 1.6 : .55, .07, { add: 1 }); const miss = new V3(rnd(-1, 1), rnd(-.6, .8), rnd(-1, 1)).multiplyScalar(g.expose > .45 ? .25 : 1.2); tracer(m2, cp.clone().add(miss), big ? 0xffb070 : 0xffe2a0, big ? .25 : .07); }, i * 90);
+    for (let i = 0; i < n; i++) setTimeout(() => { if (o.dead) return; const m2 = muzzleWorld(o); sprite(flashT, m2, o.veh ? 2.2 : 1.1, .1, { add: 1 }); const miss = new V3(rnd(-1, 1), rnd(-.6, .4), 0).multiplyScalar(g.expose > .45 ? .35 : 1.4); const end = cp.clone().add(miss); end.z += 1.5; beam(m2, end, big ? 0xff7a40 : 0xff5a30, big ? .07 : .035, big ? .3 : .16); }, i * 90);
     if (g.expose > .45) {
       const acc = o.veh ? .85 : .62 - .04 * stage + .03 * tier; let dm = 0; for (let i = 0; i < n; i++) if (Math.random() < acc) dm += e.d.dmg * (n > 1 ? .5 : 1);
-      if (dm > 0) { g.hp -= dm; g.hurt = 1; g.lastHit = g.t; g.shake = Math.max(g.shake || 0, big ? 1 : .5); opts.onHurt && opts.onHurt(dm); }
+      if (dm > 0) { g.hp -= dm; g.hurt = 1; g.lastHit = g.t; g.shake = Math.max(g.shake || 0, big ? 1 : .5); opts.onHurt && opts.onHurt(dm, shooterAngle(o)); }
     } else if (big) { const p = camPos().clone(); p.z -= 1.4; p.y = .6; explosion(p, 1.6); g.shake = Math.max(g.shake || 0, .7); opts.onBoom && opts.onBoom(); }
   }
 
@@ -340,6 +345,6 @@ export function create(opts) {
     loader.parse(JSON.stringify(j), '', gl => { soldierGLTF = gl; onReady && onReady(); }, err => { onError && onError(err); });
   }).catch(err => { onError && onError(err); });
 
-  return { resize, render, update, spawn, raycast, blast, impact, blood, explosion, setStage, project, textAt, remove, dispose, cam };
+  return { resize, render, update, spawn, raycast, blast, impact, blood, explosion, setStage, project, textAt, remove, dispose, cam, playerTracer, hitFlash: e => hitFlash(e && e._o) };
 }
 window.FPS3D = { create };
