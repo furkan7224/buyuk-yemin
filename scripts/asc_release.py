@@ -110,8 +110,8 @@ def prepare():
             attrs['whatsNew'] = WHATS_NEW[loc]
         call('PATCH', f"/v1/appStoreVersionLocalizations/{l['id']}", {'data': {'type': 'appStoreVersionLocalizations', 'id': l['id'], 'attributes': attrs}})
         log('Metinler güncellendi:', loc)
-    # satın alma ürünleri
-    iaps = call('GET', f'/v1/apps/{APP_ID}/inAppPurchasesV2?limit=50')['data']
+    # satın alma ürünleri (yalnızca metinleri değişince: IAP_SYNC=1)
+    iaps = call('GET', f'/v1/apps/{APP_ID}/inAppPurchasesV2?limit=50')['data'] if os.environ.get('IAP_SYNC') == '1' else []
     for p in iaps:
         pid = p['attributes']['productId'].split('.')[-1]
         if pid not in IAP_TEXT:
@@ -187,8 +187,8 @@ def submit():
               'relationships': {'reviewSubmission': {'data': {'type': 'reviewSubmissions', 'id': sid}},
                                 'appStoreVersion': {'data': {'type': 'appStoreVersions', 'id': v['id']}}}}})
         log('Sürüm inceleme kaydına eklendi')
-    # değişen satın alma ürünleri: onaylı ürün metni değiştiyse ayrıca gönderilir
-    iaps = call('GET', f'/v1/apps/{APP_ID}/inAppPurchasesV2?limit=50')['data']
+    # değişen satın alma ürünleri: onaylı ürün metni değiştiyse ayrıca gönderilir (IAP_SYNC=1)
+    iaps = call('GET', f'/v1/apps/{APP_ID}/inAppPurchasesV2?limit=50')['data'] if os.environ.get('IAP_SYNC') == '1' else []
     for p in iaps:
         pid = p['attributes']['productId'].split('.')[-1]
         if pid in IAP_TEXT:
