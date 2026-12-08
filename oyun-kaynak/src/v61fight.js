@@ -96,3 +96,47 @@ Son hat|Last line|最終線|Última línea|Dernière ligne|Letzte Linie
 Sırt|Ridge|尾根|Cresta|Crête|Kamm
 Nöbet kulübesi|Guard hut|番小屋|Garita|Guérite|Wachhäuschen
 Köprü|Bridge|橋|Puente|Pont|Brücke`);
+
+/* ---- görünürlük: hikâye girişinde çatışma listesi (doğrudan oynanabilir), kapakta rozet ---- */
+function fight61List(tid){const t=tale32(tid);const F=FIGHT61[tid];if(!t||!F)return [];const L=[];
+ for(const sid in F)for(const i in F[sid]){const sc=t.scenes[sid];if(sc)L.push({sid,i:+i,c:sc.c||0,f:F[sid][i]})}return L.sort((a,b)=>a.c-b.c)}
+function fight61Practice(v){const [tid,sid,i]=String(v).split('|');const it=fight61List(tid).find(x=>x.sid===sid&&x.i===+i);if(!it||!fight61Can())return;
+ if(it.c>0&&!hasStory32()){try{A.store33('p')}catch(e){}return}const f=it.f;
+ fpsStart58({kind:'kara',arena:f.arena,q:f.q,sn:f.sn,allies:f.allies,tier:f.tier||1,wl:f.wl,ti:f.ti,cb:r=>{try{toast(r.win?'Çatışmayı kazandın.':'Çatışma kötü geçti.')}catch(e){}render()}})}
+if(typeof A32!=='undefined')A32.fg61p=v=>fight61Practice(v);
+if(typeof vTaleIntro32==='function'){const _vi61=vTaleIntro32;vTaleIntro32=function(t){let h=_vi61.apply(this,arguments);try{const L=fight61List(t.id);if(!L.length)return h;
+ const pk=hasStory32();const blk=`<div class="fl61"><div class="fl61h"><b>🎯 Elle oynanan çatışmalar</b><small>Hikâyede bu anlara geldiğinde savaşa kendin girersin. Buradan da hemen deneyebilirsin.</small></div>
+  ${L.map(x=>{const lk=x.c>0&&!pk;return `<button class="fl61r${lk?' lk':''}" data-a="fg61p" data-v="${t.id}|${x.sid}|${x.i}"><span class="fl61c">${x.c+1}. bölüm</span><span class="grow"><b>${esc(x.f.ti)}</b><small>${x.f.allies?`Yanında ${x.f.allies} asker`:'Tek başınasın'} · ${x.f.q.length} hat</small></span><em>${lk?'🔒 Paket':'Oyna ›'}</em></button>`}).join('')}</div>`;
+ const k=h.indexOf('<button class="btn');if(k>=0)h=h.slice(0,k)+blk+h.slice(k);else h+=blk}catch(e){}return h}}
+if(typeof storyShow60==='function'){const _ss61=storyShow60;storyShow60=function(){let h=_ss61.apply(this,arguments);try{for(const tid in FIGHT61)h=h.replace(new RegExp(`(<button class="sv60c" data-a="tale" data-v="${tid}"[^>]*>)`),`$1<span class="sv61b">🎯 3D çatışma</span>`)}catch(e){}return h}}
+(function(){const st=document.createElement('style');st.textContent=`
+.fl61{margin:14px 0;padding:12px;border-radius:14px;border:1px solid rgba(255,120,90,.45);background:linear-gradient(160deg,rgba(217,87,60,.18),rgba(14,15,11,.85) 60%)}
+.fl61h b{display:block;font-size:15px;color:#ffcfbf}.fl61h small{display:block;font-size:12px;opacity:.8;margin:3px 0 8px}
+.fl61r{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:6px;padding:9px 10px;border-radius:10px;border:1px solid rgba(243,234,210,.15);background:rgba(10,11,8,.6);color:inherit}
+.fl61r .grow{flex:1;min-width:0}.fl61r b{display:block;font-size:14px}.fl61r small{display:block;font-size:11px;opacity:.75}
+.fl61c{font-size:11px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.08em;color:#e2bf63;white-space:nowrap}
+.fl61r em{font-style:normal;font-size:12px;color:#ff9a7a;white-space:nowrap}.fl61r.lk{opacity:.7}.fl61r.lk em{color:#e2bf63}
+.sv60c{position:relative}.sv61b{position:absolute;top:6px;left:6px;z-index:2;font-size:10px;font-weight:700;padding:3px 7px;border-radius:8px;background:rgba(217,87,60,.92);color:#fff;letter-spacing:.03em}`;document.head.appendChild(st)})();
+if(typeof i18Add==='function')i18Add(`🎯 Elle oynanan çatışmalar|🎯 Playable battles|🎯 プレイ可能な戦闘|🎯 Combates jugables|🎯 Combats jouables|🎯 Spielbare Gefechte
+Hikâyede bu anlara geldiğinde savaşa kendin girersin. Buradan da hemen deneyebilirsin.|When the story reaches these moments you fight them yourself. You can also try them right here.|物語がこの場面に来たら自分で戦う。ここからすぐ試すこともできる。|Cuando la historia llegue a estos momentos, lucharás tú. También puedes probarlos aquí.|Quand l'histoire arrive à ces moments, tu combats toi-même. Tu peux aussi les essayer ici.|Wenn die Geschichte diese Momente erreicht, kämpfst du selbst. Du kannst sie auch hier ausprobieren.
+# hat|$1 lines|$1 戦線|$1 líneas|$1 lignes|$1 Linien
+#. bölüm|Chapter $1|第$1章|Capítulo $1|Chapitre $1|Kapitel $1
+Oyna ›|Play ›|プレイ ›|Jugar ›|Jouer ›|Spielen ›
+🔒 Paket|🔒 Pack|🔒 パック|🔒 Paquete|🔒 Pack|🔒 Paket
+🎯 3D çatışma|🎯 3D combat|🎯 3D戦闘|🎯 Combate 3D|🎯 Combat 3D|🎯 3D-Kampf
+Yanında # asker · # hat|$1 soldiers with you · $2 lines|同行 $1 名 · $2 戦線|$1 soldados contigo · $2 líneas|$1 soldats avec toi · $2 lignes|$1 Soldaten bei dir · $2 Linien
+Tek başınasın · # hat|You're alone · $1 lines|単独行動 · $1 戦線|Estás solo · $1 líneas|Tu es seul · $1 lignes|Du bist allein · $1 Linien`);
+
+/* ---- Premium kartı: oyuncunun ülkesinin bayrağıyla "devlet makamları açılır" bilgisi ---- */
+function premGov61(){try{if(!S||isPrem33())return '';let f='';try{f=flagInner(S.nation)}catch(e){}let nm='';try{nm=NAT[S.nation].n}catch(e){}
+ let offs=[];try{const G=GOV[S.nation];if(G&&G.o)offs=G.o.slice(-3).map(x=>x[0])}catch(e){}if(!offs.length)offs=['Savunma Bakanı','Başbakan','Devlet Başkanı'];
+ return `<span class="pg61"><span class="pg61f"><svg viewBox="0 0 30 20" preserveAspectRatio="none">${f}</svg></span><span class="pg61t"><b>Devlet makamları açılır</b><span class="pg61n">${esc(nm)}</span><span class="pg61o">${offs.map(o=>`<i>${esc(o)}</i>`).join('')}</span></span></span>`}catch(e){return ''}}
+if(typeof premTop36==='function'){const _pt61=premTop36;premTop36=function(){let h=_pt61.apply(this,arguments);try{if(h){const k=h.indexOf('<span class="pt36-l">');if(k>=0)h=h.slice(0,k)+premGov61()+h.slice(k)}}catch(e){}return h}}
+(function(){const st=document.createElement('style');st.textContent=`
+.pg61{display:flex;align-items:center;gap:10px;margin:8px 0 6px;padding:8px 10px;border-radius:12px;background:rgba(10,11,8,.45);border:1px solid rgba(226,191,99,.35);text-align:left}
+.pg61f{flex:none;width:46px;height:31px;border-radius:5px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.2);animation:pg61w 3s ease-in-out infinite}
+.pg61f svg{display:block;width:100%;height:100%}
+@keyframes pg61w{50%{transform:perspective(80px) rotateY(-14deg) skewY(2deg)}}
+.pg61t{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}.pg61t b{font-size:14px;color:#f3d98a}.pg61n{font-size:12px;opacity:.85}
+.pg61o{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.pg61o i{font-style:normal;font-size:11px;padding:2px 7px;border-radius:7px;background:rgba(226,191,99,.16);border:1px solid rgba(226,191,99,.3);color:#f3ead2}`;document.head.appendChild(st)})();
+if(typeof i18Add==='function')i18Add(`Devlet makamları açılır|State offices unlock|国家の要職が開放|Se abren los cargos de Estado|Les hautes fonctions de l'État s'ouvrent|Staatsämter werden freigeschaltet`);
