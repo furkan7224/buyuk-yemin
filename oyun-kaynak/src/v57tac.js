@@ -43,7 +43,7 @@ function tacStart57(){
  need.forEach(n=>{const im=new Image();im.decoding='async';im.src='img/g/'+n+'.webp';imgs[n]=im});
  tacUI57();requestAnimationFrame(tacLoop57);
 }
-function tacFlag57(){let f='';try{f=`<svg viewBox="0 0 30 20" preserveAspectRatio="none">${flagInner(S.nation)}</svg>`}catch(e){}let nm='';try{nm=NAT[S.nation].n}catch(e){}return `<div class="tf57">${f}<div><b>${esc(nm)}</b><i>${esc(String(B().n||'').split('·')[0].trim())}</i></div></div>`}
+function tacFlag57(){let f='';try{f=`<svg viewBox="0 0 30 20" preserveAspectRatio="none">${flagInner(S.nation)}</svg>`}catch(e){}let nm='',bn='';try{nm=NAT[S.nation].n}catch(e){}try{bn=String(B().n||'').split('·')[0].trim()}catch(e){}if(!S){try{f=`<svg viewBox="0 0 30 20" preserveAspectRatio="none">${flagInner('TR')}</svg>`}catch(e){}nm='Türkiye';bn=(F58&&F58.story&&F58.story.ti)||''}return `<div class="tf57">${f}<div><b>${esc(nm)}</b><i>${esc(bn)}</i></div></div>`}
 function tacUI57(){
  const g=G57;const el=document.createElement('div');el.className='tac57';el.id='tac57';
  el.innerHTML=`<canvas id="tc57"></canvas>

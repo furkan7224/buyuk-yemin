@@ -30,10 +30,10 @@ function taleStart32(id,fresh){const t=tale32(id);const P=tp32(id);
  if(fresh||!P.run){P.run=t.custom?t.newRun():{sc:t.start,st:Object.assign({},t.stats),fl:{},hist:[],chSeen:-1};P.plays++}
  T32.id=id;UI.scr='tale';tpSave32();render();window.scrollTo(0,0)}
 function taleScene32(){const t=tale32(T32.id),P=tp32(T32.id);return t.scenes[P.run.sc]}
-function taleChoose32(i){const t=tale32(T32.id),P=tp32(T32.id),R=P.run,sc=t.scenes[R.sc];if(!sc||sc.end)return;
+function taleChoose32(i,forced){const t=tale32(T32.id),P=tp32(T32.id),R=P.run,sc=t.scenes[R.sc];if(!sc||sc.end)return;
  const opts=taleOpts32(sc,R);const o=opts[+i];if(!o||o._locked)return;
  let go=o.go,fx=o.fx,set=o.set,roll=null;
- if(o.p!=null){const p=val32(o.p,R.st,R.fl);const ok=Math.random()<p;roll={p,ok};go=ok?o.ok:o.no;fx=Object.assign({},o.fx||{},ok?o.okfx:o.nofx);set=Object.assign({},o.set||{},ok?o.okset:o.noset)}
+ if(o.p!=null){const p=val32(o.p,R.st,R.fl);const ok=forced!=null?!!forced:Math.random()<p;roll={p,ok};go=ok?o.ok:o.no;fx=Object.assign({},o.fx||{},ok?o.okfx:o.nofx);set=Object.assign({},o.set||{},ok?o.okset:o.noset)}
  const before=Object.assign({},R.st);
  if(fx)for(const k in fx)if(k in R.st)R.st[k]=clampS32(R.st[k]+val32(fx[k],R.st,R.fl));
  if(set)Object.assign(R.fl,set);
@@ -83,7 +83,7 @@ function vTale32(){const t=tale32(T32.id);if(!t){UI.scr='tales';return vTales32(
  ${stats}${last}
  ${sc.art?`<div class="tart32">${taleArt32(val32(sc.art,R.st,R.fl),t)}</div>`:''}
  <div class="tbody32">${sc.ti?`<h3 class="stencil">${esc(sc.ti)}</h3>`:''}${fmt32(body)}</div>
- <div class="topts32">${opts.map((o,i)=>{const p=o.p!=null?Math.round(val32(o.p,R.st,R.fl)*100):null;return `<button class="opt op2${o._locked?' lk':''}" data-a="tch" data-v="${i}"${o._locked?' disabled':''}><span class="k">${'ABCD'[i]}</span><span class="grow">${esc(val32(o.t,R.st,R.fl))}${p!=null?`<span class="tag">Başarı şansı %${p}</span>`:''}${o._locked?`<span class="tag">${esc(o.why)}</span>`:''}</span></button>`}).join('')}</div></div>`}
+ <div class="topts32">${opts.map((o,i)=>{const p=o.p!=null?Math.round(val32(o.p,R.st,R.fl)*100):null;return `<button class="opt op2${o._locked?' lk':''}" data-a="tch" data-v="${i}"${o._locked?' disabled':''}><span class="k">${'ABCD'[i]}</span><span class="grow">${esc(val32(o.t,R.st,R.fl))}${o.fight?'<span class="tag fg61t">🎯 Elle oynanır</span>':''}${p!=null?`<span class="tag">Başarı şansı %${p}</span>`:''}${o._locked?`<span class="tag">${esc(o.why)}</span>`:''}</span></button>`}).join('')}</div></div>`}
 function vTaleLock32(t,chap,ci){return `<div class="tlock32"><div class="ti-art">${taleArt32(t.cover,t)}</div><span class="lbl">Bölüm ${ci+1} · ${esc(chap.ti)}</span><h2 class="stencil">Hikâye devam ediyor…</h2>
  <p>Ücretsiz bölümü bitirdin. <b>${esc(t.ti)}</b> hikâyesinin devamı ve diğer tüm hikâyeler <b>Hikâye Paketi</b>'nde. Kaldığın yer kaydedildi; paketi alınca buradan devam edersin.</p>
  <div class="fx">${TALES.map(x=>`<span>${esc(x.ti)}</span>`).join('')}</div>

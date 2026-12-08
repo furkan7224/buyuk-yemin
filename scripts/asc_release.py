@@ -7,24 +7,24 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.9')
+VERSION = os.environ.get('VERSION', '1.1.10')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Yeni: Savaşa gir!\n"
-           "• Harekâtları artık kendin oynayabilirsin: 3D savaş alanında siperden sipere ilerle, tüfek, makineli ve roketatarla düşmanı temizle, tank ve helikopterlere karşı koy.\n"
-           "• Her harekâtın kendi savaş alanı var: şehir sokakları, gece ormanı, dağ geçidi, tünel, çıkarma sahili, liman, gemi güvertesi, siper hattı, havaalanı ve helikopterden hava desteği.\n"
-           "• Taktik kumanda: birliklerini haritada yönet, harekâtı adım adım kazan.\n"
-           "• Hikâye modları artık ana ekranda ve karargâhta; ilk bölüm ücretsiz.\n"
-           "• Küçük iyileştirmeler ve hata düzeltmeleri."),
-    'en-US': ("New: Enter the battle!\n"
-              "• Play operations yourself: push from cover to cover on a 3D battlefield with rifle, machine gun and rocket launcher, and take on tanks and helicopters.\n"
-              "• Every operation has its own battlefield: city streets, night forest, mountain pass, tunnel, landing beach, port, ship deck, trench line, airfield and helicopter air support.\n"
-              "• Tactical command: lead your units on the map and win the operation step by step.\n"
-              "• Story modes are now on the home screen and at headquarters; the first chapter is free.\n"
-              "• Minor improvements and bug fixes."),
+    'tr': ("Artık yalnız değilsin!\n"
+           "• Savaşa gir: yanında savaşan bir timin var. Askerlerin düşmanı vurur, ateşin bir kısmını üstlerine çeker, hatla birlikte ilerler.\n"
+           "• Daha kolay nişan: düşmana dokununca nişan ona döner, nişan hedefe yaklaşınca hafifçe kilitlenir, OTO ATEŞ ile hedefin üstündeyken kendiliğinden ateş edersin.\n"
+           "• Siperden savaş alanını görebilirsin; siper hatlarında bayrağımız dalgalanıyor.\n"
+           "• Hikâye modlarında çatışmaları artık kendin oynuyorsun: Efsane Birlik ve Esir'deki çatışmalara 3D savaşla gir, sonucu sen belirle.\n"
+           "• Görsel iyileştirmeler ve hata düzeltmeleri."),
+    'en-US': ("You're not alone anymore!\n"
+              "• Enter combat: a squad now fights beside you. Your soldiers shoot the enemy, draw fire and advance with you.\n"
+              "• Easier aiming: tap an enemy to turn to it, aim gently locks on nearby targets, and AUTO FIRE shoots when your crosshair is on an enemy.\n"
+              "• See the battlefield from cover; your flag flies over the trenches.\n"
+              "• Story modes now let you play the fights yourself: enter the battles in Legendary Company and Captive in 3D and decide the outcome.\n"
+              "• Visual improvements and bug fixes."),
 }
 IAP_TEXT = {
     'altin_kucuk': {'ref': '50.000 TL Oyun Parasi',
