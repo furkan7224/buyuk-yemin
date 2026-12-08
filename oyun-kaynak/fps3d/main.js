@@ -49,7 +49,7 @@ export function create(opts) {
   const { canvas, base, model, kind, tier, onReady, onError } = opts;
   const arena = ENV[opts.arena] ? opts.arena : (kind === 'hava' ? 'hava_us' : kind === 'deniz' ? 'sahil' : 'sehir');
   const P = ENV[arena]; const AIR = !!P.air; const NIGHTM = !!P.night;
-  P.tint = NIGHTM ? 0x8a94a0 : 0x8f977a;
+  P.tint = NIGHTM ? 0x8f8c84 : 0x9c8a70;
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -336,13 +336,13 @@ export function create(opts) {
 
 
   /* ---------- bayraklar (oyuncunun ülkesi): siper hattına dikili, dalgalanan ---------- */
-  const flags = [];
+  const flags = []; let flagMat = null;
   (function () {
     if (!opts.flagSvg) return;
     const cv = document.createElement('canvas'); cv.width = 300; cv.height = 200; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
     const im = new Image(); im.onload = () => { const c = cv.getContext('2d'); c.drawImage(im, 0, 0, 300, 200); tex.needsUpdate = true; };
     im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(opts.flagSvg);
-    const fm = new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: .85, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: NIGHTM ? .2 : .1 });
+    const fm = flagMat = new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: .85, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: NIGHTM ? .2 : .1 });
     const pm = new THREE.MeshStandardMaterial({ color: 0xb8b8b0, metalness: .6, roughness: .4 });
     const add = (x, y, z, s = 1, flip = 1) => {
       const g = new THREE.Group(); const H = 3.1 * s;
@@ -357,9 +357,72 @@ export function create(opts) {
     stages.forEach((st, i) => { add(2.4, y0, st.pz - 6.2, .85, -1); add(-3.1, y0, st.pz - 7.0, .9, 1); });
   })();
   function waveFlags(t) { for (const f of flags) { const a = f.fl.geometry.attributes.position; const b = f.base; for (let i = 0; i < a.count; i++) { const x = b[i * 3], y = b[i * 3 + 1]; const k = x / f.W; a.array[i * 3 + 2] = Math.sin(x * 4.2 - t * 6 + f.ph) * .12 * k + Math.sin(y * 3 + t * 4) * .03 * k; a.array[i * 3 + 1] = y - k * k * .06; } a.needsUpdate = true; f.fl.geometry.computeVertexNormals(); } }
+
+  /* ---------- dost tim: yanında savaşan askerler ---------- */
+  const ALP = [[-2.5, -3.0], [2.6, -3.3], [-5.0, -3.8], [5.1, -4.0], [-7.4, -4.4], [7.4, -4.6]];
+  const ALLY_N = AIR ? 0 : Math.max(0, Math.min(6, opts.allies ?? 4));
+  const allyGroup = new THREE.Group(); scene.add(allyGroup);
+  const allies = []; let alliesInit = false;
+  if (ALLY_N) stages.forEach(st => { for (let i = 0; i < ALLY_N; i++) { const [x, dz] = ALP[i]; sandbagWall(x, st.pz + dz - .85, 1.5, 0, .95); } });
+  function initAllies() {
+    alliesInit = true; if (!ALLY_N || !soldierGLTF) return;
+    const tint = NIGHTM ? 0x76886a : 0x7a9a5c;
+    for (let i = 0; i < ALLY_N; i++) {
+      const m = SkeletonUtils.clone(soldierGLTF.scene); m.traverse(c => { if (c.isMesh) { c.castShadow = true; c.material = c.material.clone(); c.material.color = new THREE.Color(tint); } });
+      const rpg = i === 1; const hand = m.getObjectByName('mixamorigRightHand'); let gun = null;
+      if (hand) { gun = rpg ? makeRPG() : makeRifle(); gun.position.set(0, .12, .12); gun.rotation.set(-Math.PI / 2 + .2, 0, 0); hand.add(gun); }
+      if (flagMat) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(.26, .17), flagMat); pl.position.set(0, 1.36, .19); m.add(pl); const pl2 = new THREE.Mesh(new THREE.PlaneGeometry(.12, .08), flagMat); pl2.position.set(.21, 1.42, .02); pl2.rotation.y = Math.PI / 2; m.add(pl2); }
+      const [x, dz] = ALP[i]; m.position.set(x, 0, stages[0].pz + dz); m.rotation.y = 0; allyGroup.add(m);
+      const mx = new THREE.AnimationMixer(m); const A = {}; soldierGLTF.animations.forEach(c => A[c.name] = mx.clipAction(c));
+      const a = { i, m, mx, A, gun, rpg, hp: 60, dead: false, k: 0, duck: 1, cool: .6 + i * .45, burst: 0, bt: 0, tgt: null, pos: new V3(x, 0, stages[0].pz + dz), run: false, ph: Math.random() * 6 };
+      a.play = n => { if (a.cur === n) return; const ac = A[n]; if (!ac) return; ac.reset().fadeIn(.2).play(); if (a.cur && A[a.cur]) A[a.cur].fadeOut(.2); a.cur = n; };
+      a.play('Idle'); allies.push(a);
+    }
+  }
+  const allyMuzzle = a => a.gun ? a.gun.localToWorld(new V3(0, 0, a.rpg ? .7 : .6)) : a.m.position.clone().add(new V3(0, 1.4, 0));
+  function allyPickTarget(a) {
+    let best = null, bd = 1e9;
+    for (const o of enemies) { if (o.dead || o.e.hp <= 0 || o.state === 'enter' && !o.veh) continue; if (o.fly && !a.rpg) continue; const d = o.m.position.distanceTo(a.m.position) + (a.rpg ? (o.veh ? -40 : 25) : (o.veh ? 30 : 0)) + (o.e.st === 'duck' ? 6 : 0); if (d < bd) { bd = d; best = o; } }
+    return best;
+  }
+  function allyShot(g, a) {
+    const o = a.tgt; if (!o || o.dead || o.e.hp <= 0) return;
+    const mz = allyMuzzle(a); sprite(flashT, mz, a.rpg ? 1.6 : .9, .08, { add: 1 });
+    const tp = o.m.position.clone(); tp.y += o.veh ? 1.4 : (1.25 - (o.crouchH || 0) * .45) * o.m.scale.x - (o.duckY || 0);
+    if (a.rpg && o.veh) {
+      beam(mz, tp, 0xffc070, .06, .28); setTimeout(() => { if (o.dead) return; explosion(tp, 2.6); opts.onAllyHit && opts.onAllyHit(o.e, 150, false); opts.onBoom && opts.onBoom(); }, 260); return;
+    }
+    const ducked = o.e.st === 'duck'; const hit = Math.random() < (o.veh ? .9 : ducked ? .12 : .36);
+    const end = hit ? tp.clone().add(new V3(rnd(-.15, .15), rnd(-.2, .2), 0)) : tp.clone().add(new V3(rnd(-1.4, 1.4), rnd(-.8, .9), rnd(-1, 1)));
+    beam(mz, end, 0x9fe08a, .02, .07);
+    if (hit) { const head = !o.veh && Math.random() < .12; const dm = o.veh ? 8 : (head ? 90 : 34); impact(end, !!o.veh); opts.onAllyHit && opts.onAllyHit(o.e, dm, head); } else impact(end, false);
+  }
+  function updateAllies(g, dt) {
+    if (!alliesInit) initAllies(); if (!allies.length) return;
+    const moving = g.phase === 'move'; const si = moving && stages[stage + 1] ? stage + 1 : stage;
+    for (const a of allies) {
+      a.k += dt; a.ph += dt;
+      if (a.dead) { const k = Math.min(1, a.k / .55); a.m.rotation.x = k * 1.45; a.m.position.y = -k * .15; continue; }
+      const [x, dz] = ALP[a.i]; a.pos.set(x, 0, stages[si].pz + dz);
+      const d = a.pos.clone().sub(a.m.position); d.y = 0; const L = d.length();
+      if (L > .3) { a.run = true; a.play('Run'); faceTo(a.m, a.pos, 8, dt, Math.PI); a.m.position.addScaledVector(d.normalize(), Math.min(L, dt * 7.5)); a.duck += (0 - a.duck) * Math.min(1, dt * 8); a.burst = 0; }
+      else {
+        if (a.run) { a.run = false; a.play('Idle'); a.cool = .8 + Math.random(); }
+        if (!a.tgt || a.tgt.dead || a.tgt.e.hp <= 0 || Math.random() < dt * .3) a.tgt = allyPickTarget(a);
+        const look = a.tgt ? a.tgt.m.position : new V3(a.m.position.x, 0, a.m.position.z - 20); faceTo(a.m, look, 5, dt, Math.PI);
+        if (g.phase !== 'fight' || !a.tgt) { a.burst = 0; a.duck += ((g.phase === 'fight' ? 1 : .4) - a.duck) * Math.min(1, dt * 5); }
+        else if (a.burst > 0) { a.duck += (0 - a.duck) * Math.min(1, dt * 9); a.bt -= dt; if (a.bt <= 0 && a.duck < .25) { allyShot(g, a); a.burst--; a.bt = a.rpg && a.tgt.veh ? 9 : .11; if (a.burst <= 0) a.cool = (a.rpg && a.tgt && a.tgt.veh ? 5.5 : 1.3) + Math.random() * 1.4; } }
+        else { a.duck += (1 - a.duck) * Math.min(1, dt * 6); a.cool -= dt; if (a.cool <= 0) { a.burst = a.rpg && a.tgt.veh ? 1 : 3 + Math.floor(Math.random() * 2); a.bt = .35; } }
+      }
+      a.m.position.y = -a.duck * .62; a.mx.update(dt);
+    }
+  }
+  function allyHurt(g, a, dm) { if (a.dead) return; a.hp -= dm; a.m.traverse(c => { if (c.isMesh && c.material.emissive) { c.material.emissive.setRGB(.6, .1, .05); clearTimeout(c.userData.hf); c.userData.hf = setTimeout(() => c.material.emissive.setRGB(0, 0, 0), 90); } }); if (a.hp <= 0) { a.dead = true; a.k = 0; a.mx.stopAllAction(); opts.onAllyDown && opts.onAllyDown(); } }
+  function allyMarks() { return allies.map(a => { const p = a.m.position.clone(); p.y = a.dead ? .4 : 2.05 - a.duck * .62; p.project(cam); return { x: (p.x + 1) / 2, y: (1 - p.y) / 2, front: p.z < 1, hp: Math.max(0, a.hp) / 60, dead: a.dead }; }); }
+  const alliesAlive = () => allies.filter(a => !a.dead).length;
   /* ---------- per-frame AI ---------- */
   function update(g, dt) {
-    const cp = camPos(); g.t3 = (g.t3 || 0) + dt; waveFlags(g.t3);
+    const cp = camPos(); g.t3 = (g.t3 || 0) + dt; waveFlags(g.t3); updateAllies(g, dt);
     for (const o of enemies) {
       const e = o.e; o.k += dt; o.ph += dt;
       if (e.hp <= 0 && !o.dead) { o.dead = true; o.k = 0; if (o.veh) { explosion(o.m.position.clone().add(new V3(0, 1.5, 0)), o.fly ? 4 : 3.5); o.m.traverse(c => { if (c.isMesh) { c.material = c.material.clone(); c.material.color = new THREE.Color(0x2a2622); if (c.material.map) c.material.map = null; } }); if (o.fly) o.fall = 1; } else { o.mx && o.mx.stopAllAction(); o.fallDir = Math.random() < .5 ? 1 : -1; } }
@@ -417,6 +480,10 @@ export function create(opts) {
   function hitFlash(o) { if (!o || o.veh) return; o.m.traverse(c => { if (c.isMesh && c.material.emissive) { c.material.emissive.setRGB(.9, .15, .1); clearTimeout(c.userData.hf); c.userData.hf = setTimeout(() => c.material.emissive.setRGB(0, 0, 0), 90); } }); }
   function playerTracer(to) { const a = cam.localToWorld(new V3(.22, -.2, -.5)); beam(a, to, 0xffe9a8, .012, .06); }
   function fireAt(g, o) {
+    const live = allies.filter(a => !a.dead && !a.run);
+    if (live.length && Math.random() < .58) { const a = live[Math.floor(Math.random() * live.length)]; const e = o.e; const n = e.d.burst || 1; const big = e.d.dmg >= 15; const tp = a.m.position.clone(); tp.y += 1.2 - a.duck * .62;
+      for (let i = 0; i < n; i++) setTimeout(() => { if (o.dead) return; const m2 = muzzleWorld(o); sprite(flashT, m2, o.veh ? 2.2 : 1.1, .1, { add: 1 }); const end = tp.clone().add(new V3(rnd(-.8, .8), rnd(-.5, .6), rnd(-.5, .5))); beam(m2, end, big ? 0xff7a40 : 0xff5a30, big ? .07 : .035, big ? .3 : .16); if (big) explosion(end, 1.4); else impact(end, false); }, i * 90);
+      let dm = 0; for (let i = 0; i < n; i++) if (Math.random() < (a.duck > .6 ? .18 : .5)) dm += e.d.dmg * (n > 1 ? .5 : 1) * (big ? 2.2 : 1.6); if (dm > 0) allyHurt(g, a, dm); return; }
     const e = o.e; const mz = muzzleWorld(o); const cp = camPos();
     const n = e.d.burst || 1; const big = e.d.dmg >= 15;
     for (let i = 0; i < n; i++) setTimeout(() => { if (o.dead) return; const m2 = muzzleWorld(o); sprite(flashT, m2, o.veh ? 2.2 : 1.1, .1, { add: 1 }); const miss = new V3(rnd(-1, 1), rnd(-.6, .4), 0).multiplyScalar(g.expose > .45 ? .35 : 1.4); const end = cp.clone().add(miss); end.z += 1.5; beam(m2, end, big ? 0xff7a40 : 0xff5a30, big ? .07 : .035, big ? .3 : .16); }, i * 90);
@@ -438,7 +505,7 @@ export function create(opts) {
     else playerZ += (st.pz - playerZ) * Math.min(1, dt * 3);
     const yaw = -(g.cam - .5) * 2 * yawR, pitch = -(g.aimY || 0) * 1.0 - (AIR ? .36 : 0);
     if (AIR) { const ang = (g.t3 || 0) * .05; cam.position.set(Math.sin(ang) * 5, 14 + Math.sin((g.t3 || 0) * .8) * .5, playerZ + 6 + Math.cos(ang) * 3); }
-    else { const y = 1.0 + (g.expose || 0) * .62; const walk = g.phase === 'move' ? Math.sin((g.t3 || 0) * 9) * .05 : 0; cam.position.set(Math.sin((g.t3 || 0) * .7) * .02, y + walk, playerZ + .2); }
+    else { const y = 1.13 + (g.expose || 0) * .5; const walk = g.phase === 'move' ? Math.sin((g.t3 || 0) * 9) * .05 : 0; cam.position.set(Math.sin((g.t3 || 0) * .7) * .02, y + walk, playerZ + .2); }
     const sh = g.shake || 0; const roll = arena === 'gemi' ? Math.sin((g.t3 || 0) * .6) * .025 : 0; if (arena === 'gemi') cam.position.y += Math.sin((g.t3 || 0) * .45) * .08; cam.rotation.set(pitch + (Math.random() - .5) * .02 * sh - (g.kick || 0) * 1.2, yaw + (Math.random() - .5) * .02 * sh, roll, 'YXZ');
     cam.fov += ((g.ads ? 30 : 52) - cam.fov) * Math.min(1, dt * 10); cam.updateProjectionMatrix();
     sun.position.set(cam.position.x + P.sunPos[0], P.sunPos[1], cam.position.z + P.sunPos[2]); sun.target.position.set(cam.position.x, 0, cam.position.z - 20);
@@ -459,6 +526,6 @@ export function create(opts) {
     loader.parse(JSON.stringify(j), '', gl => { soldierGLTF = gl; onReady && onReady(); }, err => { onError && onError(err); });
   }).catch(err => { onError && onError(err); });
 
-  return { arena, resize, render, update, spawn, raycast, blast, impact, blood, explosion, setStage, project, textAt, remove, dispose, cam, playerTracer, hitFlash: e => hitFlash(e && e._o) };
+  return { allyDebug: () => allies.map(a => [a.duck.toFixed(2), a.cool.toFixed(1), a.burst, !!a.tgt, a.run, a.hp]), allyMarks, alliesAlive, allyCount: ALLY_N, arena, resize, render, update, spawn, raycast, blast, impact, blood, explosion, setStage, project, textAt, remove, dispose, cam, playerTracer, hitFlash: e => hitFlash(e && e._o) };
 }
 window.FPS3D = { create };
