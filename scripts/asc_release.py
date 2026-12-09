@@ -7,24 +7,24 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.10')
+VERSION = os.environ.get('VERSION', '1.1.11')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Artık yalnız değilsin!\n"
-           "• Savaşa gir: yanında savaşan bir timin var. Askerlerin düşmanı vurur, ateşin bir kısmını üstlerine çeker, hatla birlikte ilerler.\n"
-           "• Daha kolay nişan: düşmana dokununca nişan ona döner, nişan hedefe yaklaşınca hafifçe kilitlenir, OTO ATEŞ ile hedefin üstündeyken kendiliğinden ateş edersin.\n"
-           "• Siperden savaş alanını görebilirsin; siper hatlarında bayrağımız dalgalanıyor.\n"
-           "• Hikâye modlarında çatışmaları artık kendin oynuyorsun: Efsane Birlik ve Esir'deki çatışmalara 3D savaşla gir, sonucu sen belirle.\n"
-           "• Görsel iyileştirmeler ve hata düzeltmeleri."),
-    'en-US': ("You're not alone anymore!\n"
-              "• Enter combat: a squad now fights beside you. Your soldiers shoot the enemy, draw fire and advance with you.\n"
-              "• Easier aiming: tap an enemy to turn to it, aim gently locks on nearby targets, and AUTO FIRE shoots when your crosshair is on an enemy.\n"
-              "• See the battlefield from cover; your flag flies over the trenches.\n"
-              "• Story modes now let you play the fights yourself: enter the battles in Legendary Company and Captive in 3D and decide the outcome.\n"
-              "• Visual improvements and bug fixes."),
+    'tr': ("Hikâye modlarında savaş artık her yerde!\n"
+           "• Dört hikâyenin hepsinde 3D çatışmaları kendin oynuyorsun: Köstebek'te gece baskınları ve son gece tutuklaması, Kriz Masası'nda drone üssü, nokta operasyonu ve sınır tankları, Esir ve Efsane Birlik'te yeni çatışmalar.\n"
+           "• Hikâye girişinde o hikâyedeki bütün çatışmaları görürsün, kapaklarda 🎯 rozeti var.\n"
+           "• Premium kartında ülkenin bayrağıyla devlet makamları.\n"
+           "• Hikâye Paketi: dört sinematik hikâyenin tamamı tek pakette.\n"
+           "• İyileştirmeler ve hata düzeltmeleri."),
+    'en-US': ("Story battles are everywhere now!\n"
+              "• Play the 3D fights yourself in all four stories: night raids and the final arrest in The Mole, the drone base, a precision raid and border tanks in Crisis Room, and new battles in Captive and Legendary Company.\n"
+              "• Each story intro lists all its battles, and covers show a 🎯 badge.\n"
+              "• The Premium card shows your country's flag and the state offices you unlock.\n"
+              "• Story Pack: all four cinematic stories in one pack.\n"
+              "• Improvements and bug fixes."),
 }
 IAP_TEXT = {
     'altin_kucuk': {'ref': '50.000 TL Oyun Parasi',

@@ -8,7 +8,9 @@ const FIGHT61={
  efsane:{
   a3:{0:{ti:'Taşköprü pususu',d:'Zırhlı keşif araçları köprüye yaklaşıyor. Bölüğünle birlikte pusuyu sen kur, araçları ve piyadeyi durdur.',arena:'kopru',allies:4,
        q:[['rifle','kneel','rifle','truck'],['rifle','rpg','kneel','truck','rifle']],sn:['Köprü başı','Doğu yolu']}},
-  b2:{0:{ti:'Tank avı',d:'Can ve Emre yan yoldan dolaşırken sen ön hattı tut. Piyadeyi temizle, tankı roketatarla vur.',arena:'kopru',allies:4,
+  b2:{1:{ti:'Subay avı',d:'Zeynep subayları seçerken sen ve bölük piyadeyi siperde tutun. Başsız kalan saldırıyı dağıt.',arena:'kopru',allies:4,cv:{p:.65,ok:{moral:8,saygi:6},no:{moral:-8,muhimmat:-8}},
+       q:[['rifle','kneel','rifle','rifle'],['rifle','rpg','kneel','truck']],sn:['Siper hattı','Köprü yolu']},
+      0:{ti:'Tank avı',d:'Can ve Emre yan yoldan dolaşırken sen ön hattı tut. Piyadeyi temizle, tankı roketatarla vur.',arena:'kopru',allies:4,
        q:[['rifle','kneel','rifle','rpg'],['rifle','rpg','kneel','tank']],sn:['Ön hat','Zırhlı saldırı']},
       2:{ti:'Molotof hattı',d:'Tanklar köprüye kadar gelsin. Siperde bekle, yakına girdiklerinde vur.',arena:'kopru',allies:4,
        q:[['rifle','rifle','kneel','truck'],['rifle','rpg','tank','kneel']],sn:['Siper','Köprü ağzı']}},
@@ -16,17 +18,41 @@ const FIGHT61={
        q:[['rifle','kneel','rifle'],['rifle','truck','kneel','truck','rifle']],sn:['Orman sırtı','Yakıt kamyonları']}},
   d1:{0:{ti:'Depo baskını',d:'Mühimmat bitmek üzere. Hızır\'la düşmanın ileri deposunu bas, cephaneyi al.',arena:'karakol',allies:1,
        q:[['rifle','kneel','rifle','rpg'],['rifle','rpg','kneel','rifle','truck']],sn:['Tel örgü','Depo']}},
-  e1:{0:{ti:'Son sabah',d:'Yetmiş ikinci saat. Doğu yakasında son mermiye kadar köprüyü tut. Bölük arkanda.',arena:'kopru',allies:4,tier:2,
+  e1:{1:{ti:'Köprü tuzağı',d:'Emre köprünün ortasına patlayıcı döşerken düşmanı köprüye çekmen lazım. Geri çekilir gibi yap, tanklar peşinden gelsin.',arena:'kopru',allies:4,tier:2,cv:{p:.6,ok:{moral:10,saygi:8},no:{moral:-10,muhimmat:-10}},
+       q:[['rifle','kneel','rifle','rpg'],['rifle','rpg','tank','kneel','tank']],sn:['Geri çekiliş','Köprü ortası']},
+      0:{ti:'Son sabah',d:'Yetmiş ikinci saat. Doğu yakasında son mermiye kadar köprüyü tut. Bölük arkanda.',arena:'kopru',allies:4,tier:2,
        q:[['rifle','kneel','rifle','rpg','rifle'],['rifle','rpg','truck','kneel','rifle'],['rifle','rpg','kneel','tank','rpg']],sn:['Doğu siperi','Köprü başı','Son hat']}}},
  esir:{
+  e3:{1:{ti:'Kanal kaçışı',d:'Arda\'nın adamları kanalın ağzını tuttu. Karanlık kolda sen öne geç, peşinizdeki nöbetçileri durdur.',arena:'tunel',allies:1,wl:['rifle'],
+       q:[['rifle','kneel','rifle'],['rifle','rifle','kneel','rifle']],sn:['Kanal kolu','Çıkış ızgarası']}},
   p3:{0:{ti:'Kartal Sırtı',d:'Aydınlatma fişekleri gökyüzünü yaktı. Selim ve Mert kayalığa koşarken sen ateşle düşmanı oyala.',arena:'dag',allies:0,
        q:[['rifle','kneel','rifle','rifle','kneel']],sn:['Sırt']}},
   f1:{1:{ti:'Köprü karakolu',d:'Kaçışın son engeli köprüdeki karakol. Ele geçirdiğiniz silahlarla karakolu basın.',arena:'karakol',allies:2,wl:['rifle'],
-       q:[['rifle','kneel','rifle'],['rifle','rpg','kneel','rifle']],sn:['Nöbet kulübesi','Köprü']}}}};
+       q:[['rifle','kneel','rifle'],['rifle','rpg','kneel','rifle']],sn:['Nöbet kulübesi','Köprü']}}},
+ kostebek:{
+  m2:{2:{ti:'Gece gözaltısı',d:'Kriptografın evine gece yarısı giriyorsun. Kardeşinin adamları silahlı; zarfları yakmadan önce içeri gir.',arena:'yerleske',allies:2,cv:{p:.65,ok:{kanit:12},no:{kanit:-6,gizlilik:-10}},
+       q:[['rifle','kneel','rifle'],['rifle','rifle','kneel','rifle']],sn:['Bahçe kapısı','Ev']}},
+  y2:{0:{ti:'Lojman baskını',d:'Kaan\'ı lojmanında yakalamalısın. Vaskar\'ın iki koruması onu kaçırmak için bekliyor.',arena:'sehir',allies:2,cv:{p:.65,ok:{kanit:10,guven:4},no:{gizlilik:-12,guven:-6}},
+       q:[['rifle','kneel','rifle'],['rifle','truck','kneel','rifle']],sn:['Sokak','Lojman girişi']}},
+  v1:{2:{ti:'Postane önü',d:'Kaan zarfı postaneye bırakmak üzere. Vaskar\'ın adamları sokağı tutmuş. Zarfı almadan bırakma.',arena:'sehir',allies:1,cv:{p:.6,ok:{kanit:14},no:{kanit:-6,gizlilik:-12}},
+       q:[['rifle','kneel','rifle','rifle'],['rifle','truck','rifle','kneel']],sn:['Meydan','Postane']}},
+  z1:{0:{ti:'Demir Kapı gecesi',d:'Bahçıvan\'ı tutuklama emri sende. Vaskar\'ın kaçış ekibi yerleşkeye sızdı. Onu kaçırmadan yakala.',arena:'yerleske',allies:3,tier:2,
+       q:[['rifle','kneel','rifle','rifle'],['rifle','rpg','kneel','truck','rifle']],sn:['Yerleşke kapısı','Arşiv binası']}}},
+ kriz:{
+  r1:{0:{ti:'Drone üssü',d:'Tuna\'nın özel kuvvet timi sınırın ötesindeki drone üssüne giriyor. Operasyonu sahadaki timin gözünden sen yönet.',arena:'radar',allies:3,cv:{p:.65,ok:{hazirlik:8,halk:4},no:{halk:-6,diplomasi:-6}},
+       q:[['rifle','kneel','rifle','truck'],['rifle','rpg','kneel','truck']],sn:['Çit hattı','Kontrol kulesi']}},
+  s2:{2:{ti:'Nokta operasyonu',d:'Morav\'ın komuta merkezi bir dağ köşkünde. Tim gece iniyor; Morav\'ın kanıt arşivini ele geçir.',arena:'hvt',allies:3,cv:{p:.6,ok:{hazirlik:10,halk:6},no:{diplomasi:-10,halk:-6}},
+       q:[['rifle','kneel','rifle'],['rifle','rpg','kneel','rifle','truck']],sn:['Dış avlu','Köşk']}},
+  t2:{0:{ti:'Batarya baskını',d:'Sınırdaki batarya sivil köylere ateş açıyor. Sadece bataryayı sustur; savaşı büyütme.',arena:'dag',allies:3,cv:{p:.65,ok:{halk:8,hazirlik:6},no:{halk:-8,diplomasi:-6}},
+       q:[['rifle','kneel','rifle','truck'],['rifle','rpg','kneel','truck']],sn:['Sırt','Batarya mevzisi']}},
+  u1:{2:{ti:'Sınır tankları',d:'Morav\'ın tankları sınırda toplanıyor. Tank avcısı timle hattı tut, zırhlıları vur.',arena:'cephe',allies:4,tier:2,cv:{p:.6,ok:{hazirlik:10,halk:4},no:{hazirlik:-10,halk:-6}},
+       q:[['rifle','rpg','kneel','truck'],['rifle','rpg','tank','kneel','tank']],sn:['Ön hat','Zırhlı kol']}}}};
 /* Esir · p3: "ikisini kayalığa gönder, sen oyala" seçeneği artık sonucu savaşla belirlenen bir seçenek */
 function fight61Patch(){try{const t=tale32('esir');const o=t&&t.scenes.p3&&t.scenes.p3.ch&&t.scenes.p3.ch[0];
  if(o&&o.p==null&&o.go){o.p=.55;o.ok=o.no=o.go;o.okset=o.noset=o.set||{covered:1};o.okfx={bag:15,saglik:-12};o.nofx={bag:8,saglik:-28};delete o.go;delete o.set;delete o.fx}}catch(e){}
- for(const tid in FIGHT61){const t=tale32(tid);if(!t)continue;for(const sid in FIGHT61[tid]){const sc=t.scenes[sid];if(!sc||!sc.ch)continue;for(const i in FIGHT61[tid][sid]){const o=sc.ch[+i];if(o&&o.p!=null)o.fight=FIGHT61[tid][sid][i]}}}}
+ for(const tid in FIGHT61){const t=tale32(tid);if(!t)continue;for(const sid in FIGHT61[tid]){const sc=t.scenes[sid];if(!sc||!sc.ch)continue;for(const i in FIGHT61[tid][sid]){const o=sc.ch[+i],F=FIGHT61[tid][sid][i];if(!o)continue;
+   if(o.p==null&&o.go!=null&&F.cv){o.p=F.cv.p;o.ok=o.no=o.go;o.okfx=F.cv.ok;o.nofx=F.cv.no;delete o.go}
+   if(o.p!=null)o.fight=F}}}}
 const fight61Can=()=>typeof fpsStart58==='function'&&!F58;
 function fight61Open(i,o){const f=o.fight;const R=tp32(T32.id).run;const p=Math.round(val32(o.p,R.st,R.fl)*100);
  const el=document.createElement('div');el.className='fg61';el.id='fg61';
@@ -68,6 +94,26 @@ SAVAŞI BİTİR ▸|FINISH THE FIGHT ▸|戦闘終了 ▸|TERMINAR EL COMBATE �
 Taşköprü pususu|Stonebridge ambush|タシュキョプリュの待ち伏せ|Emboscada en Puentepiedra|Embuscade de Pont-de-Pierre|Hinterhalt an der Steinbrücke
 Tank avı|Tank hunt|戦車狩り|Caza de tanques|Chasse aux chars|Panzerjagd
 Molotof hattı|Molotov line|火炎瓶の線|Línea de molotovs|Ligne de cocktails Molotov|Molotow-Linie
+Hikâye Paketi ile oynanır|Played with the Story Pack|ストーリーパックでプレイ|Se juega con el Paquete de Historias|Se joue avec le Pack Histoires|Mit dem Story-Paket spielbar
+🔒 Hikâye Paketi|🔒 Story Pack|🔒 ストーリーパック|🔒 Paquete de Historias|🔒 Pack Histoires|🔒 Story-Paket
+🔒 Hikâye Paketi ile|🔒 With the Story Pack|🔒 ストーリーパックで|🔒 Con el Paquete de Historias|🔒 Avec le Pack Histoires|🔒 Mit dem Story-Paket
+🔒 Hikâye Paketi ile oyna|🔒 Play with the Story Pack|🔒 ストーリーパックでプレイ|🔒 Juega con el Paquete de Historias|🔒 Joue avec le Pack Histoires|🔒 Mit dem Story-Paket spielen
+Hikâye Paketi ile oyna|Play with the Story Pack|ストーリーパックでプレイ|Juega con el Paquete de Historias|Joue avec le Pack Histoires|Mit dem Story-Paket spielen
+4 sinematik hikâye · elle oynanan 3D çatışmalar · Hikâye Paketi ile|4 cinematic stories · 3D battles you play yourself · with the Story Pack|4つのシネマティックストーリー · 自分で戦う3D戦闘 · ストーリーパックで|4 historias cinematográficas · combates 3D que juegas tú · con el Paquete de Historias|4 histoires cinématiques · combats 3D à jouer toi-même · avec le Pack Histoires|4 filmische Geschichten · 3D-Kämpfe zum Selbstspielen · mit dem Story-Paket
+Kanal kaçışı|Canal escape|運河からの脱出|Huida por el canal|Fuite par le canal|Flucht durch den Kanal
+Subay avı|Officer hunt|将校狩り|Caza de oficiales|Chasse aux officiers|Offiziersjagd
+Köprü tuzağı|Bridge trap|橋の罠|Trampa en el puente|Piège du pont|Brückenfalle
+Gece gözaltısı|Night arrest|夜間拘束|Detención nocturna|Arrestation de nuit|Nächtliche Festnahme
+Lojman baskını|Quarters raid|宿舎急襲|Asalto a la residencia|Raid sur le logement|Razzia in der Unterkunft
+Postane önü|Outside the post office|郵便局前|Frente a la oficina de correos|Devant la poste|Vor der Post
+Demir Kapı gecesi|Night of Iron Gate|鉄の門の夜|La noche de Puerta de Hierro|La nuit de Porte de Fer|Nacht des Eisernen Tors
+Drone üssü|Drone base|ドローン基地|Base de drones|Base de drones|Drohnenbasis
+Nokta operasyonu|Precision operation|ピンポイント作戦|Operación quirúrgica|Opération ciblée|Gezielte Operation
+Batarya baskını|Battery raid|砲台急襲|Asalto a la batería|Raid sur la batterie|Angriff auf die Batterie
+Sınır tankları|Border tanks|国境の戦車|Tanques fronterizos|Chars à la frontière|Grenzpanzer
+Bu hikâye seni bekliyor.|This story is waiting for you.|この物語があなたを待っている。|Esta historia te espera.|Cette histoire t'attend.|Diese Geschichte wartet auf dich.
+Her kararın bambaşka bir sona götürdüğü bölümler ve elle oynanan 3D çatışmalar. Paketi aç, hemen başla.|Chapters where every choice leads to a different ending, and 3D battles you play yourself. Unlock the pack and start now.|選択ごとに異なる結末へ導く章と、自分で戦う3D戦闘。パックを解放して今すぐ始めよう。|Capítulos donde cada decisión lleva a otro final y combates 3D que juegas tú. Desbloquea el paquete y empieza ya.|Des chapitres où chaque choix mène à une autre fin et des combats 3D à jouer toi-même. Débloque le pack et commence maintenant.|Kapitel, in denen jede Entscheidung zu einem anderen Ende führt, und 3D-Kämpfe zum Selbstspielen. Schalte das Paket frei und leg los.
+Bu hikâye ve diğer tüm sinematik hikâyeler Hikâye Paketi'nde. Her kararın bambaşka bir sona götürdüğü bölümler, elle oynanan 3D çatışmalar ve gizli sonlar seni bekliyor.|This story and every other cinematic story are in the Story Pack. Chapters where every choice leads to a different ending, 3D battles you play yourself and hidden endings await you.|この物語とすべてのシネマティックストーリーはストーリーパックに含まれています。選択ごとに異なる結末へ導く章、自分で戦う3D戦闘、隠しエンディングが待っています。|Esta historia y todas las demás historias cinematográficas están en el Paquete de Historias. Te esperan capítulos donde cada decisión lleva a un final distinto, combates 3D que juegas tú y finales ocultos.|Cette histoire et toutes les autres histoires cinématiques sont dans le Pack Histoires. Des chapitres où chaque choix mène à une fin différente, des combats 3D à jouer toi-même et des fins cachées t'attendent.|Diese und alle anderen filmischen Geschichten sind im Story-Paket. Kapitel, in denen jede Entscheidung zu einem anderen Ende führt, 3D-Kämpfe zum Selbstspielen und versteckte Enden warten auf dich.
 Gece baskını|Night raid|夜襲|Asalto nocturno|Raid nocturne|Nachtangriff
 Depo baskını|Depot raid|補給所襲撃|Asalto al depósito|Raid sur le dépôt|Überfall aufs Depot
 Son sabah|The last morning|最後の朝|La última mañana|Le dernier matin|Der letzte Morgen
@@ -101,12 +147,12 @@ Köprü|Bridge|橋|Puente|Pont|Brücke`);
 function fight61List(tid){const t=tale32(tid);const F=FIGHT61[tid];if(!t||!F)return [];const L=[];
  for(const sid in F)for(const i in F[sid]){const sc=t.scenes[sid];if(sc)L.push({sid,i:+i,c:sc.c||0,f:F[sid][i]})}return L.sort((a,b)=>a.c-b.c)}
 function fight61Practice(v){const [tid,sid,i]=String(v).split('|');const it=fight61List(tid).find(x=>x.sid===sid&&x.i===+i);if(!it||!fight61Can())return;
- if(it.c>0&&!hasStory32()){try{A.store33('p')}catch(e){}return}const f=it.f;
+ if(!hasStory32()){try{A.store33('p')}catch(e){}return}const f=it.f;
  fpsStart58({kind:'kara',arena:f.arena,q:f.q,sn:f.sn,allies:f.allies,tier:f.tier||1,wl:f.wl,ti:f.ti,cb:r=>{try{toast(r.win?'Çatışmayı kazandın.':'Çatışma kötü geçti.')}catch(e){}render()}})}
 if(typeof A32!=='undefined')A32.fg61p=v=>fight61Practice(v);
 if(typeof vTaleIntro32==='function'){const _vi61=vTaleIntro32;vTaleIntro32=function(t){let h=_vi61.apply(this,arguments);try{const L=fight61List(t.id);if(!L.length)return h;
  const pk=hasStory32();const blk=`<div class="fl61"><div class="fl61h"><b>🎯 Elle oynanan çatışmalar</b><small>Hikâyede bu anlara geldiğinde savaşa kendin girersin. Buradan da hemen deneyebilirsin.</small></div>
-  ${L.map(x=>{const lk=x.c>0&&!pk;return `<button class="fl61r${lk?' lk':''}" data-a="fg61p" data-v="${t.id}|${x.sid}|${x.i}"><span class="fl61c">${x.c+1}. bölüm</span><span class="grow"><b>${esc(x.f.ti)}</b><small>${x.f.allies?`Yanında ${x.f.allies} asker`:'Tek başınasın'} · ${x.f.q.length} hat</small></span><em>${lk?'🔒 Paket':'Oyna ›'}</em></button>`}).join('')}</div>`;
+  ${L.map(x=>{const lk=!pk;return `<button class="fl61r${lk?' lk':''}" data-a="fg61p" data-v="${t.id}|${x.sid}|${x.i}"><span class="fl61c">${x.c+1}. bölüm</span><span class="grow"><b>${esc(x.f.ti)}</b><small>${x.f.allies?`Yanında ${x.f.allies} asker`:'Tek başınasın'} · ${x.f.q.length} hat</small></span><em>${lk?'🔒 Paket':'Oyna ›'}</em></button>`}).join('')}</div>`;
  const k=h.indexOf('<button class="btn');if(k>=0)h=h.slice(0,k)+blk+h.slice(k);else h+=blk}catch(e){}return h}}
 if(typeof storyShow60==='function'){const _ss61=storyShow60;storyShow60=function(){let h=_ss61.apply(this,arguments);try{for(const tid in FIGHT61)h=h.replace(new RegExp(`(<button class="sv60c" data-a="tale" data-v="${tid}"[^>]*>)`),`$1<span class="sv61b">🎯 3D çatışma</span>`)}catch(e){}return h}}
 (function(){const st=document.createElement('style');st.textContent=`

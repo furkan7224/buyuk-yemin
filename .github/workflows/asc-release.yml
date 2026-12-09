@@ -19,7 +19,7 @@ on:
       surum:
         description: "Sürüm numarası"
         required: true
-        default: "1.1.10"
+        default: "1.1.11"
 jobs:
   asc:
     runs-on: ubuntu-latest
@@ -41,6 +41,6 @@ jobs:
           APP_STORE_KEY_PATH: ${{ runner.temp }}/keys/key.p8
           VERSION: ${{ inputs.surum }}
           RELEASE_TYPE: ${{ inputs.yayin }}
-          MIN_BUILD: '37'
+          MIN_BUILD: '38'
           VENDOR: ${{ inputs.vendor }}
         run: python scripts/asc_release.py ${{ inputs.islem }}

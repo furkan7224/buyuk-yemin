@@ -6302,27 +6302,27 @@ function taleOpts32(sc,R){return (sc.ch||[]).filter(o=>!o.req||val32(o.req,R.st,
 /* ---- görünümler ---- */
 function taleArt32(k,t){const A=t&&t.arts&&t.arts[k];return A?A():''}
 function vTales32(){
- return `<div class="top gut"><button class="mini" data-a="back">‹ Geri</button><div class="who"><b>Hikâye modu</b><span>${hasStory32()?'Hikâye Paketi açık':'Her hikâyenin 1. bölümü ücretsiz'}</span></div></div>
+ return `<div class="top gut"><button class="mini" data-a="back">‹ Geri</button><div class="who"><b>Hikâye modu</b><span>${hasStory32()?'Hikâye Paketi açık':'Hikâye Paketi ile oynanır'}</span></div></div>
  <div class="scr plain gut" id="scr"><p class="small muted">Elle yazılmış, kararlarınla şekillenen hikâyeler. Her hikâyenin birden fazla sonu var.</p>
  ${TALES.map(t=>{const P=tp32(t.id);const ends=talEnds32(t).length;return `<button class="tcard32" data-a="tale" data-v="${t.id}" style="--tc:${t.color}">
   <div class="tc-art">${taleArt32(t.cover,t)}</div><div class="tc-b"><span class="lbl">${esc(t.genre)}</span><b class="stencil">${esc(t.ti)}</b><small>${esc(t.sub)}</small>
-  <div class="tc-m"><span>${t.chapters.length} bölüm</span><span>${P.done.length}/${ends} son</span>${P.run?'<span class="acc">Devam ediyor</span>':''}${!hasStory32()?'<span>1. bölüm ücretsiz</span>':''}</div></div></button>`}).join('')}
+  <div class="tc-m"><span>${t.chapters.length} bölüm</span><span>${P.done.length}/${ends} son</span>${P.run?'<span class="acc">Devam ediyor</span>':''}${!hasStory32()?'<span>🔒 Hikâye Paketi</span>':''}</div></div></button>`}).join('')}
  ${TALES.length<4?`<div class="card tsoon32"><span class="lbl">Yakında</span><p class="small muted">Yeni hikâyeler hazırlanıyor.</p></div>`:''}</div>`}
 function vTaleIntro32(t){const P=tp32(t.id);if(P.run&&(t.custom?P.run.end:(!t.scenes[P.run.sc]||t.scenes[P.run.sc].end))){P.run=null;tpSave32()}const ends=talEnds32(t);
  return `<div class="tintro32"><div class="ti-art">${taleArt32(t.cover,t)}</div><span class="lbl">${esc(t.genre)}</span><h2 class="stencil">${esc(t.ti)}</h2><p>${esc(t.pitch)}</p>
- <div class="ti-ch">${t.chapters.map((c,i)=>`<div class="${i>0&&!hasStory32()?'lk':''}"><i>${i+1}</i><span><b>${esc(c.ti)}</b><small>${esc(c.sub)}</small></span>${i===0&&!hasStory32()?'<em>Ücretsiz</em>':i>0&&!hasStory32()?'<em>Paket</em>':''}</div>`).join('')}</div>
+ <div class="ti-ch">${t.chapters.map((c,i)=>`<div class="${!hasStory32()?'lk':''}"><i>${i+1}</i><span><b>${esc(c.ti)}</b><small>${esc(c.sub)}</small></span>${!hasStory32()?'<em>Paket</em>':''}</div>`).join('')}</div>
  <div class="ti-end"><span class="lbl">Bulduğun sonlar · ${P.done.length}/${ends.length}</span><div>${ends.map(e=>P.done.includes(e.k)?`<span class="ok">${esc(e.ti)}</span>`:'<span>???</span>').join('')}</div></div>
- ${P.run?`<button class="btn block" data-a="talego">Kaldığın yerden devam et</button><button class="btn ghost block" data-a="talenew">Baştan başla</button>`:`<button class="btn block" data-a="talenew">Hikâyeye başla</button>`}</div>`}
+ ${P.run?`<button class="btn block" data-a="talego">Kaldığın yerden devam et</button><button class="btn ghost block" data-a="talenew">Baştan başla</button>`:`<button class="btn block" data-a="talenew">${hasStory32()?'Hikâyeye başla':'🔒 Hikâye Paketi ile oyna'}</button>`}</div>`}
 function vTale32(){const t=tale32(T32.id);if(!t){UI.scr='tales';return vTales32()}const P=tp32(t.id);
  if(!P.run||UI.tintro)return `<div class="top gut"><button class="mini" data-a="tales">‹ Hikâyeler</button><div class="who"><b>${esc(t.ti)}</b><span>${esc(t.genre)}</span></div></div><div class="scr plain gut" id="tscr">${vTaleIntro32(t)}</div>`;
  if(t.custom){const ci=t.chapterOf(P.run);const chp=t.chapters[ci]||t.chapters[0];const top=`<div class="top gut"><button class="mini" data-a="tales">‹ Hikâyeler</button><div class="who"><b>${esc(t.ti)}</b><span>${esc(t.subtitle?t.subtitle(P.run):chp.ti)}</span></div></div>`;
-  if(ci>0&&!hasStory32()&&!P.run.end)return top+`<div class="scr plain gut" id="tscr">${vTaleLock32(t,chp,ci)}</div>`;
+  if(!hasStory32()&&!P.run.end)return top+`<div class="scr plain gut" id="tscr">${vTaleLock32(t,chp,ci)}</div>`;
   if(P.run.end)return top+`<div class="scr plain gut tale32" id="tscr">${taleEndBlock32(t,P.run.end,t.endText(P.run),t.endArt?t.endArt(P.run):'')}</div>`;
   return top+`<div class="scr plain gut tale32" id="tscr">${t.view(P.run)}</div>`}
  const R=P.run,sc=t.scenes[R.sc];if(!sc){R.sc=t.start;return vTale32()}
  const chap=t.chapters[sc.c]||t.chapters[0];
- /* paket kilidi: 1. bölümden sonrası */
- if(sc.c>0&&!hasStory32())return `<div class="top gut"><button class="mini" data-a="tales">‹ Hikâyeler</button><div class="who"><b>${esc(t.ti)}</b><span>${esc(chap.ti)}</span></div></div><div class="scr plain gut" id="tscr">${vTaleLock32(t,chap,sc.c)}</div>`;
+ /* paket kilidi: bütün bölümler Hikâye Paketi ile */
+ if(!hasStory32())return `<div class="top gut"><button class="mini" data-a="tales">‹ Hikâyeler</button><div class="who"><b>${esc(t.ti)}</b><span>${esc(chap.ti)}</span></div></div><div class="scr plain gut" id="tscr">${vTaleLock32(t,chap,sc.c)}</div>`;
  const newCh=R.chSeen!==sc.c;if(newCh){R.chSeen=sc.c;tpSave32()}
  const stats=`<div class="tst32">${t.statDefs.map(([k,n,c])=>`<div><span>${esc(n)}</span><i><em style="width:${R.st[k]}%;background:${c}"></em></i><b class="num">${R.st[k]}</b></div>`).join('')}</div>`;
  const last=R.last&&R.last.d.length?`<div class="tdl32">${R.last.roll?`<span class="${R.last.roll.ok?'p':'n'}">${R.last.roll.ok?'Başardın':'Başaramadın'}</span>`:''}${R.last.d.map(([n,v])=>`<span class="${v>0?'p':'n'}">${esc(n)} ${v>0?'+':''}${v}</span>`).join('')}</div>`:(R.last&&R.last.roll?`<div class="tdl32"><span class="${R.last.roll.ok?'p':'n'}">${R.last.roll.ok?'Başardın':'Başaramadın'}</span></div>`:'');
@@ -6335,8 +6335,8 @@ function vTale32(){const t=tale32(T32.id);if(!t){UI.scr='tales';return vTales32(
  ${sc.art?`<div class="tart32">${taleArt32(val32(sc.art,R.st,R.fl),t)}</div>`:''}
  <div class="tbody32">${sc.ti?`<h3 class="stencil">${esc(sc.ti)}</h3>`:''}${fmt32(body)}</div>
  <div class="topts32">${opts.map((o,i)=>{const p=o.p!=null?Math.round(val32(o.p,R.st,R.fl)*100):null;return `<button class="opt op2${o._locked?' lk':''}" data-a="tch" data-v="${i}"${o._locked?' disabled':''}><span class="k">${'ABCD'[i]}</span><span class="grow">${esc(val32(o.t,R.st,R.fl))}${o.fight?'<span class="tag fg61t">🎯 Elle oynanır</span>':''}${p!=null?`<span class="tag">Başarı şansı %${p}</span>`:''}${o._locked?`<span class="tag">${esc(o.why)}</span>`:''}</span></button>`}).join('')}</div></div>`}
-function vTaleLock32(t,chap,ci){return `<div class="tlock32"><div class="ti-art">${taleArt32(t.cover,t)}</div><span class="lbl">Bölüm ${ci+1} · ${esc(chap.ti)}</span><h2 class="stencil">Hikâye devam ediyor…</h2>
- <p>Ücretsiz bölümü bitirdin. <b>${esc(t.ti)}</b> hikâyesinin devamı ve diğer tüm hikâyeler <b>Hikâye Paketi</b>'nde. Kaldığın yer kaydedildi; paketi alınca buradan devam edersin.</p>
+function vTaleLock32(t,chap,ci){return `<div class="tlock32"><div class="ti-art">${taleArt32(t.cover,t)}</div><span class="lbl">Bölüm ${ci+1} · ${esc(chap.ti)}</span><h2 class="stencil">${ci>0?'Hikâye devam ediyor…':'Hikâye Paketi ile oyna'}</h2>
+ <p>Bu hikâye ve diğer tüm sinematik hikâyeler Hikâye Paketi'nde. Her kararın bambaşka bir sona götürdüğü bölümler, elle oynanan 3D çatışmalar ve gizli sonlar seni bekliyor.</p>
  <div class="fx">${TALES.map(x=>`<span>${esc(x.ti)}</span>`).join('')}</div>
  <button class="btn block" data-a="buy" data-v="story">Hikâye Paketi · ${P32('story')}</button><button class="btn ghost block" data-a="buy" data-v="premium">Premium · ${P32('premium')} (paket dahil)</button>
  <button class="btn ghost block" data-a="tales">Hikâyelere dön</button></div>`}
@@ -12104,7 +12104,7 @@ const SOON32=[{id:'kriz',ti:'Kriz Masası',genre:'Siyaset · Gerilim',color:'#70
 function soonArt32(c){return `<svg viewBox="0 0 360 150" width="100%" style="display:block" aria-hidden="true"><rect width="360" height="150" fill="#0d0f12"/><rect width="360" height="150" fill="${c}" opacity=".12"/><path d="M0 150 L0 110 Q90 80 180 104 T360 92 L360 150Z" fill="#07080a"/><circle cx="180" cy="62" r="20" fill="none" stroke="${c}" stroke-width="2" opacity=".5"/><path d="M174 56 h12 v12 h-12z" fill="${c}" opacity=".5"/></svg>`}
 function allPosters32(){return TALES.map(t=>({t,soon:false})).concat(SOON32.filter(s=>!TALES.find(t=>t.id===s.id)).map(s=>({t:s,soon:true})))}
 function poster32(t,soon,big){const P=soon?null:tp32(t.id);const ends=soon?0:talEnds32(t).length;
- const badge=soon?'Yakında':hasStory32()?(P&&P.done.length?`${P.done.length}/${ends} son`:'Açık'):'1. bölüm ücretsiz';
+ const badge=soon?'Yakında':hasStory32()?(P&&P.done.length?`${P.done.length}/${ends} son`:'Açık'):'🔒 Hikâye Paketi';
  return `<button class="tposter${big?' big':''}${soon?' soon':''}" ${soon?'disabled':`data-a="tale" data-v="${t.id}"`} style="--tc:${t.color}">
  <div class="tp-art">${sl32(soon?soonArt32(t.color):taleArt32(t.cover,t))}</div><div class="tp-ov"><span class="tp-g">${esc(t.genre)}</span><b class="stencil">${esc(t.ti)}</b>${!soon&&t.sub?`<small>${esc(t.sub)}</small>`:''}</div>
  <span class="tp-badge${!soon&&!hasStory32()?' free':''}">${esc(badge)}</span>${P&&P.run?'<span class="tp-run">Devam ediyor</span>':''}</button>`}
@@ -12123,13 +12123,13 @@ function vTales32(){const runs=TALES.filter(t=>tp32(t.id).run&&!(t.custom?tp32(t
 function vTaleIntro32(t){const P=tp32(t.id);if(P.run&&(t.custom?P.run.end:(!t.scenes[P.run.sc]||t.scenes[P.run.sc].end))){P.run=null;tpSave32()}const ends=talEnds32(t);
  return `<div class="tintro2" style="--tc:${t.color}"><div class="ti2-hero"><div class="ti2-art">${sl32(taleArt32(t.cover,t))}</div><div class="ti2-ov"><span class="tp-g">${esc(t.genre)}</span><h2 class="stencil">${esc(t.ti)}</h2></div></div>
  <p class="ti2-pitch">${esc(t.pitch)}</p>
- <div class="ti2-meta"><div><span class="lbl">Bölümler</span><div class="ti2-dots">${t.chapters.map((c,i)=>`<i class="${i===0||hasStory32()?'open':''}" title="${esc(c.ti)}"></i>`).join('')}</div><small>${hasStory32()?`${t.chapters.length} bölüm açık`:'1. bölüm ücretsiz'}</small></div>
+ <div class="ti2-meta"><div><span class="lbl">Bölümler</span><div class="ti2-dots">${t.chapters.map((c,i)=>`<i class="${hasStory32()?'open':''}" title="${esc(c.ti)}"></i>`).join('')}</div><small>${hasStory32()?`${t.chapters.length} bölüm açık`:'🔒 Hikâye Paketi ile'}</small></div>
  <div><span class="lbl">Sonlar</span><div class="ti2-dots">${ends.map(e=>`<i class="${P.done.includes(e.k)?'got':''}"></i>`).join('')}</div><small>${P.done.length}/${ends.length} bulundu</small></div></div>
- ${P.run?`<button class="btn block ti2-go" data-a="talego">Devam et</button><button class="ti2-link" data-a="talenew">Baştan başla</button>`:`<button class="btn block ti2-go" data-a="talenew">Hikâyeye başla</button>`}</div>`}
+ ${P.run?`<button class="btn block ti2-go" data-a="talego">Devam et</button><button class="ti2-link" data-a="talenew">Baştan başla</button>`:`<button class="btn block ti2-go" data-a="talenew">${hasStory32()?'Hikâyeye başla':'🔒 Hikâye Paketi ile oyna'}</button>`}</div>`}
 function vTaleLock32(t,chap,ci){const all=allPosters32();
  return `<div class="tpw" style="--tc:${t.color}"><div class="tpw-bg">${sl32(taleArt32(t.cover,t))}</div>
- <div class="tpw-in"><span class="tpw-k">Bölüm ${ci+1} · ${esc(chap.ti)}</span><h2 class="stencil">Hikâye burada bitmiyor.</h2>
- <p>Kaldığın yer kaydedildi. Paketi aç, <b>${esc(t.ti)}</b> hikâyesine tam buradan devam et.</p>
+ <div class="tpw-in"><span class="tpw-k">Bölüm ${ci+1} · ${esc(chap.ti)}</span><h2 class="stencil">${ci>0?'Hikâye burada bitmiyor.':'Bu hikâye seni bekliyor.'}</h2>
+ ${ci>0?`<p>Kaldığın yer kaydedildi. Paketi aç, <b>${esc(t.ti)}</b> hikâyesine tam buradan devam et.</p>`:'<p>Her kararın bambaşka bir sona götürdüğü bölümler ve elle oynanan 3D çatışmalar. Paketi aç, hemen başla.</p>'}
  <div class="tpw-card"><div class="tpk-shine"></div><span class="tpk-k">Hikâye Paketi</span>
   <div class="tpw-grid">${all.map(({t:x,soon})=>`<div style="--tc:${x.color}">${sl32(soon?soonArt32(x.color):taleArt32(x.cover,x))}<span>${esc(x.ti)}</span></div>`).join('')}</div>
   <ul class="tpw-ul"><li>${all.length} hikâyenin tamamı</li><li>Her hikâyede farklı sonlar</li><li>Kariyer modunda özel madalyalar</li></ul>
@@ -21864,10 +21864,10 @@ function storyShow60(where){
  if(typeof TALES==='undefined'||!TALES.length)return '';
  const pk=typeof hasStory32==='function'&&hasStory32();
  const cards=TALES.map(t=>{let P={run:null,done:[]};try{P=tp32(t.id)}catch(e){}
-  const tag=P.run?'<em class="go">Devam et</em>':(pk?'<em>Oyna</em>':'<em class="fr">1. bölüm ücretsiz</em>');
+  const tag=P.run?'<em class="go">Devam et</em>':(pk?'<em>Oyna</em>':'<em class="fr">🔒 Hikâye Paketi</em>');
   return `<button class="sv60c" data-a="tale" data-v="${t.id}" style="--tc:${t.color||'#e2bf63'}"><img src="img/t/t_${t.id}_cover.webp" alt="" decoding="async" loading="lazy"><span class="sv60g"></span><span class="sv60t"><small>${esc(t.genre||'')}</small><b class="stencil">${esc(t.ti)}</b>${tag}</span></button>`}).join('');
  const head=where==='done'?'Günün harekâtı bitti. Şimdi bir hikâye oyna.':'Kararlarınla şekillenen sinematik hikâyeler';
- return `<div class="sv60 sv60-${where}"><div class="sv60h"><span><b class="stencil">HİKÂYE MODU</b><small>${head}</small></span><button class="sv60all" data-a="tales">Tümü ›</button></div><div class="sv60r">${cards}</div>${pk?'':'<div class="sv60f">Her hikâyenin ilk bölümü ücretsiz · Tamamı Hikâye Paketi ile</div>'}</div>`}
+ return `<div class="sv60 sv60-${where}"><div class="sv60h"><span><b class="stencil">HİKÂYE MODU</b><small>${head}</small></span><button class="sv60all" data-a="tales">Tümü ›</button></div><div class="sv60r">${cards}</div>${pk?'':'<div class="sv60f">4 sinematik hikâye · elle oynanan 3D çatışmalar · Hikâye Paketi ile</div>'}</div>`}
 // title screen: replace the plain row with the cover showcase
 if(typeof vTitleX==='function'){const _t60=vTitleX;vTitleX=function(){let h=_t60.apply(this,arguments);
  try{const i=h.indexOf('<button class="mrow tmrow32" data-a="tales">');if(i>=0){const j=h.indexOf('</button>',i)+9;h=h.slice(0,i)+storyShow60('title')+h.slice(j)}}catch(e){}return h}}
@@ -21911,7 +21911,9 @@ const FIGHT61={
  efsane:{
   a3:{0:{ti:'Taşköprü pususu',d:'Zırhlı keşif araçları köprüye yaklaşıyor. Bölüğünle birlikte pusuyu sen kur, araçları ve piyadeyi durdur.',arena:'kopru',allies:4,
        q:[['rifle','kneel','rifle','truck'],['rifle','rpg','kneel','truck','rifle']],sn:['Köprü başı','Doğu yolu']}},
-  b2:{0:{ti:'Tank avı',d:'Can ve Emre yan yoldan dolaşırken sen ön hattı tut. Piyadeyi temizle, tankı roketatarla vur.',arena:'kopru',allies:4,
+  b2:{1:{ti:'Subay avı',d:'Zeynep subayları seçerken sen ve bölük piyadeyi siperde tutun. Başsız kalan saldırıyı dağıt.',arena:'kopru',allies:4,cv:{p:.65,ok:{moral:8,saygi:6},no:{moral:-8,muhimmat:-8}},
+       q:[['rifle','kneel','rifle','rifle'],['rifle','rpg','kneel','truck']],sn:['Siper hattı','Köprü yolu']},
+      0:{ti:'Tank avı',d:'Can ve Emre yan yoldan dolaşırken sen ön hattı tut. Piyadeyi temizle, tankı roketatarla vur.',arena:'kopru',allies:4,
        q:[['rifle','kneel','rifle','rpg'],['rifle','rpg','kneel','tank']],sn:['Ön hat','Zırhlı saldırı']},
       2:{ti:'Molotof hattı',d:'Tanklar köprüye kadar gelsin. Siperde bekle, yakına girdiklerinde vur.',arena:'kopru',allies:4,
        q:[['rifle','rifle','kneel','truck'],['rifle','rpg','tank','kneel']],sn:['Siper','Köprü ağzı']}},
@@ -21919,17 +21921,41 @@ const FIGHT61={
        q:[['rifle','kneel','rifle'],['rifle','truck','kneel','truck','rifle']],sn:['Orman sırtı','Yakıt kamyonları']}},
   d1:{0:{ti:'Depo baskını',d:'Mühimmat bitmek üzere. Hızır\'la düşmanın ileri deposunu bas, cephaneyi al.',arena:'karakol',allies:1,
        q:[['rifle','kneel','rifle','rpg'],['rifle','rpg','kneel','rifle','truck']],sn:['Tel örgü','Depo']}},
-  e1:{0:{ti:'Son sabah',d:'Yetmiş ikinci saat. Doğu yakasında son mermiye kadar köprüyü tut. Bölük arkanda.',arena:'kopru',allies:4,tier:2,
+  e1:{1:{ti:'Köprü tuzağı',d:'Emre köprünün ortasına patlayıcı döşerken düşmanı köprüye çekmen lazım. Geri çekilir gibi yap, tanklar peşinden gelsin.',arena:'kopru',allies:4,tier:2,cv:{p:.6,ok:{moral:10,saygi:8},no:{moral:-10,muhimmat:-10}},
+       q:[['rifle','kneel','rifle','rpg'],['rifle','rpg','tank','kneel','tank']],sn:['Geri çekiliş','Köprü ortası']},
+      0:{ti:'Son sabah',d:'Yetmiş ikinci saat. Doğu yakasında son mermiye kadar köprüyü tut. Bölük arkanda.',arena:'kopru',allies:4,tier:2,
        q:[['rifle','kneel','rifle','rpg','rifle'],['rifle','rpg','truck','kneel','rifle'],['rifle','rpg','kneel','tank','rpg']],sn:['Doğu siperi','Köprü başı','Son hat']}}},
  esir:{
+  e3:{1:{ti:'Kanal kaçışı',d:'Arda\'nın adamları kanalın ağzını tuttu. Karanlık kolda sen öne geç, peşinizdeki nöbetçileri durdur.',arena:'tunel',allies:1,wl:['rifle'],
+       q:[['rifle','kneel','rifle'],['rifle','rifle','kneel','rifle']],sn:['Kanal kolu','Çıkış ızgarası']}},
   p3:{0:{ti:'Kartal Sırtı',d:'Aydınlatma fişekleri gökyüzünü yaktı. Selim ve Mert kayalığa koşarken sen ateşle düşmanı oyala.',arena:'dag',allies:0,
        q:[['rifle','kneel','rifle','rifle','kneel']],sn:['Sırt']}},
   f1:{1:{ti:'Köprü karakolu',d:'Kaçışın son engeli köprüdeki karakol. Ele geçirdiğiniz silahlarla karakolu basın.',arena:'karakol',allies:2,wl:['rifle'],
-       q:[['rifle','kneel','rifle'],['rifle','rpg','kneel','rifle']],sn:['Nöbet kulübesi','Köprü']}}}};
+       q:[['rifle','kneel','rifle'],['rifle','rpg','kneel','rifle']],sn:['Nöbet kulübesi','Köprü']}}},
+ kostebek:{
+  m2:{2:{ti:'Gece gözaltısı',d:'Kriptografın evine gece yarısı giriyorsun. Kardeşinin adamları silahlı; zarfları yakmadan önce içeri gir.',arena:'yerleske',allies:2,cv:{p:.65,ok:{kanit:12},no:{kanit:-6,gizlilik:-10}},
+       q:[['rifle','kneel','rifle'],['rifle','rifle','kneel','rifle']],sn:['Bahçe kapısı','Ev']}},
+  y2:{0:{ti:'Lojman baskını',d:'Kaan\'ı lojmanında yakalamalısın. Vaskar\'ın iki koruması onu kaçırmak için bekliyor.',arena:'sehir',allies:2,cv:{p:.65,ok:{kanit:10,guven:4},no:{gizlilik:-12,guven:-6}},
+       q:[['rifle','kneel','rifle'],['rifle','truck','kneel','rifle']],sn:['Sokak','Lojman girişi']}},
+  v1:{2:{ti:'Postane önü',d:'Kaan zarfı postaneye bırakmak üzere. Vaskar\'ın adamları sokağı tutmuş. Zarfı almadan bırakma.',arena:'sehir',allies:1,cv:{p:.6,ok:{kanit:14},no:{kanit:-6,gizlilik:-12}},
+       q:[['rifle','kneel','rifle','rifle'],['rifle','truck','rifle','kneel']],sn:['Meydan','Postane']}},
+  z1:{0:{ti:'Demir Kapı gecesi',d:'Bahçıvan\'ı tutuklama emri sende. Vaskar\'ın kaçış ekibi yerleşkeye sızdı. Onu kaçırmadan yakala.',arena:'yerleske',allies:3,tier:2,
+       q:[['rifle','kneel','rifle','rifle'],['rifle','rpg','kneel','truck','rifle']],sn:['Yerleşke kapısı','Arşiv binası']}}},
+ kriz:{
+  r1:{0:{ti:'Drone üssü',d:'Tuna\'nın özel kuvvet timi sınırın ötesindeki drone üssüne giriyor. Operasyonu sahadaki timin gözünden sen yönet.',arena:'radar',allies:3,cv:{p:.65,ok:{hazirlik:8,halk:4},no:{halk:-6,diplomasi:-6}},
+       q:[['rifle','kneel','rifle','truck'],['rifle','rpg','kneel','truck']],sn:['Çit hattı','Kontrol kulesi']}},
+  s2:{2:{ti:'Nokta operasyonu',d:'Morav\'ın komuta merkezi bir dağ köşkünde. Tim gece iniyor; Morav\'ın kanıt arşivini ele geçir.',arena:'hvt',allies:3,cv:{p:.6,ok:{hazirlik:10,halk:6},no:{diplomasi:-10,halk:-6}},
+       q:[['rifle','kneel','rifle'],['rifle','rpg','kneel','rifle','truck']],sn:['Dış avlu','Köşk']}},
+  t2:{0:{ti:'Batarya baskını',d:'Sınırdaki batarya sivil köylere ateş açıyor. Sadece bataryayı sustur; savaşı büyütme.',arena:'dag',allies:3,cv:{p:.65,ok:{halk:8,hazirlik:6},no:{halk:-8,diplomasi:-6}},
+       q:[['rifle','kneel','rifle','truck'],['rifle','rpg','kneel','truck']],sn:['Sırt','Batarya mevzisi']}},
+  u1:{2:{ti:'Sınır tankları',d:'Morav\'ın tankları sınırda toplanıyor. Tank avcısı timle hattı tut, zırhlıları vur.',arena:'cephe',allies:4,tier:2,cv:{p:.6,ok:{hazirlik:10,halk:4},no:{hazirlik:-10,halk:-6}},
+       q:[['rifle','rpg','kneel','truck'],['rifle','rpg','tank','kneel','tank']],sn:['Ön hat','Zırhlı kol']}}}};
 /* Esir · p3: "ikisini kayalığa gönder, sen oyala" seçeneği artık sonucu savaşla belirlenen bir seçenek */
 function fight61Patch(){try{const t=tale32('esir');const o=t&&t.scenes.p3&&t.scenes.p3.ch&&t.scenes.p3.ch[0];
  if(o&&o.p==null&&o.go){o.p=.55;o.ok=o.no=o.go;o.okset=o.noset=o.set||{covered:1};o.okfx={bag:15,saglik:-12};o.nofx={bag:8,saglik:-28};delete o.go;delete o.set;delete o.fx}}catch(e){}
- for(const tid in FIGHT61){const t=tale32(tid);if(!t)continue;for(const sid in FIGHT61[tid]){const sc=t.scenes[sid];if(!sc||!sc.ch)continue;for(const i in FIGHT61[tid][sid]){const o=sc.ch[+i];if(o&&o.p!=null)o.fight=FIGHT61[tid][sid][i]}}}}
+ for(const tid in FIGHT61){const t=tale32(tid);if(!t)continue;for(const sid in FIGHT61[tid]){const sc=t.scenes[sid];if(!sc||!sc.ch)continue;for(const i in FIGHT61[tid][sid]){const o=sc.ch[+i],F=FIGHT61[tid][sid][i];if(!o)continue;
+   if(o.p==null&&o.go!=null&&F.cv){o.p=F.cv.p;o.ok=o.no=o.go;o.okfx=F.cv.ok;o.nofx=F.cv.no;delete o.go}
+   if(o.p!=null)o.fight=F}}}}
 const fight61Can=()=>typeof fpsStart58==='function'&&!F58;
 function fight61Open(i,o){const f=o.fight;const R=tp32(T32.id).run;const p=Math.round(val32(o.p,R.st,R.fl)*100);
  const el=document.createElement('div');el.className='fg61';el.id='fg61';
@@ -21971,6 +21997,26 @@ SAVAŞI BİTİR ▸|FINISH THE FIGHT ▸|戦闘終了 ▸|TERMINAR EL COMBATE �
 Taşköprü pususu|Stonebridge ambush|タシュキョプリュの待ち伏せ|Emboscada en Puentepiedra|Embuscade de Pont-de-Pierre|Hinterhalt an der Steinbrücke
 Tank avı|Tank hunt|戦車狩り|Caza de tanques|Chasse aux chars|Panzerjagd
 Molotof hattı|Molotov line|火炎瓶の線|Línea de molotovs|Ligne de cocktails Molotov|Molotow-Linie
+Hikâye Paketi ile oynanır|Played with the Story Pack|ストーリーパックでプレイ|Se juega con el Paquete de Historias|Se joue avec le Pack Histoires|Mit dem Story-Paket spielbar
+🔒 Hikâye Paketi|🔒 Story Pack|🔒 ストーリーパック|🔒 Paquete de Historias|🔒 Pack Histoires|🔒 Story-Paket
+🔒 Hikâye Paketi ile|🔒 With the Story Pack|🔒 ストーリーパックで|🔒 Con el Paquete de Historias|🔒 Avec le Pack Histoires|🔒 Mit dem Story-Paket
+🔒 Hikâye Paketi ile oyna|🔒 Play with the Story Pack|🔒 ストーリーパックでプレイ|🔒 Juega con el Paquete de Historias|🔒 Joue avec le Pack Histoires|🔒 Mit dem Story-Paket spielen
+Hikâye Paketi ile oyna|Play with the Story Pack|ストーリーパックでプレイ|Juega con el Paquete de Historias|Joue avec le Pack Histoires|Mit dem Story-Paket spielen
+4 sinematik hikâye · elle oynanan 3D çatışmalar · Hikâye Paketi ile|4 cinematic stories · 3D battles you play yourself · with the Story Pack|4つのシネマティックストーリー · 自分で戦う3D戦闘 · ストーリーパックで|4 historias cinematográficas · combates 3D que juegas tú · con el Paquete de Historias|4 histoires cinématiques · combats 3D à jouer toi-même · avec le Pack Histoires|4 filmische Geschichten · 3D-Kämpfe zum Selbstspielen · mit dem Story-Paket
+Kanal kaçışı|Canal escape|運河からの脱出|Huida por el canal|Fuite par le canal|Flucht durch den Kanal
+Subay avı|Officer hunt|将校狩り|Caza de oficiales|Chasse aux officiers|Offiziersjagd
+Köprü tuzağı|Bridge trap|橋の罠|Trampa en el puente|Piège du pont|Brückenfalle
+Gece gözaltısı|Night arrest|夜間拘束|Detención nocturna|Arrestation de nuit|Nächtliche Festnahme
+Lojman baskını|Quarters raid|宿舎急襲|Asalto a la residencia|Raid sur le logement|Razzia in der Unterkunft
+Postane önü|Outside the post office|郵便局前|Frente a la oficina de correos|Devant la poste|Vor der Post
+Demir Kapı gecesi|Night of Iron Gate|鉄の門の夜|La noche de Puerta de Hierro|La nuit de Porte de Fer|Nacht des Eisernen Tors
+Drone üssü|Drone base|ドローン基地|Base de drones|Base de drones|Drohnenbasis
+Nokta operasyonu|Precision operation|ピンポイント作戦|Operación quirúrgica|Opération ciblée|Gezielte Operation
+Batarya baskını|Battery raid|砲台急襲|Asalto a la batería|Raid sur la batterie|Angriff auf die Batterie
+Sınır tankları|Border tanks|国境の戦車|Tanques fronterizos|Chars à la frontière|Grenzpanzer
+Bu hikâye seni bekliyor.|This story is waiting for you.|この物語があなたを待っている。|Esta historia te espera.|Cette histoire t'attend.|Diese Geschichte wartet auf dich.
+Her kararın bambaşka bir sona götürdüğü bölümler ve elle oynanan 3D çatışmalar. Paketi aç, hemen başla.|Chapters where every choice leads to a different ending, and 3D battles you play yourself. Unlock the pack and start now.|選択ごとに異なる結末へ導く章と、自分で戦う3D戦闘。パックを解放して今すぐ始めよう。|Capítulos donde cada decisión lleva a otro final y combates 3D que juegas tú. Desbloquea el paquete y empieza ya.|Des chapitres où chaque choix mène à une autre fin et des combats 3D à jouer toi-même. Débloque le pack et commence maintenant.|Kapitel, in denen jede Entscheidung zu einem anderen Ende führt, und 3D-Kämpfe zum Selbstspielen. Schalte das Paket frei und leg los.
+Bu hikâye ve diğer tüm sinematik hikâyeler Hikâye Paketi'nde. Her kararın bambaşka bir sona götürdüğü bölümler, elle oynanan 3D çatışmalar ve gizli sonlar seni bekliyor.|This story and every other cinematic story are in the Story Pack. Chapters where every choice leads to a different ending, 3D battles you play yourself and hidden endings await you.|この物語とすべてのシネマティックストーリーはストーリーパックに含まれています。選択ごとに異なる結末へ導く章、自分で戦う3D戦闘、隠しエンディングが待っています。|Esta historia y todas las demás historias cinematográficas están en el Paquete de Historias. Te esperan capítulos donde cada decisión lleva a un final distinto, combates 3D que juegas tú y finales ocultos.|Cette histoire et toutes les autres histoires cinématiques sont dans le Pack Histoires. Des chapitres où chaque choix mène à une fin différente, des combats 3D à jouer toi-même et des fins cachées t'attendent.|Diese und alle anderen filmischen Geschichten sind im Story-Paket. Kapitel, in denen jede Entscheidung zu einem anderen Ende führt, 3D-Kämpfe zum Selbstspielen und versteckte Enden warten auf dich.
 Gece baskını|Night raid|夜襲|Asalto nocturno|Raid nocturne|Nachtangriff
 Depo baskını|Depot raid|補給所襲撃|Asalto al depósito|Raid sur le dépôt|Überfall aufs Depot
 Son sabah|The last morning|最後の朝|La última mañana|Le dernier matin|Der letzte Morgen
@@ -22004,12 +22050,12 @@ Köprü|Bridge|橋|Puente|Pont|Brücke`);
 function fight61List(tid){const t=tale32(tid);const F=FIGHT61[tid];if(!t||!F)return [];const L=[];
  for(const sid in F)for(const i in F[sid]){const sc=t.scenes[sid];if(sc)L.push({sid,i:+i,c:sc.c||0,f:F[sid][i]})}return L.sort((a,b)=>a.c-b.c)}
 function fight61Practice(v){const [tid,sid,i]=String(v).split('|');const it=fight61List(tid).find(x=>x.sid===sid&&x.i===+i);if(!it||!fight61Can())return;
- if(it.c>0&&!hasStory32()){try{A.store33('p')}catch(e){}return}const f=it.f;
+ if(!hasStory32()){try{A.store33('p')}catch(e){}return}const f=it.f;
  fpsStart58({kind:'kara',arena:f.arena,q:f.q,sn:f.sn,allies:f.allies,tier:f.tier||1,wl:f.wl,ti:f.ti,cb:r=>{try{toast(r.win?'Çatışmayı kazandın.':'Çatışma kötü geçti.')}catch(e){}render()}})}
 if(typeof A32!=='undefined')A32.fg61p=v=>fight61Practice(v);
 if(typeof vTaleIntro32==='function'){const _vi61=vTaleIntro32;vTaleIntro32=function(t){let h=_vi61.apply(this,arguments);try{const L=fight61List(t.id);if(!L.length)return h;
  const pk=hasStory32();const blk=`<div class="fl61"><div class="fl61h"><b>🎯 Elle oynanan çatışmalar</b><small>Hikâyede bu anlara geldiğinde savaşa kendin girersin. Buradan da hemen deneyebilirsin.</small></div>
-  ${L.map(x=>{const lk=x.c>0&&!pk;return `<button class="fl61r${lk?' lk':''}" data-a="fg61p" data-v="${t.id}|${x.sid}|${x.i}"><span class="fl61c">${x.c+1}. bölüm</span><span class="grow"><b>${esc(x.f.ti)}</b><small>${x.f.allies?`Yanında ${x.f.allies} asker`:'Tek başınasın'} · ${x.f.q.length} hat</small></span><em>${lk?'🔒 Paket':'Oyna ›'}</em></button>`}).join('')}</div>`;
+  ${L.map(x=>{const lk=!pk;return `<button class="fl61r${lk?' lk':''}" data-a="fg61p" data-v="${t.id}|${x.sid}|${x.i}"><span class="fl61c">${x.c+1}. bölüm</span><span class="grow"><b>${esc(x.f.ti)}</b><small>${x.f.allies?`Yanında ${x.f.allies} asker`:'Tek başınasın'} · ${x.f.q.length} hat</small></span><em>${lk?'🔒 Paket':'Oyna ›'}</em></button>`}).join('')}</div>`;
  const k=h.indexOf('<button class="btn');if(k>=0)h=h.slice(0,k)+blk+h.slice(k);else h+=blk}catch(e){}return h}}
 if(typeof storyShow60==='function'){const _ss61=storyShow60;storyShow60=function(){let h=_ss61.apply(this,arguments);try{for(const tid in FIGHT61)h=h.replace(new RegExp(`(<button class="sv60c" data-a="tale" data-v="${tid}"[^>]*>)`),`$1<span class="sv61b">🎯 3D çatışma</span>`)}catch(e){}return h}}
 (function(){const st=document.createElement('style');st.textContent=`

@@ -6,10 +6,10 @@ function storyShow60(where){
  if(typeof TALES==='undefined'||!TALES.length)return '';
  const pk=typeof hasStory32==='function'&&hasStory32();
  const cards=TALES.map(t=>{let P={run:null,done:[]};try{P=tp32(t.id)}catch(e){}
-  const tag=P.run?'<em class="go">Devam et</em>':(pk?'<em>Oyna</em>':'<em class="fr">1. bölüm ücretsiz</em>');
+  const tag=P.run?'<em class="go">Devam et</em>':(pk?'<em>Oyna</em>':'<em class="fr">🔒 Hikâye Paketi</em>');
   return `<button class="sv60c" data-a="tale" data-v="${t.id}" style="--tc:${t.color||'#e2bf63'}"><img src="img/t/t_${t.id}_cover.webp" alt="" decoding="async" loading="lazy"><span class="sv60g"></span><span class="sv60t"><small>${esc(t.genre||'')}</small><b class="stencil">${esc(t.ti)}</b>${tag}</span></button>`}).join('');
  const head=where==='done'?'Günün harekâtı bitti. Şimdi bir hikâye oyna.':'Kararlarınla şekillenen sinematik hikâyeler';
- return `<div class="sv60 sv60-${where}"><div class="sv60h"><span><b class="stencil">HİKÂYE MODU</b><small>${head}</small></span><button class="sv60all" data-a="tales">Tümü ›</button></div><div class="sv60r">${cards}</div>${pk?'':'<div class="sv60f">Her hikâyenin ilk bölümü ücretsiz · Tamamı Hikâye Paketi ile</div>'}</div>`}
+ return `<div class="sv60 sv60-${where}"><div class="sv60h"><span><b class="stencil">HİKÂYE MODU</b><small>${head}</small></span><button class="sv60all" data-a="tales">Tümü ›</button></div><div class="sv60r">${cards}</div>${pk?'':'<div class="sv60f">4 sinematik hikâye · elle oynanan 3D çatışmalar · Hikâye Paketi ile</div>'}</div>`}
 // title screen: replace the plain row with the cover showcase
 if(typeof vTitleX==='function'){const _t60=vTitleX;vTitleX=function(){let h=_t60.apply(this,arguments);
  try{const i=h.indexOf('<button class="mrow tmrow32" data-a="tales">');if(i>=0){const j=h.indexOf('</button>',i)+9;h=h.slice(0,i)+storyShow60('title')+h.slice(j)}}catch(e){}return h}}
