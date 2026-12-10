@@ -16,12 +16,14 @@ WHATS_NEW = {
     'tr': ("Yeni asker indirimi ve fırsatlar!\n"
            "• Oyuna yeni başlayanlara ilk 48 saat Premium ve Hikâye Paketi'nde %20 indirim.\n"
            "• Mağazada ve karargâhta geri sayımlı indirim kartı.\n"
+           "• Yeni: Özel Harekât (10 elle oynanan 3D görev), Elit Tim, Komutan Paketi ve büyük oyun parası paketleri.\n"
            "• Dört hikâyede 18 elle oynanan 3D çatışma.\n"
            "• Mağaza karşılaştırma tablosu güncellendi.\n"
            "• İyileştirmeler ve hata düzeltmeleri."),
     'en-US': ("New recruit discount and offers!\n"
               "• New players get 20% off Premium and the Story Pack for their first 48 hours.\n"
               "• A countdown discount card in the Store and at Headquarters.\n"
+              "• New: Special Ops (10 hands-on 3D missions), Elite Squad, Commander Pack and bigger cash packs.\n"
               "• 18 hands-on 3D battles across four stories.\n"
               "• Updated store comparison table.\n"
               "• Improvements and bug fixes."),
@@ -275,6 +277,35 @@ def swap():
 
 
 NEW_IAP = {
+    'elit_tim': {'ref': 'Elit Tim Paketi', 'type': 'NON_CONSUMABLE', 'price': '59.99', 'shot': 'magaza-paketi/iap/elit-ozel.png',
+              'note': ('Elite Squad Pack (one-time, non-consumable). Sold in the Store ("Mağaza" from the crown icon in the top bar), above "Terfi Emri". '
+                       'In the 3D combat mode it adds 2 more allied soldiers, makes the squad more accurate and durable, and a medic heals the player during combat. '
+                       'Restorable with "Satın alımları geri yükle".'),
+              'loc': {'tr': ('Elit Tim Paketi', '3D savaşta +2 asker, güçlü tim ve sıhhiyeci'), 'en-US': ('Elite Squad Pack', '+2 soldiers, stronger squad and a medic in 3D combat'),
+                      'ja': ('精鋭部隊パック', '3D戦闘で兵士+2、強化部隊と衛生兵'), 'es-ES': ('Escuadrón de Élite', '+2 soldados, escuadrón más fuerte y médico en 3D'),
+                      'fr-FR': ('Escouade d\'élite', '+2 soldats, escouade renforcée et infirmier en 3D'), 'de-DE': ('Elite-Trupp', '+2 Soldaten, stärkerer Trupp und Sanitäter in 3D')}},
+    'ozel_harekat': {'ref': 'Ozel Harekat Paketi', 'type': 'NON_CONSUMABLE', 'price': '79.99', 'shot': 'magaza-paketi/iap/ozel.png',
+              'note': ('Special Ops Pack (one-time, non-consumable). Unlocks 10 hands-on 3D missions on the "Özel Harekât" screen, opened from the "Özel Harekât" card on the '
+                       'Headquarters screen or from the Store. Each mission gives an in-game cash, experience and trust reward once per day. Restorable with "Satın alımları geri yükle".'),
+              'loc': {'tr': ('Özel Harekât Paketi', 'Elle oynanan 10 yeni 3D görev, günlük ödüllü'), 'en-US': ('Special Ops Pack', '10 new hands-on 3D missions with daily rewards'),
+                      'ja': ('特殊作戦パック', '新しい3Dミッション10個、毎日報酬'), 'es-ES': ('Operaciones Especiales', '10 misiones 3D nuevas con premio diario'),
+                      'fr-FR': ('Opérations spéciales', '10 nouvelles missions 3D, récompense quotidienne'), 'de-DE': ('Spezialeinsätze', '10 neue 3D-Missionen mit Tagesbelohnung')}},
+    'komutan': {'ref': 'Komutan Paketi', 'type': 'NON_CONSUMABLE', 'price': '449.99', 'shot': 'magaza-paketi/iap/komutan.png',
+              'note': ('Commander Pack (one-time, non-consumable). Shown in the Store directly below the Premium card. It unlocks Premium, the Story Pack, the Elite Squad Pack '
+                       'and the Special Ops Pack, and adds 300,000 in-game cash once. Restorable with "Satın alımları geri yükle" (the cash is not granted again on restore).'),
+              'loc': {'tr': ('Komutan Paketi', 'Premium, Hikâye, Elit Tim, Özel Harekât ve 300.000 ₺'), 'en-US': ('Commander Pack', 'Premium, Stories, Elite Squad, Special Ops and ₺300,000'),
+                      'ja': ('司令官パック', 'プレミアム、物語、精鋭部隊、特殊作戦、300,000₺'), 'es-ES': ('Paquete Comandante', 'Premium, Historias, Élite, Op. Especiales y 300.000 ₺'),
+                      'fr-FR': ('Pack Commandant', 'Premium, Histoires, Élite, Op. spéciales et 300 000 ₺'), 'de-DE': ('Kommandanten-Paket', 'Premium, Storys, Elite, Spezialeinsätze, 300.000 ₺')}},
+    'para_400': {'ref': '400.000 TL Oyun Parasi', 'type': 'CONSUMABLE', 'price': '199.99', 'shot': 'magaza-paketi/iap/para-buyuk.png',
+              'note': ('Consumable in-game cash pack: 400,000 ₺ added to the active career. Sold in the Store under "Oyun parası paketleri".'),
+              'loc': {'tr': ('400.000 ₺ Oyun Parası', 'Kariyerine 400.000 ₺ oyun parası'), 'en-US': ('₺400,000 Game Cash', '₺400,000 in-game cash for your career'),
+                      'ja': ('ゲーム内マネー400,000₺', 'キャリアに400,000₺'), 'es-ES': ('400.000 ₺ de juego', '400.000 ₺ de dinero del juego'),
+                      'fr-FR': ('400 000 ₺ de jeu', '400 000 ₺ d\'argent du jeu'), 'de-DE': ('400.000 ₺ Spielgeld', '400.000 ₺ Spielgeld für deine Karriere')}},
+    'para_1m': {'ref': '1.000.000 TL Oyun Parasi', 'type': 'CONSUMABLE', 'price': '399.99', 'shot': 'magaza-paketi/iap/para-buyuk.png',
+              'note': ('Consumable in-game cash pack: 1,000,000 ₺ added to the active career. Sold in the Store under "Oyun parası paketleri".'),
+              'loc': {'tr': ('1.000.000 ₺ Oyun Parası', 'Kariyerine 1.000.000 ₺ oyun parası'), 'en-US': ('₺1,000,000 Game Cash', '₺1,000,000 in-game cash for your career'),
+                      'ja': ('ゲーム内マネー1,000,000₺', 'キャリアに1,000,000₺'), 'es-ES': ('1.000.000 ₺ de juego', '1.000.000 ₺ de dinero del juego'),
+                      'fr-FR': ('1 000 000 ₺ de jeu', '1 000 000 ₺ d\'argent du jeu'), 'de-DE': ('1.000.000 ₺ Spielgeld', '1.000.000 ₺ Spielgeld für deine Karriere')}},
     'premium_ind': {'ref': 'Premium Yeni Asker Indirimi', 'type': 'NON_CONSUMABLE', 'price': '239.99',
               'note': ('New-recruit price of Premium (one-time, non-consumable, 20% below the regular Premium product). It is offered only during the first 48 hours '
                        'after install, in a "YENİ ASKER İNDİRİMİ" card at the top of the Store ("Mağaza" from the crown icon in the top bar) and on the Headquarters screen, '

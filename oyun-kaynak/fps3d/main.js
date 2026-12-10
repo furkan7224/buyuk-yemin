@@ -361,6 +361,7 @@ export function create(opts) {
   /* ---------- dost tim: yanında savaşan askerler ---------- */
   const ALP = [[-2.5, -3.0], [2.6, -3.3], [-5.0, -3.8], [5.1, -4.0], [-7.4, -4.4], [7.4, -4.6]];
   const ALLY_N = AIR ? 0 : Math.max(0, Math.min(6, opts.allies ?? 4));
+  const AB = opts.allyBoost || {}; const AB_HIT = AB.hit || 1, AB_HP = AB.hp || 1, AB_HEAD = AB.head || 1;
   const allyGroup = new THREE.Group(); scene.add(allyGroup);
   const allies = []; let alliesInit = false;
   if (ALLY_N) stages.forEach(st => { for (let i = 0; i < ALLY_N; i++) { const [x, dz] = ALP[i]; sandbagWall(x, st.pz + dz - .85, 1.5, 0, .95); } });
@@ -374,7 +375,7 @@ export function create(opts) {
       if (flagMat) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(.26, .17), flagMat); pl.position.set(0, 1.36, .19); m.add(pl); const pl2 = new THREE.Mesh(new THREE.PlaneGeometry(.12, .08), flagMat); pl2.position.set(.21, 1.42, .02); pl2.rotation.y = Math.PI / 2; m.add(pl2); }
       const [x, dz] = ALP[i]; m.position.set(x, 0, stages[0].pz + dz); m.rotation.y = 0; allyGroup.add(m);
       const mx = new THREE.AnimationMixer(m); const A = {}; soldierGLTF.animations.forEach(c => A[c.name] = mx.clipAction(c));
-      const a = { i, m, mx, A, gun, rpg, hp: 60, dead: false, k: 0, duck: 1, cool: .6 + i * .45, burst: 0, bt: 0, tgt: null, pos: new V3(x, 0, stages[0].pz + dz), run: false, ph: Math.random() * 6 };
+      const a = { i, m, mx, A, gun, rpg, hp: 60 * AB_HP, dead: false, k: 0, duck: 1, cool: .6 + i * .45, burst: 0, bt: 0, tgt: null, pos: new V3(x, 0, stages[0].pz + dz), run: false, ph: Math.random() * 6 };
       a.play = n => { if (a.cur === n) return; const ac = A[n]; if (!ac) return; ac.reset().fadeIn(.2).play(); if (a.cur && A[a.cur]) A[a.cur].fadeOut(.2); a.cur = n; };
       a.play('Idle'); allies.push(a);
     }
@@ -392,10 +393,10 @@ export function create(opts) {
     if (a.rpg && o.veh) {
       beam(mz, tp, 0xffc070, .06, .28); setTimeout(() => { if (o.dead) return; explosion(tp, 2.6); opts.onAllyHit && opts.onAllyHit(o.e, 150, false); opts.onBoom && opts.onBoom(); }, 260); return;
     }
-    const ducked = o.e.st === 'duck'; const hit = Math.random() < (o.veh ? .9 : ducked ? .12 : .36);
+    const ducked = o.e.st === 'duck'; const hit = Math.random() < Math.min(.95, (o.veh ? .9 : ducked ? .12 : .36) * AB_HIT);
     const end = hit ? tp.clone().add(new V3(rnd(-.15, .15), rnd(-.2, .2), 0)) : tp.clone().add(new V3(rnd(-1.4, 1.4), rnd(-.8, .9), rnd(-1, 1)));
     beam(mz, end, 0x9fe08a, .02, .07);
-    if (hit) { const head = !o.veh && Math.random() < .12; const dm = o.veh ? 8 : (head ? 90 : 34); impact(end, !!o.veh); opts.onAllyHit && opts.onAllyHit(o.e, dm, head); } else impact(end, false);
+    if (hit) { const head = !o.veh && Math.random() < .12 * AB_HEAD; const dm = o.veh ? 8 : (head ? 90 : 34); impact(end, !!o.veh); opts.onAllyHit && opts.onAllyHit(o.e, dm, head); } else impact(end, false);
   }
   function updateAllies(g, dt) {
     if (!alliesInit) initAllies(); if (!allies.length) return;

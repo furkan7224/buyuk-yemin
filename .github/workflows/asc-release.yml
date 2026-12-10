@@ -17,7 +17,7 @@ on:
         required: false
         default: ""
       urun:
-        description: "iapnew için ürün anahtarı (acemi / premium_ind / hikaye_ind)"
+        description: "iapnew için ürün anahtarı (acemi, premium_ind, hikaye_ind, elit_tim, ozel_harekat, komutan, para_400, para_1m)"
         required: false
         default: "acemi"
       urun_gonder:

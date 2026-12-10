@@ -18,7 +18,12 @@
     {key:'goldS',id:BASE+'altin_kucuk'},
     {key:'terfi',id:BASE+'terfi'},
     {key:'premium',id:BASE+'premium_ind',non:true},
-    {key:'story',id:BASE+'hikaye_ind',non:true}
+    {key:'story',id:BASE+'hikaye_ind',non:true},
+    {key:'elite',id:BASE+'elit_tim',non:true},
+    {key:'ozel',id:BASE+'ozel_harekat',non:true},
+    {key:'komutan',id:BASE+'komutan',non:true},
+    {key:'cashM',id:BASE+'para_400'},
+    {key:'cashX',id:BASE+'para_1m'}
   ];
   var byId={};PRODUCTS.forEach(function(p){byId[p.id]=p});
   var plat=cap.getPlatform();
