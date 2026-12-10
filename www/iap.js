@@ -16,7 +16,9 @@
     {key:'acemi',id:BASE+'acemi',non:true},
     {key:'goldL',id:BASE+'altin_buyuk'},
     {key:'goldS',id:BASE+'altin_kucuk'},
-    {key:'terfi',id:BASE+'terfi'}
+    {key:'terfi',id:BASE+'terfi'},
+    {key:'premium',id:BASE+'premium_ind',non:true},
+    {key:'story',id:BASE+'hikaye_ind',non:true}
   ];
   var byId={};PRODUCTS.forEach(function(p){byId[p.id]=p});
   var plat=cap.getPlatform();

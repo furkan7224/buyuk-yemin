@@ -50,7 +50,7 @@ function acemiCard47(compact) {
 
 /* ---------- 2) KARŞILAŞTIRMA TABLOSU ---------- */
 function cmp47() {
-  const R = [['Tecrübe', '1×', '2×'], ['Günlük eylem hakkı', 'Standart', '+2'], ['Reklamlar', 'Var', 'Yok'], ['Hikâye modu', 'İlk bölümler', '4 hikâyenin tamamı'],
+  const R = [['Tecrübe', '1×', '2×'], ['Günlük eylem hakkı', 'Standart', '+2'], ['Reklamlar', 'Var', 'Yok'], ['Hikâye modu', 'Kilitli', '4 hikâyenin tamamı'],
     ['Başlangıç rütbesi', 'Er', 'İstediğin rütbe'], ['Kariyer yuvası', '1', '3'], ['Aylık oyun parası', '—', money(CASH36.monthly)]];
   return `<div class="card cmp47"><div class="cmp47-r cmp47-hd"><span></span><span>Ücretsiz</span><span>${crown33(14)} Premium</span></div>${R.map(r => `<div class="cmp47-r"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span></div>`).join('')}<p class="cmp47-n">Tek seferlik ödeme · abonelik yok · ömür boyu senin</p></div>`;
 }
@@ -120,6 +120,7 @@ Var|Yes|あり|Sí|Oui|Ja
 Yok|None|なし|No|Non|Keine
 Hikâye modu|Story mode|ストーリーモード|Modo historia|Mode histoire|Story-Modus
 İlk bölümler|First chapters|最初の章|Primeros capítulos|Premiers chapitres|Erste Kapitel
+Kilitli|Locked|ロック中|Bloqueado|Verrouillé|Gesperrt
 4 hikâyenin tamamı|All 4 stories|4つの物語すべて|Las 4 historias|Les 4 histoires|Alle 4 Geschichten
 Başlangıç rütbesi|Starting rank|開始階級|Rango inicial|Grade de départ|Startrang
 Er|Private|二等兵|Soldado|Soldat|Gefreiter

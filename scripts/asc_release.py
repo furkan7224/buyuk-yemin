@@ -18,12 +18,14 @@ WHATS_NEW = {
            "• Hikâye girişinde o hikâyedeki bütün çatışmaları görürsün, kapaklarda çatışma rozeti var.\n"
            "• Premium kartında ülkenin bayrağıyla devlet makamları.\n"
            "• Hikâye Paketi: dört sinematik hikâyenin tamamı tek pakette.\n"
+           "• Yeni oyunculara ilk 48 saat Premium ve Hikâye Paketi'nde %20 indirim.\n"
            "• İyileştirmeler ve hata düzeltmeleri."),
     'en-US': ("Story battles are everywhere now!\n"
               "• Play the 3D fights yourself in all four stories: night raids and the final arrest in The Mole, the drone base, a precision raid and border tanks in Crisis Room, and new battles in Captive and Legendary Company.\n"
               "• Each story intro lists all its battles, and covers show a battle badge.\n"
               "• The Premium card shows your country's flag and the state offices you unlock.\n"
               "• Story Pack: all four cinematic stories in one pack.\n"
+              "• New players get 20% off Premium and the Story Pack for their first 48 hours.\n"
               "• Improvements and bug fixes."),
 }
 IAP_TEXT = {
@@ -275,6 +277,28 @@ def swap():
 
 
 NEW_IAP = {
+    'premium_ind': {'ref': 'Premium Yeni Asker Indirimi', 'type': 'NON_CONSUMABLE', 'price': '239.99',
+              'note': ('New-recruit price of Premium (one-time, non-consumable, 20% below the regular Premium product). It is offered only during the first 48 hours '
+                       'after install, in a "YENİ ASKER İNDİRİMİ" card at the top of the Store ("Mağaza" from the crown icon in the top bar) and on the Headquarters screen, '
+                       'with a visible countdown. It unlocks exactly the same features as the regular Premium product and can be restored with "Satın alımları geri yükle".'),
+              'shot': 'magaza-paketi/iap/indirim.png',
+              'loc': {'tr': ('Premium · Yeni Asker', 'Premium, ilk 48 saate özel %20 indirimli'),
+                      'en-US': ('Premium · New Recruit', 'Premium at 20% off for your first 48 hours'),
+                      'ja': ('プレミアム・新兵価格', '最初の48時間限定で20%オフのプレミアム'),
+                      'es-ES': ('Premium · Recluta', 'Premium con 20% de descuento las primeras 48 h'),
+                      'fr-FR': ('Premium · Recrue', 'Premium à -20 % pendant tes 48 premières heures'),
+                      'de-DE': ('Premium · Rekrut', 'Premium 20 % günstiger in den ersten 48 Std.')}},
+    'hikaye_ind': {'ref': 'Hikaye Paketi Yeni Asker Indirimi', 'type': 'NON_CONSUMABLE', 'price': '79.99',
+              'note': ('New-recruit price of the Story Pack (one-time, non-consumable, 20% below the regular Story Pack product). It is offered only during the first 48 hours '
+                       'after install, in a "YENİ ASKER İNDİRİMİ" card at the top of the Store and on the Headquarters screen, with a visible countdown. '
+                       'It unlocks exactly the same four stories as the regular Story Pack and can be restored with "Satın alımları geri yükle".'),
+              'shot': 'magaza-paketi/iap/indirim.png',
+              'loc': {'tr': ('Hikâye Paketi · Yeni Asker', 'Dört hikâye, ilk 48 saate özel %20 indirimli'),
+                      'en-US': ('Story Pack · New Recruit', 'All four stories at 20% off for 48 hours'),
+                      'ja': ('ストーリーパック・新兵価格', '4つの物語が最初の48時間20%オフ'),
+                      'es-ES': ('Paquete Historias · Recluta', 'Las cuatro historias con 20% de descuento 48 h'),
+                      'fr-FR': ('Pack Histoires · Recrue', 'Les quatre histoires à -20 % pendant 48 h'),
+                      'de-DE': ('Story-Paket · Rekrut', 'Alle vier Geschichten 20 % günstiger für 48 Std.')}},
     'acemi': {'ref': 'Acemi Paketi', 'type': 'NON_CONSUMABLE', 'price': '99.99',
               'note': ('Recruit Pack (one-time, non-consumable). Shown in the store directly below the Premium card ("Mağaza ve Premium" from the main menu, or the crown icon '
                        'in the top bar) during the first 3 days after install, and as a banner on the Headquarters screen. It grants 150,000 ₺ in-game cash, '
@@ -317,7 +341,14 @@ def iapnew():
         for x in r['data']:
             if x['attributes'].get('customerPrice') == cfg['price']: pp = x['id']; break
         nxt = r.get('links', {}).get('next'); url = nxt.replace(BASE, '') if nxt else None
-    if not pp: log('Fiyat noktası bulunamadı', cfg['price']); raise SystemExit(1)
+    if not pp:
+        allp = []; url = f'/v2/inAppPurchases/{iid}/pricePoints?filter[territory]=TUR&limit=200'
+        while url:
+            r = call('GET', url); allp += [(float(x['attributes']['customerPrice']), x['id']) for x in r['data']]
+            nxt = r.get('links', {}).get('next'); url = nxt.replace(BASE, '') if nxt else None
+        lo = [x for x in allp if x[0] <= float(cfg['price'])]
+        if not lo: log('Fiyat noktası bulunamadı', cfg['price']); raise SystemExit(1)
+        best = max(lo); pp = best[1]; log('Tam fiyat yok, en yakın alt fiyat:', best[0])
     call('POST', '/v1/inAppPurchasePriceSchedules', {'data': {'type': 'inAppPurchasePriceSchedules', 'relationships': {
         'inAppPurchase': {'data': {'type': 'inAppPurchases', 'id': iid}}, 'baseTerritory': {'data': {'type': 'territories', 'id': 'TUR'}},
         'manualPrices': {'data': [{'type': 'inAppPurchasePrices', 'id': '${p1}'}]}}},

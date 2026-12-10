@@ -16,6 +16,14 @@ on:
         description: "Satıcı numarası (satış raporu için)"
         required: false
         default: ""
+      urun:
+        description: "iapnew için ürün anahtarı (acemi / premium_ind / hikaye_ind)"
+        required: false
+        default: "acemi"
+      urun_gonder:
+        description: "iapnew: ürünü incelemeye gönder (1/0)"
+        required: false
+        default: "0"
       surum:
         description: "Sürüm numarası"
         required: true
@@ -41,6 +49,8 @@ jobs:
           APP_STORE_KEY_PATH: ${{ runner.temp }}/keys/key.p8
           VERSION: ${{ inputs.surum }}
           RELEASE_TYPE: ${{ inputs.yayin }}
-          MIN_BUILD: '38'
+          MIN_BUILD: '39'
           VENDOR: ${{ inputs.vendor }}
+          IAP_KEY: ${{ inputs.urun }}
+          IAP_SUBMIT: ${{ inputs.urun_gonder }}
         run: python scripts/asc_release.py ${{ inputs.islem }}
