@@ -197,6 +197,14 @@ def submit():
             r = S.request('POST', BASE + '/v1/inAppPurchaseSubmissions', json={'data': {'type': 'inAppPurchaseSubmissions',
                   'relationships': {'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': p['id']}}}}}, headers={'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json'})
             log('Ürün gönderimi:', pid, r.status_code, r.text[:300].replace(chr(10), ' '))
+    # yeni ürünler (ilk kez) sürümle birlikte gönderilir (IAP_SUBMIT=1)
+    if os.environ.get('IAP_SUBMIT') == '1':
+        for p in call('GET', f'/v1/apps/{APP_ID}/inAppPurchasesV2?limit=50')['data']:
+            pid = p['attributes']['productId'].split('.')[-1]
+            if pid in NEW_IAP and p['attributes'].get('state') == 'READY_TO_SUBMIT':
+                r = S.request('POST', BASE + '/v1/inAppPurchaseSubmissions', json={'data': {'type': 'inAppPurchaseSubmissions',
+                      'relationships': {'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': p['id']}}}}}, headers={'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json'})
+                log('Yeni ürün gönderimi:', pid, r.status_code, r.text[:300].replace(chr(10), ' '))
     call('PATCH', f'/v1/reviewSubmissions/{sid}', {'data': {'type': 'reviewSubmissions', 'id': sid, 'attributes': {'submitted': True}}})
     log('GÖNDERİLDİ: sürüm', VERSION, 'Apple incelemesine gitti')
     status()
