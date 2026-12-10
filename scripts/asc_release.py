@@ -7,25 +7,23 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.11')
+VERSION = os.environ.get('VERSION', '1.1.12')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Hikâye modlarında savaş artık her yerde!\n"
-           "• Dört hikâyenin hepsinde 3D çatışmaları kendin oynuyorsun: Köstebek'te gece baskınları ve son gece tutuklaması, Kriz Masası'nda drone üssü, nokta operasyonu ve sınır tankları, Esir ve Efsane Birlik'te yeni çatışmalar.\n"
-           "• Hikâye girişinde o hikâyedeki bütün çatışmaları görürsün, kapaklarda çatışma rozeti var.\n"
-           "• Premium kartında ülkenin bayrağıyla devlet makamları.\n"
-           "• Hikâye Paketi: dört sinematik hikâyenin tamamı tek pakette.\n"
-           "• Yeni oyunculara ilk 48 saat Premium ve Hikâye Paketi'nde %20 indirim.\n"
+    'tr': ("Yeni asker indirimi ve fırsatlar!\n"
+           "• Oyuna yeni başlayanlara ilk 48 saat Premium ve Hikâye Paketi'nde %20 indirim.\n"
+           "• Mağazada ve karargâhta geri sayımlı indirim kartı.\n"
+           "• Dört hikâyede 18 elle oynanan 3D çatışma.\n"
+           "• Mağaza karşılaştırma tablosu güncellendi.\n"
            "• İyileştirmeler ve hata düzeltmeleri."),
-    'en-US': ("Story battles are everywhere now!\n"
-              "• Play the 3D fights yourself in all four stories: night raids and the final arrest in The Mole, the drone base, a precision raid and border tanks in Crisis Room, and new battles in Captive and Legendary Company.\n"
-              "• Each story intro lists all its battles, and covers show a battle badge.\n"
-              "• The Premium card shows your country's flag and the state offices you unlock.\n"
-              "• Story Pack: all four cinematic stories in one pack.\n"
+    'en-US': ("New recruit discount and offers!\n"
               "• New players get 20% off Premium and the Story Pack for their first 48 hours.\n"
+              "• A countdown discount card in the Store and at Headquarters.\n"
+              "• 18 hands-on 3D battles across four stories.\n"
+              "• Updated store comparison table.\n"
               "• Improvements and bug fixes."),
 }
 IAP_TEXT = {
