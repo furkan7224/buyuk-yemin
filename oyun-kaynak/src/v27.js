@@ -75,5 +75,5 @@ function fictWpnName(nat,id,orig){const code=WCODE[nat]||'XX';const num=((orig||
 (function(){NK.forEach(nat=>{const names=(WPN[nat]||WPN.TR).split('|');WPN[nat]=WKEYS.map((k,i)=>fictWpnName(nat,k,names[i])).join('|')})})();
 
 /* ---- Kurgu uyarısı ---- */
-const FICTNOTE='Bu oyun tamamen kurgusaldır. Oyuncunun seçtiği ülke dışındaki tüm devletler, ittifaklar, şehirler, kişiler, olaylar ve silah sistemleri hayal ürünüdür; gerçek kurum ve kişilerle benzerlik tesadüftür.';
+const FICTNOTE='Bu oyundaki ülkeler gerçektir; ancak senaryo, olaylar, kişiler ve silah sistemleri tamamen kurgusaldır. Gerçek kurum ve kişilerle benzerlik tesadüftür.';
 function fictWarn(){try{if(localStorage.getItem('by-fict'))return}catch(e){}pushModal({k:'Bilgilendirme',ti:'Kurgu uyarısı',body:`<p>${FICTNOTE}</p>`,ch:[{t:'Anladım',fn:()=>{try{localStorage.setItem('by-fict','1')}catch(e){}}}]})}
