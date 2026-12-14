@@ -7,25 +7,19 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.12')
+VERSION = os.environ.get('VERSION', '1.1.13')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Yeni asker indirimi ve fırsatlar!\n"
-           "• Oyuna yeni başlayanlara ilk 48 saat Premium ve Hikâye Paketi'nde %20 indirim.\n"
-           "• Mağazada ve karargâhta geri sayımlı indirim kartı.\n"
-           "• Yeni: Özel Harekât (10 elle oynanan 3D görev), Elit Tim, Komutan Paketi ve büyük oyun parası paketleri.\n"
-           "• Dört hikâyede 18 elle oynanan 3D çatışma.\n"
-           "• Mağaza karşılaştırma tablosu güncellendi.\n"
+    'tr': ("Gerçek dünya geldi!\n"
+           "• Oyuncularımızın isteğiyle bütün ülkeler artık gerçek adları, bayrakları ve şehirleriyle oyunda.\n"
+           "• Strateji haritası, diplomasi ve haberler gerçek dünyaya göre güncellendi.\n"
            "• İyileştirmeler ve hata düzeltmeleri."),
-    'en-US': ("New recruit discount and offers!\n"
-              "• New players get 20% off Premium and the Story Pack for their first 48 hours.\n"
-              "• A countdown discount card in the Store and at Headquarters.\n"
-              "• New: Special Ops (10 hands-on 3D missions), Elite Squad, Commander Pack and bigger cash packs.\n"
-              "• 18 hands-on 3D battles across four stories.\n"
-              "• Updated store comparison table.\n"
+    'en-US': ("The real world is here!\n"
+              "• By popular request, all countries now appear with their real names, flags and cities.\n"
+              "• Strategy map, diplomacy and news updated for the real world.\n"
               "• Improvements and bug fixes."),
 }
 IAP_TEXT = {

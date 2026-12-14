@@ -22478,6 +22478,12 @@ Elit tim yanında: keskin nişancı Zeynep, sıhhiyeci Murat|Elite squad with yo
 +%150 · en çok|+150% · most|+150% · 最多|+150% · el que más|+150 % · le plus|+150 % · am meisten
 +%100 daha fazla|+100% more|+100%増量|+100% más|+100 % de plus|+100 % mehr`);
 
+/* ============ v64: GERÇEK DÜNYA ============
+   Oyuncu isteğiyle bütün ülkeler gerçek ad, bayrak ve şehirleriyle gösterilir.
+   Kurgusal dünya (v27) kapatılır; silah adları kurgusal kalır. */
+fictOn=function(){fictOff()};
+try{fictOff()}catch(e){}
+
 /* ============ OLAY BAĞLAMA ============ */
 const A={
  new(){UI.scr='story';UI.d=newDraft();S=null;render()},
