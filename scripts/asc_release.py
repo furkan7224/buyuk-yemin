@@ -7,19 +7,19 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.13')
+VERSION = os.environ.get('VERSION', '1.1.14')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Gerçek dünya geldi!\n"
-           "• Oyuncularımızın isteğiyle bütün ülkeler artık gerçek adları, bayrakları ve şehirleriyle oyunda.\n"
-           "• Strateji haritası, diplomasi ve haberler gerçek dünyaya göre güncellendi.\n"
+    'tr': ("Yaşam artık çok daha gerçek!\n"
+           "• Ev, araç, tatil, yatırım, alışveriş ve evcil hayvanlar yeni sinematik görsellerle yenilendi.\n"
+           "• Her ülkenin kendi köpek ırkı ve dört kedi ırkı artık gerçek görünümüyle oyunda.\n"
            "• İyileştirmeler ve hata düzeltmeleri."),
-    'en-US': ("The real world is here!\n"
-              "• By popular request, all countries now appear with their real names, flags and cities.\n"
-              "• Strategy map, diplomacy and news updated for the real world.\n"
+    'en-US': ("Life looks real now!\n"
+              "• Homes, vehicles, vacations, investments, shopping and pets got brand-new cinematic visuals.\n"
+              "• Each nation's own dog breed and four cat breeds now appear true to life.\n"
               "• Improvements and bug fixes."),
 }
 IAP_TEXT = {
