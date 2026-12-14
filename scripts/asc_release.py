@@ -463,5 +463,40 @@ def sales():
                 iap += u; rev += pr; k = c[ix['SKU']]; per[k] = per.get(k, 0) + u
         log('GUN', day, 'indirme', inst, 'satin_alma', iap, 'gelir', round(rev, 2), c[ix['Currency of Proceeds']] if rows[1:] else '', per, sorted(ctry.items(), key=lambda x: -x[1])[:4])
 
+def shots():
+    """Sürüm ekran görüntülerini magaza-paketi/ekran'daki yeni setle değiştirir (tr -> tr, diğer diller -> en)."""
+    v = find_or_create_version()
+    locs = call('GET', f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations?limit=50")['data']
+    D = 'magaza-paketi/ekran'
+    for L in locs:
+        loc = L['attributes']['locale']; pre = 'tr' if loc.startswith('tr') else 'en'
+        files = sorted(f for f in os.listdir(D) if f.startswith(pre + '-') and f.endswith('.jpg'))
+        sets = call('GET', f"/v1/appStoreVersionLocalizations/{L['id']}/appScreenshotSets?limit=50")['data']
+        types = [x['attributes']['screenshotDisplayType'] for x in sets]
+        log('Dil', loc, 'mevcut setler', types)
+        for x in sets:
+            if x['attributes']['screenshotDisplayType'].startswith('APP_IPHONE'):
+                call('DELETE', f"/v1/appScreenshotSets/{x['id']}")
+        sid = call('POST', '/v1/appScreenshotSets', {'data': {'type': 'appScreenshotSets', 'attributes': {'screenshotDisplayType': 'APP_IPHONE_67'},
+                   'relationships': {'appStoreVersionLocalization': {'data': {'type': 'appStoreVersionLocalizations', 'id': L['id']}}}}})['data']['id']
+        for f in files:
+            data = open(os.path.join(D, f), 'rb').read()
+            r = call('POST', '/v1/appScreenshots', {'data': {'type': 'appScreenshots', 'attributes': {'fileName': f, 'fileSize': len(data)},
+                     'relationships': {'appScreenshotSet': {'data': {'type': 'appScreenshotSets', 'id': sid}}}}})['data']
+            for op in r['attributes']['uploadOperations']:
+                chunk = data[op['offset']:op['offset'] + op['length']]
+                hdr = {h['name']: h['value'] for h in op['requestHeaders']}
+                q = requests.request(op['method'], op['url'], data=chunk, headers=hdr)
+                if q.status_code >= 300:
+                    print('Yükleme hatası', q.status_code, q.text[:300]); raise SystemExit(1)
+            call('PATCH', f"/v1/appScreenshots/{r['id']}", {'data': {'type': 'appScreenshots', 'id': r['id'],
+                 'attributes': {'uploaded': True, 'sourceFileChecksum': hashlib.md5(data).hexdigest()}}})
+            log('Yüklendi', loc, f)
+    time.sleep(20)
+    for L in locs:
+        for x in call('GET', f"/v1/appStoreVersionLocalizations/{L['id']}/appScreenshotSets?limit=50")['data']:
+            sh = call('GET', f"/v1/appScreenshotSets/{x['id']}/appScreenshots?limit=20")['data']
+            log('Kontrol', L['attributes']['locale'], x['attributes']['screenshotDisplayType'], [y['attributes'].get('assetDeliveryState', {}).get('state') for y in sh])
 
-{'prepare': prepare, 'sales': sales, 'submit': submit, 'status': status, 'iapinfo': iapinfo, 'withdraw': withdraw, 'resubmit': resubmit, 'release': release, 'ship': ship, 'swap': swap, 'iapnew': iapnew}[MODE]()
+
+{'prepare': prepare, 'shots': shots, 'sales': sales, 'submit': submit, 'status': status, 'iapinfo': iapinfo, 'withdraw': withdraw, 'resubmit': resubmit, 'release': release, 'ship': ship, 'swap': swap, 'iapnew': iapnew}[MODE]()
