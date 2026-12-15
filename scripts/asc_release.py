@@ -499,4 +499,26 @@ def shots():
             log('Kontrol', L['attributes']['locale'], x['attributes']['screenshotDisplayType'], [y['attributes'].get('assetDeliveryState', {}).get('state') for y in sh])
 
 
-{'prepare': prepare, 'shots': shots, 'sales': sales, 'submit': submit, 'status': status, 'iapinfo': iapinfo, 'withdraw': withdraw, 'resubmit': resubmit, 'release': release, 'ship': ship, 'swap': swap, 'iapnew': iapnew}[MODE]()
+def kategori():
+    """Oyun alt kategorilerini gösterir; KATEGORI_YAZ=1 ise Strateji + Rol Yapma yapar."""
+    infos = call('GET', f'/v1/apps/{APP_ID}/appInfos?include=primaryCategory,primarySubcategoryOne,primarySubcategoryTwo,secondaryCategory')['data']
+    for i in infos:
+        rel = i['relationships']
+        g = lambda k: (rel.get(k, {}).get('data') or {}).get('id')
+        log('AppInfo', i['id'], i['attributes'].get('appStoreState') or i['attributes'].get('state'),
+            'ana:', g('primaryCategory'), 'alt1:', g('primarySubcategoryOne'), 'alt2:', g('primarySubcategoryTwo'), 'ikincil:', g('secondaryCategory'))
+    if os.environ.get('KATEGORI_YAZ') != '1':
+        return
+    hedef = [i for i in infos if (i['attributes'].get('appStoreState') or i['attributes'].get('state')) not in ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION')]
+    if not hedef:
+        log('Düzenlenebilir uygulama bilgisi yok (yeni sürüm gerekiyor).'); return
+    for i in hedef:
+        r = S.request('PATCH', BASE + f"/v1/appInfos/{i['id']}", json={'data': {'type': 'appInfos', 'id': i['id'], 'relationships': {
+            'primaryCategory': {'data': {'type': 'appCategories', 'id': 'GAMES'}},
+            'primarySubcategoryOne': {'data': {'type': 'appCategories', 'id': 'GAMES_STRATEGY'}},
+            'primarySubcategoryTwo': {'data': {'type': 'appCategories', 'id': 'GAMES_ROLE_PLAYING'}}}}},
+            headers={'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json'})
+        log('Kategori güncelleme', i['id'], r.status_code, r.text[:400].replace(chr(10), ' '))
+
+
+{'prepare': prepare, 'shots': shots, 'kategori': kategori, 'sales': sales, 'submit': submit, 'status': status, 'iapinfo': iapinfo, 'withdraw': withdraw, 'resubmit': resubmit, 'release': release, 'ship': ship, 'swap': swap, 'iapnew': iapnew}[MODE]()

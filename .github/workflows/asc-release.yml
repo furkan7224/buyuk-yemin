@@ -7,7 +7,7 @@ on:
         required: true
         default: status
         type: choice
-        options: [status, sales, prepare, submit, iapinfo, withdraw, resubmit, release, ship, swap, iapnew, shots]
+        options: [status, sales, prepare, submit, iapinfo, withdraw, resubmit, release, ship, swap, iapnew, shots, kategori]
       yayin:
         description: "MANUAL / AFTER_APPROVAL"
         required: false
@@ -53,4 +53,5 @@ jobs:
           VENDOR: ${{ inputs.vendor }}
           IAP_KEY: ${{ inputs.urun }}
           IAP_SUBMIT: ${{ inputs.urun_gonder }}
+          KATEGORI_YAZ: ${{ inputs.urun_gonder }}
         run: python scripts/asc_release.py ${{ inputs.islem }}
