@@ -511,7 +511,12 @@ def kategori():
         return
     hedef = [i for i in infos if (i['attributes'].get('appStoreState') or i['attributes'].get('state')) not in ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION')]
     if not hedef:
-        log('Düzenlenebilir uygulama bilgisi yok (yeni sürüm gerekiyor).'); return
+        log('Düzenlenebilir uygulama bilgisi yok; taslak sürüm açılıyor:', VERSION)
+        find_or_create_version()
+        time.sleep(5)
+        infos = call('GET', f'/v1/apps/{APP_ID}/appInfos')['data']
+        hedef = [i for i in infos if (i['attributes'].get('appStoreState') or i['attributes'].get('state')) not in ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION')]
+        log('Düzenlenebilir bilgi:', [(i['id'], i['attributes'].get('appStoreState') or i['attributes'].get('state')) for i in hedef])
     for i in hedef:
         r = S.request('PATCH', BASE + f"/v1/appInfos/{i['id']}", json={'data': {'type': 'appInfos', 'id': i['id'], 'relationships': {
             'primaryCategory': {'data': {'type': 'appCategories', 'id': 'GAMES'}},
