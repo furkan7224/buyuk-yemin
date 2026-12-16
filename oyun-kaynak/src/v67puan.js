@@ -5,20 +5,21 @@
    - Sadece olumlu, doğal bir anın SONUNDA istenir: başarılı harekât raporu kapandıktan
      sonra, terfi töreni bittikten sonra ya da bir hikâye sonu görüldükten sonra.
    - Asla savaş, satın alma, teklif penceresi ya da ilk oturum sırasında istenmez.
-   - Sıklık: kurulumdan en az 2 gün sonra, en az 3 başarılı harekât, iki istek arası en az
+   - Sıklık: en az 20 dakika oynanmış olmalı, en az 3 başarılı harekât, iki istek arası en az
      45 gün, 365 günde en fazla 3 kez (Apple da yılda 3 ile sınırlar).
    - Pencere çıkıp çıkmayacağına sistem karar verir; çıkmasa da oyun hiçbir şey göstermez. */
-const RV67 = { minDays: 2, minWins: 3, gap: 45 * 864e5, perYear: 3, sessions: 3 };
+const RV67 = { minPlay: 20 * 60e3, minWins: 3, gap: 45 * 864e5, perYear: 3 };
 function rget67() { try { return JSON.parse(localStorage.getItem('by_rv') || '{}') } catch (e) { return {} } }
 function rset67(o) { try { localStorage.setItem('by_rv', JSON.stringify(o)) } catch (e) {} }
 function rvPlugin67() { try { const C = window.Capacitor; if (!C || !C.isNativePlatform || !C.isNativePlatform()) return null; return (C.Plugins && C.Plugins.InAppReview) || null } catch (e) { return null } }
 /* oturum sayacı */
 (function () { const o = rget67(); o.ses = (o.ses || 0) + 1; rset67(o) })();
+/* oynama süresi: ekran açıkken her 30 sn eklenir */
+setInterval(function () { try { if (document.hidden) return; const o = rget67(); o.pt = (o.pt || 0) + 30e3; rset67(o) } catch (e) {} }, 30e3);
 function rvOk67() {
   const o = rget67(), now = Date.now();
   if (!rvPlugin67()) return false;
-  if (typeof first47 === 'function' && now - first47() < RV67.minDays * 864e5) return false;
-  if ((o.ses || 0) < RV67.sessions || (o.wins || 0) < RV67.minWins) return false;
+  if ((o.pt || 0) < RV67.minPlay || (o.wins || 0) < RV67.minWins) return false;
   const asks = (o.asks || []).filter(t => now - t < 365 * 864e5);
   if (asks.length >= RV67.perYear) return false;
   if (asks.length && now - asks[asks.length - 1] < RV67.gap) return false;
