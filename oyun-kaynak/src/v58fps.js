@@ -98,14 +98,14 @@ function fpsUI58(){const g=F58;const el=document.createElement('div');el.classNa
  g.cv=cv;fit();g.cx=g.mode3?g.ov.getContext('2d'):cv.getContext('2d');g.fit=fit;window.addEventListener('resize',fit);
  try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').then(()=>setTimeout(fit,300)).catch(()=>{})}catch(e){}
  const loc=e=>g.rot?{x:e.clientY,y:window.innerWidth-e.clientX}:{x:e.clientX,y:e.clientY};
- const aimMove=(d,p)=>{if(g.mode3){const z=g.ads?1.9:1;g.camT=Math.max(0,Math.min(1,d.c+(p.x-d.x)/g.sw*.85/z));g.aimY=Math.max(-.35,Math.min(.35,d.ay+(p.y-d.y)/g.sh*.75/z));return}const V=fpsView58();const range=Math.max(1,V.pw0-V.W);g.camT=Math.max(0,Math.min(1,d.c+(p.x-d.x)*g.dp/range/V.z*1.1));g.aimY=Math.max(-.3,Math.min(.33,d.ay+(p.y-d.y)/g.sh*1.0))};
- const tcv=g.mode3?g.ov:cv;let drag=null;tcv.addEventListener('pointerdown',e=>{const p=loc(e);drag={x:p.x,y:p.y,c:g.camT,ay:g.aimY||0,t0:performance.now(),mv:0};g.dragging=1;g.snap=null;try{tcv.setPointerCapture(e.pointerId)}catch(_){}fpsHint58();SND58.init()});
- tcv.addEventListener('pointermove',e=>{if(drag){const p=loc(e);drag.mv=Math.max(drag.mv,Math.hypot(p.x-drag.x,p.y-drag.y));aimMove(drag,p)}});
- const dEnd=e=>{if(drag&&g.m3&&drag.mv<10&&performance.now()-drag.t0<320){const p=loc(e);const tx=p.x/g.sw,ty=p.y/g.sh;let best=null,bd=.13;for(const en of g.en){if(en.hp<=0)continue;const q=g.m3.project(en);if(!q||!q.front)continue;const d=Math.hypot(q.x-tx,(q.y+.04-ty)*g.sh/g.sw);if(d<bd){bd=d;best=en}}if(best)g.snap={e:best,t:.8}}drag=null;g.dragging=0};
- tcv.addEventListener('pointerup',dEnd);tcv.addEventListener('pointercancel',()=>{drag=null;g.dragging=0});
+ const aimMove=(d,p)=>{const lx=d.lx==null?d.x:d.lx,ly=d.ly==null?d.y:d.ly,mx=p.x-lx,my=p.y-ly;d.lx=p.x;d.ly=p.y;if(!mx&&!my)return;if(Math.abs(mx)>g.sw*.25||Math.abs(my)>g.sh*.25)return;g.aimT=performance.now();if(g.mode3){const z=g.ads?1.9:1;g.camT=Math.max(0,Math.min(1,g.camT+mx/g.sw*.85/z));g.aimY=Math.max(-.35,Math.min(.35,(g.aimY||0)+my/g.sh*.75/z));return}const V=fpsView58();const range=Math.max(1,V.pw0-V.W);g.camT=Math.max(0,Math.min(1,g.camT+mx*g.dp/range/V.z*1.1));g.aimY=Math.max(-.3,Math.min(.33,(g.aimY||0)+my/g.sh*1.0))};
+ const tcv=g.mode3?g.ov:cv;let drag=null;tcv.addEventListener('pointerdown',e=>{if(drag&&drag.id!==e.pointerId)return;const p=loc(e);drag={id:e.pointerId,x:p.x,y:p.y,c:g.camT,ay:g.aimY||0,t0:performance.now(),mv:0};g.dragging=1;g.snap=null;try{tcv.setPointerCapture(e.pointerId)}catch(_){}fpsHint58();SND58.init()});
+ tcv.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId){const p=loc(e);drag.mv=Math.max(drag.mv,Math.hypot(p.x-drag.x,p.y-drag.y));aimMove(drag,p)}});
+ const dEnd=e=>{if(drag&&drag.id!==e.pointerId)return;if(drag&&g.m3&&drag.mv<10&&performance.now()-drag.t0<320){const p=loc(e);const tx=p.x/g.sw,ty=p.y/g.sh;let best=null,bd=.13;for(const en of g.en){if(en.hp<=0)continue;const q=g.m3.project(en);if(!q||!q.front)continue;const d=Math.hypot(q.x-tx,(q.y+.04-ty)*g.sh/g.sw);if(d<bd){bd=d;best=en}}if(best)g.snap={e:best,t:.8}}drag=null;g.dragging=0};
+ tcv.addEventListener('pointerup',dEnd);tcv.addEventListener('pointercancel',e=>{if(drag&&drag.id!==e.pointerId)return;drag=null;g.dragging=0});
  const fire=el.querySelector('#ffire58');let fd=null;
- const on=e=>{e.preventDefault();g.firing=1;const p=loc(e);fd={x:p.x,y:p.y,c:g.camT,ay:g.aimY||0};try{fire.setPointerCapture(e.pointerId)}catch(_){}fpsHint58();SND58.init()},off=e=>{e&&e.preventDefault();g.firing=0;fd=null};
- fire.addEventListener('pointerdown',on);fire.addEventListener('pointerup',off);fire.addEventListener('pointercancel',off);fire.addEventListener('pointermove',e=>{if(g.firing&&fd)aimMove(fd,loc(e))});
+ const on=e=>{e.preventDefault();if(fd&&fd.id!==e.pointerId)return;g.firing=1;g.snap=null;const p=loc(e);fd={id:e.pointerId,x:p.x,y:p.y,c:g.camT,ay:g.aimY||0};try{fire.setPointerCapture(e.pointerId)}catch(_){}fpsHint58();SND58.init()},off=e=>{e&&e.preventDefault();if(e&&fd&&fd.id!==e.pointerId)return;g.firing=0;fd=null};
+ fire.addEventListener('pointerdown',on);fire.addEventListener('pointerup',off);fire.addEventListener('pointercancel',off);fire.addEventListener('pointermove',e=>{if(g.firing&&fd&&fd.id===e.pointerId)aimMove(fd,loc(e))});
  el.querySelector('#fads58').addEventListener('click',()=>{g.ads=!g.ads;fpsHud58(1)});
  el.querySelector('#fauto58').addEventListener('click',()=>{g.auto=!g.auto;try{localStorage.setItem('by_fps_auto',g.auto?'1':'0')}catch(e){}fpsHud58(1)});
  el.querySelector('#frel58').addEventListener('click',()=>fpsReload58());
@@ -159,10 +159,10 @@ function fpsReload58(){const g=F58;const wk=g.w,w=FPS58.W[wk],am=g.ammo[wk];if(w
 function fpsAdvance58(){const g=F58;if(g.phase!=='clear')return;if(g.stage>=g.nst-1)return fpsEnd58('win');g.phase='move';g.trans=0;g.firing=0;fpsHud58(1)}
 function fpsAssist58(dt){const g=F58;g.lock=null;if(!g.m3||g.phase!=='fight')return;
  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));const ar=(g.sh||1)/(g.sw||1);let best=null,bd=.1;
- for(const e of g.en){if(e.hp<=0||!e._o||(e._o.state==='enter'&&e.d.kind!=='veh'))continue;if(e.st==='duck'&&e.d.kind!=='veh')continue;const p=g.m3.project(e);if(!p||!p.front)continue;const ty=p.y+(e.d.kind==='veh'?.07:.045);const dx=p.x-.5,dy=ty-.5;const d=Math.hypot(dx,dy*ar);if(d<bd){bd=d;best={e,dx,dy,d}}}
- g.lock=best;
+ for(const e of g.en){if(e.hp<=0||!e._o||(e._o.state==='enter'&&e.d.kind!=='veh'))continue;if(e.st==='duck'&&e.d.kind!=='veh')continue;const p=g.m3.project(e);if(!p||!p.front)continue;const ty=p.y+(e.d.kind==='veh'?.07:.045);const dx=p.x-.5,dy=ty-.5;const d=Math.hypot(dx,dy*ar);const dd=(g.aaE===e)?d*.6:d;if(dd<bd){bd=dd;best={e,dx,dy,d}}}
+ g.lock=best;g.aaE=best?best.e:null;
  if(g.snap){const e=g.snap.e;g.snap.t-=dt;const p=e.hp>0&&g.m3.project(e);if(!p||!p.front||g.snap.t<=0){g.snap=null}else{const dx=p.x-.5,dy=p.y+(e.d.kind==='veh'?.07:.045)-.5;const k=Math.min(1,dt*9);g.camT=cl(g.camT+dx*.62*k,0,1);g.aimY=cl(g.aimY+dy*.5*k,-.35,.35);if(Math.abs(dx)<.012&&Math.abs(dy)<.02)g.snap=null}return}
- if(best&&best.d<.075&&(g.dragging||g.firing||g.autoF||g.ads)){const k=Math.min(1,dt*(g.ads?3.2:2.4))*(1-best.d/.075);g.camT=cl(g.camT+best.dx*.62*k,0,1);g.aimY=cl(g.aimY+best.dy*.5*k,-.35,.35)}}
+ if(best&&best.d<.075&&(g.dragging||g.firing||g.autoF||g.ads)){const act=g.aimT&&performance.now()-g.aimT<180;const k=Math.min(1,dt*(g.ads?3.2:2.4))*(1-best.d/.075)*(act?.25:1);g.camT=cl(g.camT+best.dx*.62*k,0,1);g.aimY=cl(g.aimY+best.dy*.5*k,-.35,.35)}}
 function fpsUpd58(dt){const g=F58;g.t+=dt;if(g.mode3)fpsAssist58(dt);g.cam+=(g.camT-g.cam)*Math.min(1,dt*14);if(g.air){g.drift=(g.drift||0)+dt*.004}
  {const w0=FPS58.W[g.w];const on=g.auto&&!w0.aoe&&g.lock&&g.lock.d<.04&&g.phase==='fight';if(on)g.autoHold=.3;else g.autoHold=Math.max(0,(g.autoHold||0)-dt);g.autoF=g.autoHold>0?1:0}
  g.shake=Math.max(0,g.shake-dt*3);g.kick=Math.max(0,(g.kick||0)-dt*.5);g.flash=Math.max(0,(g.flash||0)-dt);g.hurt=Math.max(0,g.hurt-dt*1.5);g.swap=Math.max(0,(g.swap||0)-dt);

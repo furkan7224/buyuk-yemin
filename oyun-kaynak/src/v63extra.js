@@ -87,7 +87,7 @@ function vOz63() {
     <button class="btn block pr33-buy" data-a="buy" data-v="ozel"><span>Paketi aç</span><b>${esc(price33('ozel'))}</b></button><small class="pr33-n">Tek seferlik ödeme. Komutan Paketi'ne dahildir.</small></div>`;
   b += OZ63.map((m, i) => `<button class="card oz63-r${own ? '' : ' lk'}" data-a="oz63p" data-v="${m.id}"><span class="oz63-n">${i + 1}</span><span class="grow"><b>${esc(m.ti)}</b><small>${esc(m.d)}</small>
     <span class="oz63-m"><i>${m.allies ? 'Yanında ' + m.allies + ' asker' : 'Tek başınasın'}</i><i>${'★'.repeat(m.tier)}</i><i class="${ozCanRw63(m.id) ? 'rw' : 'dn'}">${ozCanRw63(m.id) ? '+' + money(m.rw) : 'Bugün tamamlandı'}</i></span></span><em>${own ? 'Oyna ›' : '🔒'}</em></button>`).join('');
-  return top + `<div class="wrap gut oz63">${b}</div>`;
+  return top + `<div class="scr gut oz63">${b}</div>`;
 }
 { const _r = render; render = function () { if (UI.scr === 'oz63') { const app = $('#app'); try { applyTheme(curNat()) } catch (e) {} app.innerHTML = vOz63(); try { camoBg() } catch (e) {} return } return _r() } }
 Object.assign(A33, {

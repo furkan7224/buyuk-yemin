@@ -7,17 +7,19 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.15')
+VERSION = os.environ.get('VERSION', '1.1.16')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Yeminini et, görüşünü paylaş!\n"
-           "• Oyunu beğendiysen artık oyunun içinden kolayca puan verebilirsin.\n"
+    'tr': ("Daha akıcı çatışmalar!\n"
+           "• Elle oynanan çatışmalarda nişan alırken ve ateş ederken görüşün kayması düzeltildi.\n"
+           "• Özel Harekât ekranında tüm görevler artık kaydırılarak görülebiliyor.\n"
            "• Performans iyileştirmeleri ve hata düzeltmeleri."),
-    'en-US': ("Share your thoughts!\n"
-              "• If you enjoy the game, you can now rate it right from inside the game.\n"
+    'en-US': ("Smoother battles!\n"
+              "• Fixed the view drifting while aiming and firing in playable battles.\n"
+              "• All Special Operations missions can now be scrolled into view.\n"
               "• Performance improvements and bug fixes."),
 }
 IAP_TEXT = {
