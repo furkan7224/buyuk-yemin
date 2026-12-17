@@ -137,3 +137,128 @@ TEK SEFERLİK|ONE-TIME OFFER|一度限り|OFERTA ÚNICA|OFFRE UNIQUE|EINMALIG
 150.000 ₺ oyun parası, tek seferlik fiyatla|₺150,000 game cash at a one-time price|ゲーム内マネー150,000₺を一度限りの価格で|150.000 ₺ a un precio único|150 000 ₺ à prix unique|150.000 ₺ Spielgeld zum Einmalpreis
 Şimdi değil|Not now|今はやめる|Ahora no|Pas maintenant|Nicht jetzt
 Kapat|Close|閉じる|Cerrar|Fermer|Schließen`);
+
+/* ---------- 4) YILBAŞI ÖZEL PAKETİ (₺99,99, kampanya süresince) ----------
+   200.000 ₺ oyun parası + 1 Terfi Emri hakkı + Kış Harekâtı kamuflajı (kalıcı):
+   3D çatışmada kar kamuflajlı silah ve eldiven, portrede kış üniforması ve karlı altın çerçeve. */
+PID33.ylbPak = B69 + 'yilbasi_paketi';
+PROD33.ylbPak = {ti: 'Yılbaşı Özel Paketi', price: '₺99,99', type: 'non', cash: 200000};
+function kisOwn69() { try { return !!ENT32.kis } catch (e) { return false } }
+function kisOn69() { return kisOwn69() && !ENT32.kisOff }
+window.kisOn69 = kisOn69;
+function pakOk69() {
+  if (kisOwn69() || !kmpOn69()) return false;
+  if (plat69() !== 'web') { try { return !!(window.IAPBridge && window.IAPBridge.price(PID33.ylbPak)) } catch (e) { return false } }
+  return true;
+}
+function terfiTok69() { try { return ENT32.terfiTok || 0 } catch (e) { return 0 } }
+function pakGrant69(silent) {
+  ENT32.kis = 1; ENT32.kisOff = 0;
+  let msg = '';
+  try {
+    if (S && !terfiWhy33()) { terfiNow33(); msg = 'Terfi Emri kullanıldı, rütben yükseldi.' }
+    else { ENT32.terfiTok = terfiTok69() + 1; msg = 'Terfi Emri hakkın saklandı; şartları sağlayınca Mağaza\'dan kullanabilirsin.' }
+  } catch (e) { ENT32.terfiTok = terfiTok69() + 1 }
+  entSave32();
+  cashAdd36(PROD33.ylbPak.cash, '');
+  an33('purchase', 'yilbasi_paketi');
+  if (!silent) pushModal({k: 'Yılbaşı Özel Paketi', ti: 'Kış Harekâtı teçhizatın hazır!', art: `<div class="ylb69-art">${kisHero69()}</div>`,
+    body: `<p>${money(PROD33.ylbPak.cash)} oyun parası hesabına yattı. ${msg}</p><p>Kış Harekâtı zırh setin profilinde, Kış Kurdu tüfeğin 3D çatışmalarda elinde. Mağaza'dan açıp kapatabilirsin.</p>`});
+  try { save33() } catch (e) {} render();
+}
+{ const _g = grant33; grant33 = function (k, silent) { if (k === 'ylbPak') return pakGrant69(silent); return _g.apply(this, arguments) } }
+{ const _ig = window.IAPGrant; window.IAPGrant = function (k) { if (k === 'ylbPak') { if (!kisOwn69()) pakGrant69(true); return } return _ig(k) } }
+{ const _sb = storeBuy; storeBuy = function (k) { if (k === 'ylbPak' && kisOwn69()) return toast('Yılbaşı Özel Paketi zaten sende.'); return _sb.apply(this, arguments) } }
+function kisHero69() {
+  return `<div class="kh69"><img class="kh69-art" src="img/g/kis_afis.webp" alt="" decoding="async"><div class="kh69-snow"></div><div class="kh69-fade"></div></div>`;
+}
+function kisPor69(lk) {
+  lk = lk || (typeof S !== 'undefined' && S && S.look) || (typeof DEFLOOK !== 'undefined' ? DEFLOOK : {});
+  const sk = Math.max(0, Math.min(4, +lk.skin || 0));
+  return 'kis_' + (lk.g === 'k' ? 'f' : 'm') + (sk >= 3 ? 2 : 1);
+}
+function pakCard69() {
+  if (!pakOk69()) return '';
+  return `<div class="card ylb69"><div class="ylb69-rib">YILBAŞI ÖZEL</div>
+   ${kisHero69()}
+   <b class="stencil ylb69-h">Kış Harekâtı Paketi</b>
+   <div class="ylb69-gun"><img src="img/g/kis_silah.webp" alt="" decoding="async"><span><b>Kış Kurdu</b><small>Altın işlemeli özel tüfek</small></span></div>
+   <div class="pr33-li"><i>✓</i>Kış Harekâtı zırh seti: kar kamuflajlı üniforma, altın işlemeli zırh yeleği, gece görüşlü kask, kış botları</div>
+   <div class="pr33-li"><i>✓</i>Kış Kurdu özel tüfeği: 3D çatışmalarda elinde</div>
+   <div class="pr33-li"><i>✓</i>Profil portren kış harekâtı teçhizatıyla</div>
+   <div class="pr33-li"><i>✓</i>200.000 ₺ oyun parası</div>
+   <div class="pr33-li"><i>✓</i>1 Terfi Emri</div>
+   <button class="btn block pr33-buy" data-a="buy" data-v="ylbPak"><span>Paketi al</span><b>${esc(price33('ylbPak'))}</b></button>
+   <small class="pr33-n">Zırh seti ve tüfek kalıcıdır. Yalnızca yılbaşı kampanyası süresince satılır.</small></div>`;
+}
+function ownCards69() {
+  let h = '';
+  if (kisOwn69()) h += `<div class="card ylb69 own"><div class="d62-h"><span class="d62-b">KIŞ HAREKÂTI TEÇHİZATI</span><span class="d62-t">${kisOn69() ? 'Açık' : 'Kapalı'}</span></div><button class="btn block ghost" data-a="kis69tog">${kisOn69() ? 'Teçhizatı çıkar' : 'Teçhizatı kuşan'}</button></div>`;
+  if (terfiTok69() > 0) h += `<div class="card ylb69 own"><div class="d62-h"><span class="d62-b">TERFİ EMRİ HAKKI</span><span class="d62-t">${terfiTok69()} adet</span></div><button class="btn block" data-a="terfi69">Terfi Emrini kullan</button></div>`;
+  return h;
+}
+Object.assign(A33, {
+  kis69tog() { ENT32.kisOff = kisOn69() ? 1 : 0; entSave32(); render() },
+  terfi69() { if (terfiTok69() <= 0) return; const w = terfiWhy33(); if (w) return toast(w); ENT32.terfiTok = terfiTok69() - 1; entSave32(); terfiNow33(); try { save33() } catch (e) {} render() }
+});
+/* mağazada: kampanya şeridinin altına paket, sahip olunanlar en üste */
+{ const _vs = vStore33; vStore33 = function () { const h = _vs.apply(this, arguments); const b = ownCards69() + pakCard69(); if (!b) return h;
+  const i = h.indexOf('<div class="card i69'); const j = i > 0 ? i : h.indexOf('<div class="card prem33'); return j > 0 ? h.slice(0, j) + b + h.slice(j) : h + b } }
+/* fırsat döngüsü: kampanyada paket önce */
+if (typeof offerList62 === 'function') { const _ol = offerList62; offerList62 = function (ctx) { const L = _ol.apply(this, arguments) || []; if (pakOk69() && !L.includes('ylbPak')) L.unshift('ylbPak'); return L } }
+if (typeof showOffer62 === 'function') { const _so = showOffer62; showOffer62 = function (k, ctx) {
+  if (k === 'ylbPak') return pushModal({k: 'Yılbaşı Özel', ti: 'Kış Harekâtı Paketi', art: `<div class="ylb69-art">${kisHero69()}</div>`,
+    body: `<p>Kış Harekâtı zırh seti, altın işlemeli <b>Kış Kurdu</b> özel tüfeği, <b>200.000 ₺</b> oyun parası ve <b>1 Terfi Emri</b>.</p><p class="small muted">Yalnızca yılbaşı kampanyası süresince.</p>`,
+    ch: [{t: 'Al · ' + price33('ylbPak'), fn: () => go62('ylbPak', 'ylbPak')}, {t: 'Şimdi değil', fn: () => rest62('ylbPak')}]});
+  return _so.apply(this, arguments) } }
+/* portre: kış üniforması ve karlı altın çerçeve */
+if (typeof portrait65 === 'function') { const _pt = portrait65; portrait65 = function (sz, lk, nat, big) { const h = _pt.apply(this, arguments); if (!kisOn69()) return h; return h.replace('<span class="pt65', '<span class="pt65 kis69').replace(/img\/k\/[a-z0-9_]+\.webp/, 'img/k/' + kisPor69(lk) + '.webp') } }
+
+/* ---- görünüm ---- */
+(function () {
+  const st = document.createElement('style');
+  st.textContent = `
+.k69{position:relative;overflow:hidden;border:1px solid rgba(255,216,107,.65)!important;background:radial-gradient(120% 90% at 15% 0%,rgba(190,30,45,.55),transparent 60%),radial-gradient(90% 70% at 100% 100%,rgba(20,60,110,.55),transparent 65%),linear-gradient(160deg,#2a0d10,#120c08 60%,#0b1420)!important;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 10px 30px rgba(190,30,45,.25)}
+.k69 .d62-b{background:linear-gradient(90deg,#c8102e,#e0303f);box-shadow:0 0 12px rgba(224,48,63,.6)}
+.k69::before,.ylb69:not(.own)::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 80px 120px,#fff,transparent),radial-gradient(2px 2px at 160px 60px,#fff,transparent),radial-gradient(1px 1px at 230px 150px,#fff,transparent),radial-gradient(1.5px 1.5px at 300px 40px,#fff,transparent);background-size:340px 200px;animation:snow69 14s linear infinite}
+@keyframes snow69{from{background-position:0 -200px}to{background-position:40px 200px}}
+.lowfx .k69::before,.lowfx .ylb69::before{animation:none}
+.ylb69{position:relative;overflow:hidden;border:1px solid rgba(255,216,107,.7)!important;background:linear-gradient(165deg,#1d2a3a,#101820 55%,#2a0d10)!important;padding-top:14px}
+.ylb69.own{background:linear-gradient(165deg,#18222e,#0f141a)!important;border-color:rgba(190,215,240,.35)!important}
+.ylb69-rib{position:absolute;top:14px;right:-36px;transform:rotate(35deg);background:linear-gradient(90deg,#c8102e,#e0303f);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:5px 40px;box-shadow:0 2px 10px rgba(0,0,0,.4);z-index:2}
+.ylb69-h{display:block;font-size:26px;color:#eef5ff;margin:10px 0 6px;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.kh69{position:relative;height:300px;border-radius:14px;overflow:hidden;background:#0d1520;margin:-2px -2px 0}
+.kh69-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.kh69-fade{position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(16,24,32,.95))}
+.kh69-snow{position:absolute;inset:0;opacity:.7;background-image:radial-gradient(2px 2px at 15px 20px,#fff,transparent),radial-gradient(1.5px 1.5px at 70px 90px,#fff,transparent),radial-gradient(2px 2px at 140px 40px,#fff,transparent),radial-gradient(1px 1px at 210px 120px,#fff,transparent);background-size:260px 150px;animation:snow69 10s linear infinite}
+.lowfx .kh69-snow{animation:none}
+.ylb69-art .kh69{height:260px;margin:0 0 6px}
+.ylb69-gun{display:flex;align-items:center;gap:12px;margin:2px 0 10px;padding:8px 10px;border-radius:12px;background:linear-gradient(90deg,rgba(226,191,99,.16),rgba(0,0,0,.25));border:1px solid rgba(226,191,99,.35)}
+.ylb69-gun img{width:52%;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.ylb69-gun span{display:flex;flex-direction:column}.ylb69-gun b{color:#ffd86b;font-size:17px;letter-spacing:.04em}.ylb69-gun small{font-size:12px;opacity:.8}
+.pt65.kis69{box-shadow:0 0 0 2px #eaf3ff,0 0 0 4px #e2bf63,0 0 18px rgba(226,191,99,.55)!important}
+.pt65{position:relative}`;
+  document.head.appendChild(st);
+})();
+if (typeof i18Add === 'function') i18Add(`YILBAŞI ÖZEL|NEW YEAR SPECIAL|新年限定|ESPECIAL AÑO NUEVO|SPÉCIAL NOUVEL AN|NEUJAHRS-SPEZIAL
+Kış Harekâtı Paketi|Winter Ops Pack|冬季作戦パック|Pack Operación Invierno|Pack Opération Hiver|Winter-Einsatz-Paket
+200.000 ₺ oyun parası|₺200,000 game cash|ゲーム内マネー200,000₺|200.000 ₺ de dinero del juego|200 000 ₺ d'argent du jeu|200.000 ₺ Spielgeld
+1 Terfi Emri|1 Promotion Order|昇進命令1枚|1 Orden de Ascenso|1 Ordre de promotion|1 Beförderungsbefehl
+Paketi al|Get the pack|パックを購入|Comprar el pack|Acheter le pack|Paket holen
+Kamuflaj kalıcıdır. Yalnızca yılbaşı kampanyası süresince satılır.|The camo is permanent. Sold only during the New Year sale.|迷彩は永久。新年セール期間のみ販売。|El camuflaje es permanente. Solo durante la oferta de Año Nuevo.|Le camouflage est permanent. Vendu uniquement pendant la promo du Nouvel An.|Die Tarnung ist dauerhaft. Nur während der Neujahrsaktion erhältlich.
+KIŞ HAREKÂTI KAMUFLAJI|WINTER OPS CAMO|冬季作戦迷彩|CAMUFLAJE DE INVIERNO|CAMOUFLAGE HIVER|WINTER-TARNUNG
+Kamuflajı kapat|Turn camo off|迷彩をオフ|Desactivar camuflaje|Désactiver le camouflage|Tarnung aus
+Kamuflajı aç|Turn camo on|迷彩をオン|Activar camuflaje|Activer le camouflage|Tarnung an
+TERFİ EMRİ HAKKI|PROMOTION ORDER|昇進命令|ORDEN DE ASCENSO|ORDRE DE PROMOTION|BEFÖRDERUNGSBEFEHL
+Terfi Emrini kullan|Use Promotion Order|昇進命令を使う|Usar Orden de Ascenso|Utiliser l'ordre de promotion|Beförderungsbefehl einsetzen
+Kış Harekâtı kamuflajın hazır!|Your Winter Ops camo is ready!|冬季作戦迷彩の準備完了！|¡Tu camuflaje de invierno está listo!|Ton camouflage hiver est prêt !|Deine Winter-Tarnung ist bereit!`);
+if (typeof i18Add === 'function') i18Add(`Kış Kurdu|Winter Wolf|ウィンターウルフ|Lobo de Invierno|Loup d'Hiver|Winterwolf
+Altın işlemeli özel tüfek|Gold-engraved special rifle|金彫刻の特別ライフル|Rifle especial con grabado dorado|Fusil spécial gravé d'or|Goldgravur-Spezialgewehr
+Kış Harekâtı zırh seti: kar kamuflajlı üniforma, altın işlemeli zırh yeleği, gece görüşlü kask, kış botları|Winter Ops armor set: snow camo uniform, gold-trimmed plate carrier, night-vision helmet, winter boots|冬季作戦アーマー：雪迷彩服、金縁プレートキャリア、暗視ヘルメット、冬用ブーツ|Set de armadura de invierno: uniforme de camuflaje nival, chaleco con detalles dorados, casco con visión nocturna, botas de invierno|Armure Opération Hiver : uniforme camo neige, gilet pare-balles doré, casque vision nocturne, bottes d'hiver|Winter-Rüstungsset: Schneetarn-Uniform, goldverzierte Plattenweste, Nachtsichthelm, Winterstiefel
+Kış Kurdu özel tüfeği: 3D çatışmalarda elinde|Winter Wolf rifle: in your hands in 3D battles|ウィンターウルフ：3D戦闘で使用|Rifle Lobo de Invierno: en tus manos en combates 3D|Fusil Loup d'Hiver : en main dans les combats 3D|Winterwolf-Gewehr: in deinen Händen in 3D-Gefechten
+Profil portren kış harekâtı teçhizatıyla|Your profile portrait in Winter Ops gear|プロフィール写真が冬季作戦装備に|Tu retrato con el equipo de invierno|Ton portrait en tenue Opération Hiver|Dein Profilbild in Winter-Ausrüstung
+Zırh seti ve tüfek kalıcıdır. Yalnızca yılbaşı kampanyası süresince satılır.|Armor set and rifle are permanent. Sold only during the New Year sale.|アーマーとライフルは永久。新年セール期間のみ販売。|La armadura y el rifle son permanentes. Solo durante la oferta de Año Nuevo.|Armure et fusil permanents. Vendus uniquement pendant la promo du Nouvel An.|Rüstung und Gewehr sind dauerhaft. Nur während der Neujahrsaktion erhältlich.
+KIŞ HAREKÂTI TEÇHİZATI|WINTER OPS GEAR|冬季作戦装備|EQUIPO DE INVIERNO|ÉQUIPEMENT HIVER|WINTER-AUSRÜSTUNG
+Teçhizatı çıkar|Take off gear|装備を外す|Quitar equipo|Retirer l'équipement|Ausrüstung ablegen
+Teçhizatı kuşan|Put on gear|装備する|Equipar|Équiper|Ausrüstung anlegen
+Kış Harekâtı teçhizatın hazır!|Your Winter Ops gear is ready!|冬季作戦装備の準備完了！|¡Tu equipo de invierno está listo!|Ton équipement hiver est prêt !|Deine Winter-Ausrüstung ist bereit!`);

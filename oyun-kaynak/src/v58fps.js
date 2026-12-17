@@ -61,7 +61,7 @@ function fpsStart58(cfg){
  const wl=cfg&&cfg.wl||(air?['mini','rkt']:(tier>=2?['rifle','mg','rpg']:['rifle','rpg']));
  const ammo={};wl.forEach(k=>{const w=FPS58.W[k];ammo[k]={m:w.mag,r:w.res+(k==='rpg'||k==='rkt'?tier:0)}});
  const imgs={};const need=new Set();FPS58.ST[kind].forEach(s=>{need.add(s[0]);if(s[1]!=='heli')need.add(s[1]);s[2].forEach(e=>need.add(FPS58.E[e].img));if(s[3])need.add(FPS58.E[s[3]].img)});wl.forEach(k=>need.add(FPS58.W[k].img));
- need.forEach(n=>{const im=new Image();im.decoding='async';im.src='img/g/'+n+'.webp';imgs[n]=im});
+ need.forEach(n=>{const im=new Image();im.decoding='async';const kis=typeof window.kisOn69==='function'&&window.kisOn69()&&n==='fp_rifle';im.src='img/g/'+n+(kis?'_kis':'')+'.webp';imgs[n]=im});
  F58={kind,arena,tier,air,wl,w:wl[0],ammo,imgs,stage:0,en:[],queue:[],fx:[],t:0,st:0,hp:100,cam:.35,camT:.35,aimY:.12,ads:0,expose:0,firing:0,cd:0,relT:0,heat:0,hurt:0,shots:0,hits:0,heads:0,kills:0,total:0,lastHit:-9,phase:'fight',trans:0,shake:0,bob:0,drift:0,done:0,maxCon:2+Math.floor(tier/2),tk:0,allyLost:0,story:cfg||null,nst:cfg&&cfg.q?cfg.q.length:3,auto:(()=>{try{return localStorage.getItem('by_fps_auto')!=='0'}catch(e){return true}})()};
  SND58.init();try{const fs=fpsFlagSvg58();if(fs){const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(fs);F58.flagImg=im;F58.flagSvg=fs}}catch(e){}
  const go2d=()=>{fpsUI58();fpsStage58(0);requestAnimationFrame(fpsLoop58)};
