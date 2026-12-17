@@ -601,4 +601,17 @@ def kategori():
         log('Kategori güncelleme', i['id'], r.status_code, r.text[:400].replace(chr(10), ' '))
 
 
-{'prepare': prepare, 'shots': shots, 'kategori': kategori, 'sales': sales, 'submit': submit, 'status': status, 'iapinfo': iapinfo, 'withdraw': withdraw, 'resubmit': resubmit, 'release': release, 'ship': ship, 'swap': swap, 'iapnew': iapnew, 'fiyatplan': fiyatplan}[MODE]()
+def yorumlar():
+    """Son App Store yorumları ve puanları (yazılı yorumlar; yıldızsız puanlar API'de görünmez)."""
+    r = call('GET', f'/v1/apps/{APP_ID}/customerReviews?sort=-createdDate&limit=30&exists[publishedResponse]=false')['data']
+    r2 = call('GET', f'/v1/apps/{APP_ID}/customerReviews?sort=-createdDate&limit=30')['data']
+    seen = set()
+    for x in r2 + r:
+        if x['id'] in seen:
+            continue
+        seen.add(x['id']); a = x['attributes']
+        log('Yorum', a.get('createdDate', '')[:16], a.get('territory'), '★' * int(a.get('rating') or 0), '|', (a.get('title') or '').replace(chr(10), ' '), '|', (a.get('body') or '').replace(chr(10), ' ')[:600])
+    status()
+
+
+{'prepare': prepare, 'yorumlar': yorumlar, 'shots': shots, 'kategori': kategori, 'sales': sales, 'submit': submit, 'status': status, 'iapinfo': iapinfo, 'withdraw': withdraw, 'resubmit': resubmit, 'release': release, 'ship': ship, 'swap': swap, 'iapnew': iapnew, 'fiyatplan': fiyatplan}[MODE]()
