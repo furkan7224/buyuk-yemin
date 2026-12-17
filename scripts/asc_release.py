@@ -347,6 +347,14 @@ NEW_IAP = {
               'loc': {'tr': ('İlk Adım Paketi', 'Kariyerine 150.000 ₺ oyun parası, tek seferlik'), 'en-US': ('First Step Pack', '₺150,000 in-game cash, one-time offer'),
                       'ja': ('ファーストステップパック', 'ゲーム内マネー150,000₺、一度限り'), 'es-ES': ('Pack Primer Paso', '150.000 ₺ de dinero del juego, oferta única'),
                       'fr-FR': ('Pack Premier Pas', "150 000 ₺ d'argent du jeu, offre unique"), 'de-DE': ('Erster-Schritt-Paket', '150.000 ₺ Spielgeld, einmaliges Angebot')}},
+    'yilbasi_paketi': {'ref': 'Kis Harekati Paketi', 'type': 'NON_CONSUMABLE', 'price': '99.99', 'shot': 'magaza-paketi/iap/kis-harekati.png',
+              'note': ('Winter Ops Pack (non-consumable, New Year sale item). Shown at the top of the Store ("Mağaza", crown icon in the top bar) while the in-game New Year sale '
+                       'is running (from the release of this version until January 1), with a countdown. It permanently unlocks the Winter Ops cosmetic set (winter armor portrait '
+                       'and the "Kış Kurdu" rifle skin in 3D battles, can be toggled in the Store) and also adds 200,000 in-game cash and one Promotion Order once. Restorable with '
+                       '"Satın alımları geri yükle" (cash and promotion are not granted again on restore).'),
+              'loc': {'tr': ('Kış Harekâtı Paketi', 'Kış zırh seti, Kış Kurdu tüfeği, 200.000 ₺ ve Terfi Emri'), 'en-US': ('Winter Ops Pack', 'Winter armor set, Winter Wolf rifle, ₺200,000 and a promotion'),
+                      'ja': ('冬季作戦パック', '冬季アーマー、ウィンターウルフ銃、200,000₺、昇進命令'), 'es-ES': ('Pack Operación Invierno', 'Armadura de invierno, rifle Lobo, 200.000 ₺ y ascenso'),
+                      'fr-FR': ('Pack Opération Hiver', "Armure d'hiver, fusil Loup d'Hiver, 200 000 ₺ et promotion"), 'de-DE': ('Winter-Einsatz-Paket', 'Winterrüstung, Winterwolf-Gewehr, 200.000 ₺, Beförderung')}},
 }
 
 
@@ -366,7 +374,7 @@ FIYAT_PLAN = {
     'hikaye': ('99.99', '49.99'), 'acemi': ('99.99', '49.99'), 'ozel_harekat': ('79.99', '39.99'), 'elit_tim': ('59.99', '29.99'),
 }
 FIYAT_HEMEN = {'premium_ind': '149.99', 'hikaye_ind': '49.99'}
-KMP_BAS, KMP_BIT = os.environ.get('KMP_BAS', '2026-12-28'), os.environ.get('KMP_BIT', '2027-01-01')
+KMP_BAS, KMP_BIT = os.environ.get('KMP_BAS', '2026-12-18'), os.environ.get('KMP_BIT', '2027-01-01')
 
 
 def _schedule(iid, entries):
