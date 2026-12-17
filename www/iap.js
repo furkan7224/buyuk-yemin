@@ -33,7 +33,8 @@
     {key:'komutan',id:BASE+'komutan_ylb',non:true},
     {key:'cashM',id:BASE+'para_400_ylb'},
     {key:'cashX',id:BASE+'para_1m_ylb'},
-    {key:'ilk',id:BASE+'ilk_adim'}
+    {key:'ilk',id:BASE+'ilk_adim'},
+    {key:'ylbPak',id:BASE+'yilbasi_paketi',non:true}
   ];
   var byId={};PRODUCTS.forEach(function(p){byId[p.id]=p});
   var plat=cap.getPlatform();
