@@ -104,7 +104,7 @@ setInterval(() => { try {
   if (UI.scr !== 'game') return; if (localStorage.getItem('by_kmp_seen') === String(KMP69.start)) return;
   const d = discAny62(), p = typeof pakOk69 === 'function' && pakOk69(); if (!d && !p) return;
   localStorage.setItem('by_kmp_seen', String(KMP69.start)); an33('kmp_popup', 'show');
-  pushModal({k: 'Yılbaşı kampanyası', ti: 'Yılbaşı kampanyası başladı!', body: `${d ? (new30_69() ? `<p>Yeni askere özel: Premium ve Hikâye Paketi <b>ilk 48 saat %30 indirimli</b>.</p>` : `<p>Premium ve Hikâye Paketi <b>1 Ocak'a kadar %20 indirimli</b>.</p>`) : ''}${p ? `<p>Ayrıca yalnızca kampanya süresince satılan <b>Kış Harekâtı Paketi</b>: özel zırh seti, Kış Kurdu tüfeği, 200.000 ₺ ve Terfi Emri.</p>` : ''}<p class="small muted">Bitmesine: ${cdd69(kmpLeft69())}</p>`,
+  pushModal({k: 'Yılbaşı kampanyası', ti: 'Yılbaşı kampanyası başladı!', art: p && typeof kisHero69 === 'function' ? `<div class="ylb69-art">${kisHero69()}</div>` : '', body: `${d ? (new30_69() ? `<p>Yeni askere özel: Premium ve Hikâye Paketi <b>ilk 48 saat %30 indirimli</b>.</p>` : `<p>Premium ve Hikâye Paketi <b>1 Ocak'a kadar %20 indirimli</b>.</p>`) : ''}${p ? `<p>Ayrıca yalnızca kampanya süresince satılan <b>Kış Harekâtı Paketi</b>: özel zırh seti, Kış Kurdu tüfeği, 200.000 ₺ ve Terfi Emri.</p>` : ''}<p class="small muted">Bitmesine: ${cdd69(kmpLeft69())}</p>`,
     ch: [{t: 'Mağazaya git', fn: () => { an33('kmp_popup', 'go'); A.store33('p') }}, {t: 'Daha sonra', fn: () => {}}]});
 } catch (e) {} }, 4000);
 if (typeof i18Add === 'function') i18Add(`YILBAŞI İNDİRİMİ|NEW YEAR SALE|新年セール|REBAJAS DE AÑO NUEVO|SOLDES DU NOUVEL AN|NEUJAHRS-RABATT
@@ -193,22 +193,71 @@ function kisPor69(lk) {
   const sk = Math.max(0, Math.min(4, +lk.skin || 0));
   return 'kis_' + (lk.g === 'k' ? 'f' : 'm') + (sk >= 3 ? 2 : 1);
 }
+/* sayaç kutuları: GÜN SAAT DK SN */
+function segs69(ms) {
+  ms = Math.max(0, ms); const t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), x = t % 60;
+  const c = (v, l) => `<span class="sg69"><b>${String(v).padStart(2, '0')}</b><small>${l}</small></span>`;
+  return c(d, 'GÜN') + c(h, 'SAAT') + c(m, 'DK') + c(x, 'SN');
+}
+setInterval(() => { const els = document.getElementsByClassName('cdx69'); if (!els.length) return; const t = segs69(kmpLeft69()); for (const e of els) e.innerHTML = t }, 1000);
+/* ayrı alım değeri (yalnızca TL fiyatlarda, mağaza fiyatlarından hesaplanır) */
+function tl69(s) { const m = /₺\s*([\d.]+,\d{2})/.exec(s || '') || /([\d.]+,\d{2})\s*(?:TL|TRY|₺)/.exec(s || ''); return m ? parseFloat(m[1].replace(/\./g, '').replace(',', '.')) : 0 }
+function val69() {
+  try {
+    const pk = tl69(price33('ylbPak')), tf = tl69(price33('terfi')), cm = tl69(price33('cashM'));
+    if (!pk || !tf || !cm) return '';
+    const v = Math.round((tf + cm / 2) * 100) / 100; if (v <= pk) return '';
+    return '₺' + v.toFixed(2).replace('.', ',');
+  } catch (e) { return '' }
+}
+const RANK69 = `<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><defs><linearGradient id="rk69" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#e2bf63"/><stop offset="1" stop-color="#a77a1e"/></linearGradient></defs><path d="M24 4l4.6 9.3 10.3 1.5-7.4 7.3 1.7 10.2L24 27.5l-9.2 4.8 1.7-10.2-7.4-7.3 10.3-1.5z" fill="url(#rk69)" stroke="#5a3f0a" stroke-width="1"/><path d="M8 36l16 6 16-6M8 42l16 6 16-6" fill="none" stroke="url(#rk69)" stroke-width="3.2" stroke-linejoin="round"/></svg>`;
 function pakCard69() {
   if (!pakOk69()) return '';
-  return `<div class="card ylb69"><div class="ylb69-rib">YILBAŞI ÖZEL</div>
-   ${kisHero69()}
-   <b class="stencil ylb69-h">Kış Harekâtı Paketi</b>
-   <div class="ylb69-lim"><span class="ylb69-lb">SINIRLI SÜRE</span><span class="ylb69-cd">⏱ <i class="cd69">${cdd69(kmpLeft69())}</i></span></div>
+  const v = val69(), pr = esc(price33('ylbPak'));
+  return `<div class="ylbx69"><div class="card ylb69">
+   <div class="ylb69-rib">YILBAŞI ÖZEL</div>
+   <div class="kh69 kh69x"><img class="kh69-art" src="${kisArt69(kisNat69())}" alt="" decoding="async"><div class="kh69-snow"></div><div class="kh69-shine"></div><div class="kh69-fade"></div>
+    <div class="kh69-tt"><span class="kh69-k">YILBAŞINA ÖZEL · SINIRLI SÜRE</span><b class="stencil">KIŞ HAREKÂTI</b><span class="kh69-s">Yılbaşı Özel Paketi</span></div></div>
+   <div class="ylb69-cdb"><span class="ylb69-lb">KAMPANYA BİTİMİNE</span><div class="cdx69">${segs69(kmpLeft69())}</div></div>
+   <div class="ylb69-grid">
+    <div class="yt69"><img src="img/k/${kisPor69()}.webp" alt="" decoding="async"><b>Kış zırh seti</b><small>Kamuflaj, altın işlemeli yelek, gece görüşlü kask</small></div>
+    <div class="yt69 gun"><img src="img/g/kis_silah.webp" alt="" decoding="async"><b>Kış Kurdu tüfeği</b><small>3D çatışmalarda elinde</small></div>
+    <div class="yt69 ic"><i>${typeof cash36 === 'function' ? cash36(40) : '₺'}</i><b>200.000 ₺</b><small>Oyun parası</small></div>
+    <div class="yt69 ic"><i>${RANK69}</i><b>1 Terfi Emri</b><small>Bir üst rütbeye</small></div>
+   </div>
+   ${v ? `<div class="ylb69-val"><span>Oyun parası ve Terfi Emri'ni ayrı alsan</span><s>${v}</s><span class="ylb69-plus">Zırh seti ve tüfek pakette <b>bedava</b> gibi</span></div>` : ''}
    <p class="ylb69-warn">Bu fırsat yalnızca <b>yılbaşı kampanyası süresince</b> geçerli. Kış Harekâtı teçhizatı ve Kış Kurdu tüfeğini kaçırma!</p>
-   <div class="ylb69-gun"><img src="img/g/kis_silah.webp" alt="" decoding="async"><span><b>Kış Kurdu</b><small>Altın işlemeli özel tüfek</small></span></div>
-   <div class="pr33-li"><i>✓</i>Kış Harekâtı zırh seti: kar kamuflajlı üniforma, altın işlemeli zırh yeleği, gece görüşlü kask, kış botları</div>
-   <div class="pr33-li"><i>✓</i>Kış Kurdu özel tüfeği: 3D çatışmalarda elinde</div>
-   <div class="pr33-li"><i>✓</i>Profil portren kış harekâtı teçhizatıyla</div>
-   <div class="pr33-li"><i>✓</i>200.000 ₺ oyun parası</div>
-   <div class="pr33-li"><i>✓</i>1 Terfi Emri</div>
-   <button class="btn block pr33-buy" data-a="buy" data-v="ylbPak"><span>Paketi al</span><b>${esc(price33('ylbPak'))}</b></button>
-   <small class="pr33-n">Satın aldığında zırh seti ve tüfek kalıcı olarak senin olur.</small></div>`;
+   <button class="btn block ylb69-buy" data-a="buy" data-v="ylbPak"><span>HEMEN AL</span><b>${pr}</b></button>
+   <small class="pr33-n">Satın aldığında zırh seti ve tüfek kalıcı olarak senin olur.</small></div></div>`;
 }
+/* karargâhta tanıtım şeridi */
+function kisTeaser69() {
+  if (!pakOk69()) return '';
+  return `<button class="ylbt69" data-a="store33" data-v="p"><span class="ylbt69-img"><img src="${kisArt69(kisNat69())}" alt="" decoding="async"></span>
+   <span class="ylbt69-tx"><span class="ylbt69-k">YILBAŞI ÖZEL · SINIRLI SÜRE</span><b>Kış Harekâtı Paketi</b><small>Zırh seti, Kış Kurdu tüfeği, 200.000 ₺, Terfi Emri</small><span class="ylbt69-cd">⏱ <i class="cd69">${cdd69(kmpLeft69())}</i></span></span>
+   <span class="ylbt69-p">${esc(price33('ylbPak'))}<em>İncele ›</em></span></button>`;
+}
+{ const _hq = vHQ; vHQ = function () { return kisTeaser69() + _hq.apply(this, arguments) } }
+if (typeof i18Add === 'function') i18Add(`YILBAŞINA ÖZEL · SINIRLI SÜRE|NEW YEAR SPECIAL · LIMITED TIME|新年限定・期間限定|ESPECIAL AÑO NUEVO · TIEMPO LIMITADO|SPÉCIAL NOUVEL AN · DURÉE LIMITÉE|NEUJAHRS-SPEZIAL · BEGRENZTE ZEIT
+KIŞ HAREKÂTI|WINTER OPS|冬季作戦|OPERACIÓN INVIERNO|OPÉRATION HIVER|WINTER-EINSATZ
+Yılbaşı Özel Paketi|New Year Special Pack|新年限定パック|Pack especial de Año Nuevo|Pack spécial Nouvel An|Neujahrs-Spezialpaket
+KAMPANYA BİTİMİNE|CAMPAIGN ENDS IN|キャンペーン終了まで|LA CAMPAÑA TERMINA EN|FIN DE LA CAMPAGNE DANS|AKTION ENDET IN
+GÜN|DAYS|日|DÍAS|JOURS|TAGE
+SAAT|HRS|時間|HRS|H|STD
+DK|MIN|分|MIN|MIN|MIN
+SN|SEC|秒|SEG|S|SEK
+Kış zırh seti|Winter armor set|冬季アーマー|Armadura de invierno|Armure d'hiver|Winterrüstung
+Kamuflaj, altın işlemeli yelek, gece görüşlü kask|Camo, gold-trimmed vest, night-vision helmet|迷彩、金装飾ベスト、暗視ヘルメット|Camuflaje, chaleco dorado, casco de visión nocturna|Camouflage, gilet doré, casque vision nocturne|Tarnung, goldverzierte Weste, Nachtsichthelm
+Kış Kurdu tüfeği|Winter Wolf rifle|ウィンターウルフ銃|Rifle Lobo de Invierno|Fusil Loup d'Hiver|Winterwolf-Gewehr
+3D çatışmalarda elinde|In your hands in 3D battles|3D戦闘で使用|En tus manos en combates 3D|En main dans les combats 3D|In deiner Hand in 3D-Gefechten
+Oyun parası|Game cash|ゲーム内マネー|Dinero del juego|Argent du jeu|Spielgeld
+1 Terfi Emri|1 Promotion Order|昇進命令1つ|1 Orden de ascenso|1 Ordre de promotion|1 Beförderungsbefehl
+Bir üst rütbeye|To the next rank|次の階級へ|Al siguiente rango|Au grade suivant|Zum nächsten Rang
+Oyun parası ve Terfi Emri'ni ayrı alsan|Bought separately, cash and Promotion Order cost|マネーと昇進命令を別々に買うと|Por separado, dinero y ascenso cuestan|Achetés séparément, argent et promotion coûtent|Einzeln kosten Geld und Beförderung
+HEMEN AL|BUY NOW|今すぐ購入|COMPRAR YA|ACHETER|JETZT KAUFEN
+YILBAŞI ÖZEL · SINIRLI SÜRE|NEW YEAR SPECIAL · LIMITED TIME|新年限定・期間限定|ESPECIAL AÑO NUEVO · TIEMPO LIMITADO|SPÉCIAL NOUVEL AN · DURÉE LIMITÉE|NEUJAHRS-SPEZIAL · BEGRENZTE ZEIT
+Zırh seti, Kış Kurdu tüfeği, 200.000 ₺, Terfi Emri|Armor set, Winter Wolf rifle, ₺200,000, Promotion Order|アーマー、ウィンターウルフ銃、200,000₺、昇進命令|Armadura, rifle Lobo, 200.000 ₺, ascenso|Armure, fusil Loup d'Hiver, 200 000 ₺, promotion|Rüstung, Winterwolf-Gewehr, 200.000 ₺, Beförderung
+İncele ›|View ›|見る ›|Ver ›|Voir ›|Ansehen ›`);
 function ownCards69() {
   let h = '';
   if (kisOwn69()) h += `<div class="card ylb69 own"><div class="d62-h"><span class="d62-b">KIŞ HAREKÂTI TEÇHİZATI</span><span class="d62-t">${kisOn69() ? 'Açık' : 'Kapalı'}</span></div><button class="btn block ghost" data-a="kis69tog">${kisOn69() ? 'Teçhizatı çıkar' : 'Teçhizatı kuşan'}</button></div>`;
@@ -221,7 +270,7 @@ Object.assign(A33, {
 });
 /* mağazada: kampanya şeridinin altına paket, sahip olunanlar en üste */
 { const _vs = vStore33; vStore33 = function () { const h = _vs.apply(this, arguments); const b = ownCards69() + pakCard69(); if (!b) return h;
-  const i = h.indexOf('<div class="card i69'); const j = i > 0 ? i : h.indexOf('<div class="card prem33'); return j > 0 ? h.slice(0, j) + b + h.slice(j) : h + b } }
+  const j = h.indexOf('<div class="card'); return j > 0 ? h.slice(0, j) + b + h.slice(j) : h + b } }
 /* fırsat döngüsü: kampanyada paket önce */
 if (typeof offerList62 === 'function') { const _ol = offerList62; offerList62 = function (ctx) { const L = _ol.apply(this, arguments) || []; if (pakOk69() && !L.includes('ylbPak')) L.unshift('ylbPak'); return L } }
 if (typeof showOffer62 === 'function') { const _so = showOffer62; showOffer62 = function (k, ctx) {
@@ -236,6 +285,52 @@ if (typeof portrait65 === 'function') { const _pt = portrait65; portrait65 = fun
 (function () {
   const st = document.createElement('style');
   st.textContent = `
+/* ---- Kış Harekâtı Paketi: gösterişli kart ---- */
+.ylbx69{position:relative;border-radius:20px;padding:2px;margin:0 0 14px;background:conic-gradient(from var(--a69,0deg),#e2bf63,#fff6d0,#c8102e,#e2bf63,#9fd3ff,#fff6d0,#e2bf63);animation:spin69 6s linear infinite;box-shadow:0 0 28px rgba(226,191,99,.35),0 10px 30px rgba(0,0,0,.5)}
+@property --a69{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin69{to{--a69:360deg}}
+.ylbx69>.ylb69{margin:0!important;border:0!important;border-radius:18px!important;padding:0 14px 14px!important}
+.kh69x{position:relative;height:330px;margin:0 -14px 10px;border-radius:18px 18px 0 0;overflow:hidden}
+.kh69x .kh69-art{width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:kb69 18s ease-in-out infinite alternate;transform-origin:50% 30%}
+@keyframes kb69{from{transform:scale(1)}to{transform:scale(1.09) translateY(-6px)}}
+.kh69-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 48%,transparent 60%);background-size:250% 100%;animation:sh69 4.5s ease-in-out infinite}
+@keyframes sh69{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+.kh69x .kh69-fade{position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(12,18,26,.85) 60%,#101820)}
+.kh69-tt{position:absolute;left:14px;right:14px;bottom:10px;display:flex;flex-direction:column;gap:2px;z-index:1}
+.kh69-k{font-size:10px;font-weight:800;letter-spacing:.16em;color:#9fd3ff;text-shadow:0 1px 4px #000}
+.kh69-tt b{font-size:40px;line-height:1;letter-spacing:.02em;background:linear-gradient(180deg,#fffbe6,#ffe08a 45%,#c9962e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(255,214,107,.45))}
+.kh69-s{font-size:14px;font-weight:700;color:#eef5ff;letter-spacing:.06em;text-shadow:0 1px 4px #000}
+.ylb69-cdb{display:flex;flex-direction:column;align-items:center;gap:6px;margin:2px 0 12px}
+.cdx69{display:flex;gap:8px}
+.sg69{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:7px 4px 5px;border-radius:10px;background:linear-gradient(180deg,#1f2c3c,#0c121a);border:1px solid rgba(226,191,99,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 10px rgba(0,0,0,.4)}
+.sg69 b{font-size:24px;line-height:1;color:#ffe08a;font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(255,214,107,.45)}
+.sg69 small{font-size:9px;letter-spacing:.14em;opacity:.75;margin-top:3px}
+.ylb69-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.yt69{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:8px 6px 9px;border-radius:12px;background:linear-gradient(170deg,rgba(159,211,255,.10),rgba(0,0,0,.30));border:1px solid rgba(226,191,99,.35);overflow:hidden}
+.yt69 img{width:100%;height:92px;object-fit:cover;object-position:50% 18%;border-radius:8px;margin-bottom:4px}
+.yt69.gun img{object-fit:contain;background:radial-gradient(circle at 50% 50%,rgba(226,191,99,.22),transparent 70%);filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.yt69.ic i{display:flex;align-items:center;justify-content:center;height:92px;width:100%;border-radius:8px;margin-bottom:4px;background:radial-gradient(circle at 50% 45%,rgba(226,191,99,.28),transparent 70%)}
+.yt69.ic i svg{width:58px;height:58px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.yt69 b{font-size:14px;color:#ffe08a}.yt69 small{font-size:11px;line-height:1.3;opacity:.8}
+.ylb69-val{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(226,191,99,.10);border:1px dashed rgba(226,191,99,.5);font-size:12.5px;text-align:center}
+.ylb69-val s{color:#ff9a9a;font-weight:700}.ylb69-plus{flex-basis:100%;color:#cfe3b8}.ylb69-plus b{color:#9cf08a}
+.ylb69-buy{position:relative;overflow:hidden;display:flex!important;align-items:center;justify-content:space-between;padding:15px 18px!important;font-size:17px!important;font-weight:900!important;letter-spacing:.06em;color:#2a1a02!important;border:0!important;background:linear-gradient(180deg,#fff3c4,#ffd860 40%,#e0a92c)!important;box-shadow:0 0 0 1px #8a5d12 inset,0 6px 0 #8a5d12,0 0 26px rgba(255,214,107,.55)!important;animation:pulse69b 2s ease-in-out infinite;margin-bottom:6px}
+.ylb69-buy b{font-size:21px}
+.ylb69-buy::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 62%);background-size:260% 100%;animation:sh69 3s ease-in-out infinite;pointer-events:none}
+@keyframes pulse69b{50%{box-shadow:0 0 0 1px #8a5d12 inset,0 6px 0 #8a5d12,0 0 40px rgba(255,214,107,.85)}}
+.ylb69-buy:active{transform:translateY(3px);box-shadow:0 0 0 1px #8a5d12 inset,0 3px 0 #8a5d12!important}
+.ylbt69{position:relative;display:flex;align-items:stretch;gap:10px;width:100%;margin:0 0 12px;padding:0;border-radius:16px;overflow:hidden;text-align:left;color:#eef5ff;border:1px solid rgba(226,191,99,.75);background:linear-gradient(100deg,#1d2a3a,#101820 60%,#2a0d10);box-shadow:0 0 20px rgba(226,191,99,.3)}
+.ylbt69::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.18) 48%,transparent 60%);background-size:250% 100%;animation:sh69 4.5s ease-in-out infinite;pointer-events:none}
+.ylbt69-img{flex:0 0 92px;overflow:hidden}.ylbt69-img img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ylbt69-tx{flex:1;display:flex;flex-direction:column;gap:2px;padding:9px 0;min-width:0}
+.ylbt69-k{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#ff8f9b}
+.ylbt69-tx b{font-size:17px;color:#ffe08a}.ylbt69-tx small{font-size:11px;opacity:.8;line-height:1.3}
+.ylbt69-cd{font-size:12px;color:#9fd3ff;font-variant-numeric:tabular-nums}.ylbt69-cd i{font-style:normal}
+.ylbt69-p{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:4px;padding:0 12px;font-weight:900;font-size:17px;color:#ffe08a}
+.ylbt69-p em{font-style:normal;font-size:11px;font-weight:700;color:#2a1a02;background:linear-gradient(180deg,#fff3c4,#e0a92c);padding:4px 8px;border-radius:999px}
+.lowfx .ylbx69,.lowfx .kh69x .kh69-art,.lowfx .kh69-shine,.lowfx .ylb69-buy,.lowfx .ylb69-buy::after,.lowfx .ylbt69::after{animation:none}
+@media (prefers-reduced-motion:reduce){.ylbx69,.kh69x .kh69-art,.kh69-shine,.ylb69-buy,.ylb69-buy::after,.ylbt69::after{animation:none}}
+
 .k69{position:relative;overflow:hidden;border:1px solid rgba(255,216,107,.65)!important;background:radial-gradient(120% 90% at 15% 0%,rgba(190,30,45,.55),transparent 60%),radial-gradient(90% 70% at 100% 100%,rgba(20,60,110,.55),transparent 65%),linear-gradient(160deg,#2a0d10,#120c08 60%,#0b1420)!important;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 10px 30px rgba(190,30,45,.25)}
 .k69 .d62-b{background:linear-gradient(90deg,#c8102e,#e0303f);box-shadow:0 0 12px rgba(224,48,63,.6)}
 .k69::before,.ylb69:not(.own)::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 80px 120px,#fff,transparent),radial-gradient(2px 2px at 160px 60px,#fff,transparent),radial-gradient(1px 1px at 230px 150px,#fff,transparent),radial-gradient(1.5px 1.5px at 300px 40px,#fff,transparent);background-size:340px 200px;animation:snow69 14s linear infinite}
@@ -250,7 +345,7 @@ if (typeof portrait65 === 'function') { const _pt = portrait65; portrait65 = fun
 .kh69-fade{position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(16,24,32,.95))}
 .kh69-snow{position:absolute;inset:0;opacity:.7;background-image:radial-gradient(2px 2px at 15px 20px,#fff,transparent),radial-gradient(1.5px 1.5px at 70px 90px,#fff,transparent),radial-gradient(2px 2px at 140px 40px,#fff,transparent),radial-gradient(1px 1px at 210px 120px,#fff,transparent);background-size:260px 150px;animation:snow69 10s linear infinite}
 .lowfx .kh69-snow{animation:none}
-.ylb69-art .kh69{height:260px;margin:0 0 6px}
+.ylb69-art{width:100%;flex:1 1 100%;align-self:stretch}.ylb69-art .kh69{width:100%;height:260px;margin:0 0 6px;border-radius:14px;overflow:hidden}.ylb69-art .kh69-art{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .ylb69-gun{display:flex;align-items:center;gap:12px;margin:2px 0 10px;padding:8px 10px;border-radius:12px;background:linear-gradient(90deg,rgba(226,191,99,.16),rgba(0,0,0,.25));border:1px solid rgba(226,191,99,.35)}
 .ylb69-gun img{width:52%;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
 .ylb69-gun span{display:flex;flex-direction:column}.ylb69-gun b{color:#ffd86b;font-size:17px;letter-spacing:.04em}.ylb69-gun small{font-size:12px;opacity:.8}

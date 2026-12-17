@@ -345,7 +345,7 @@ NEW_IAP = {
               'note': ('New-recruit price of Premium (one-time, non-consumable, 30% below the regular Premium product). It is offered only during the first 48 hours '
                        'after install, in a "YENİ ASKER İNDİRİMİ" card at the top of the Store ("Mağaza" from the crown icon in the top bar) and on the Headquarters screen, '
                        'with a visible countdown. It unlocks exactly the same features as the regular Premium product and can be restored with "Satın alımları geri yükle".'),
-              'shot': 'magaza-paketi/iap/indirim.png',
+              'shot': 'magaza-paketi/iap/yeni-asker.png',
               'loc': {'tr': ('Premium · Yeni Asker', 'Premium, ilk 48 saate özel %30 indirimli'),
                       'en-US': ('Premium · New Recruit', 'Premium at 30% off for your first 48 hours'),
                       'ja': ('プレミアム・新兵価格', '最初の48時間限定で30%オフのプレミアム'),
@@ -356,7 +356,7 @@ NEW_IAP = {
               'note': ('New-recruit price of the Story Pack (one-time, non-consumable, 30% below the regular Story Pack product). It is offered only during the first 48 hours '
                        'after install, in a "YENİ ASKER İNDİRİMİ" card at the top of the Store and on the Headquarters screen, with a visible countdown. '
                        'It unlocks exactly the same four stories as the regular Story Pack and can be restored with "Satın alımları geri yükle".'),
-              'shot': 'magaza-paketi/iap/indirim.png',
+              'shot': 'magaza-paketi/iap/yeni-asker.png',
               'loc': {'tr': ('Hikâye Paketi · Yeni Asker', 'Dört hikâye, ilk 48 saate özel %30 indirimli'),
                       'en-US': ('Story Pack · New Recruit', 'All four stories at 30% off for 48 hours'),
                       'ja': ('ストーリーパック・新兵価格', '4つの物語が最初の48時間30%オフ'),
