@@ -87,7 +87,7 @@ setInterval(() => { try {
   if (!saleAny69() || typeof S === 'undefined' || !S || MO || (typeof Q !== 'undefined' && Q && Q.length)) return;
   if (UI.scr !== 'game') return; if (localStorage.getItem('by_kmp_seen') === String(KMP69.start)) return;
   localStorage.setItem('by_kmp_seen', String(KMP69.start)); an33('kmp_popup', 'show');
-  pushModal({k: 'Yılbaşı Harekâtı', ti: 'Bütün paketler %50 indirimde!', body: `<p>Yılbaşına özel <b>3 gün</b> boyunca Premium, Komutan, Hikâye, Elit Tim, Özel Harekât, Acemi ve oyun parası paketleri <b>yarı fiyatına</b>.</p><p class="small muted">Bitmesine: ${cdd69(kmpLeft69())}</p>`,
+  pushModal({k: 'Yılbaşı Harekâtı', ti: 'Bütün paketler %50 indirimde!', body: `<p>Yılbaşına özel Premium, Komutan, Hikâye, Elit Tim, Özel Harekât, Acemi ve oyun parası paketleri <b>yarı fiyatına</b>.</p><p>Ayrıca yalnızca bu kampanyaya özel <b>Kış Harekâtı Paketi</b>: kampanya bitince bir daha satılmayacak.</p><p class="small muted">Bitmesine: ${cdd69(kmpLeft69())}</p>`,
     ch: [{t: 'Kampanyaya git', fn: () => { an33('kmp_popup', 'go'); A.store33('p') }}, {t: 'Daha sonra', fn: () => {}}]});
 } catch (e) {} }, 4000);
 
@@ -215,6 +215,8 @@ function pakCard69() {
   return `<div class="card ylb69"><div class="ylb69-rib">YILBAŞI ÖZEL</div>
    ${kisHero69()}
    <b class="stencil ylb69-h">Kış Harekâtı Paketi</b>
+   <div class="ylb69-lim"><span class="ylb69-lb">SINIRLI SÜRE</span><span class="ylb69-cd">⏱ <i class="cd69">${cdd69(kmpLeft69())}</i></span></div>
+   <p class="ylb69-warn">Bu paket yalnızca yılbaşı kampanyası boyunca satılıyor. Süre dolunca <b>bir daha satışa çıkmayacak</b>; Kış Harekâtı teçhizatı ve Kış Kurdu tüfeği bir daha elde edilemeyecek.</p>
    <div class="ylb69-gun"><img src="img/g/kis_silah.webp" alt="" decoding="async"><span><b>Kış Kurdu</b><small>Altın işlemeli özel tüfek</small></span></div>
    <div class="pr33-li"><i>✓</i>Kış Harekâtı zırh seti: kar kamuflajlı üniforma, altın işlemeli zırh yeleği, gece görüşlü kask, kış botları</div>
    <div class="pr33-li"><i>✓</i>Kış Kurdu özel tüfeği: 3D çatışmalarda elinde</div>
@@ -222,7 +224,7 @@ function pakCard69() {
    <div class="pr33-li"><i>✓</i>200.000 ₺ oyun parası</div>
    <div class="pr33-li"><i>✓</i>1 Terfi Emri</div>
    <button class="btn block pr33-buy" data-a="buy" data-v="ylbPak"><span>Paketi al</span><b>${esc(price33('ylbPak'))}</b></button>
-   <small class="pr33-n">Zırh seti ve tüfek kalıcıdır. Yalnızca yılbaşı kampanyası süresince satılır.</small></div>`;
+   <small class="pr33-n">Satın aldığında zırh seti ve tüfek kalıcı olarak senin olur.</small></div>`;
 }
 function ownCards69() {
   let h = '';
@@ -241,7 +243,7 @@ Object.assign(A33, {
 if (typeof offerList62 === 'function') { const _ol = offerList62; offerList62 = function (ctx) { const L = _ol.apply(this, arguments) || []; if (pakOk69() && !L.includes('ylbPak')) L.unshift('ylbPak'); return L } }
 if (typeof showOffer62 === 'function') { const _so = showOffer62; showOffer62 = function (k, ctx) {
   if (k === 'ylbPak') return pushModal({k: 'Yılbaşı Özel', ti: 'Kış Harekâtı Paketi', art: `<div class="ylb69-art">${kisHero69()}</div>`,
-    body: `<p>Kış Harekâtı zırh seti, altın işlemeli <b>Kış Kurdu</b> özel tüfeği, <b>200.000 ₺</b> oyun parası ve <b>1 Terfi Emri</b>.</p><p class="small muted">Yalnızca yılbaşı kampanyası süresince.</p>`,
+    body: `<p>Kış Harekâtı zırh seti, altın işlemeli <b>Kış Kurdu</b> özel tüfeği, <b>200.000 ₺</b> oyun parası ve <b>1 Terfi Emri</b>.</p><p><b>Sınırlı süre:</b> Kampanya bitince bu paket bir daha satılmayacak. Bitmesine <b>${cdd69(kmpLeft69())}</b> kaldı.</p>`,
     ch: [{t: 'Al · ' + price33('ylbPak'), fn: () => go62('ylbPak', 'ylbPak')}, {t: 'Şimdi değil', fn: () => rest62('ylbPak')}]});
   return _so.apply(this, arguments) } }
 /* portre: kış üniforması ve karlı altın çerçeve */
@@ -269,6 +271,11 @@ if (typeof portrait65 === 'function') { const _pt = portrait65; portrait65 = fun
 .ylb69-gun{display:flex;align-items:center;gap:12px;margin:2px 0 10px;padding:8px 10px;border-radius:12px;background:linear-gradient(90deg,rgba(226,191,99,.16),rgba(0,0,0,.25));border:1px solid rgba(226,191,99,.35)}
 .ylb69-gun img{width:52%;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
 .ylb69-gun span{display:flex;flex-direction:column}.ylb69-gun b{color:#ffd86b;font-size:17px;letter-spacing:.04em}.ylb69-gun small{font-size:12px;opacity:.8}
+.ylb69-lim{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px}
+.ylb69-lb{font-size:11px;font-weight:800;letter-spacing:.14em;padding:4px 9px;border-radius:6px;background:linear-gradient(90deg,#c8102e,#e0303f);color:#fff;box-shadow:0 0 12px rgba(224,48,63,.55);animation:pulse69 1.6s ease-in-out infinite}
+@keyframes pulse69{50%{box-shadow:0 0 22px rgba(224,48,63,.9)}}.lowfx .ylb69-lb{animation:none}
+.ylb69-cd{font-size:15px;color:#ffd86b;font-weight:700;font-variant-numeric:tabular-nums}.ylb69-cd i{font-style:normal}
+.ylb69-warn{margin:0 0 10px;font-size:13px;line-height:1.45;color:#f3e3c3;padding:8px 10px;border-radius:10px;background:rgba(200,16,46,.14);border:1px solid rgba(224,48,63,.4)}
 .pt65.kis69{box-shadow:0 0 0 2px #eaf3ff,0 0 0 4px #e2bf63,0 0 18px rgba(226,191,99,.55)!important}
 .pt65{position:relative}`;
   document.head.appendChild(st);
@@ -295,3 +302,5 @@ KIŞ HAREKÂTI TEÇHİZATI|WINTER OPS GEAR|冬季作戦装備|EQUIPO DE INVIERNO
 Teçhizatı çıkar|Take off gear|装備を外す|Quitar equipo|Retirer l'équipement|Ausrüstung ablegen
 Teçhizatı kuşan|Put on gear|装備する|Equipar|Équiper|Ausrüstung anlegen
 Kış Harekâtı teçhizatın hazır!|Your Winter Ops gear is ready!|冬季作戦装備の準備完了！|¡Tu equipo de invierno está listo!|Ton équipement hiver est prêt !|Deine Winter-Ausrüstung ist bereit!`);
+if (typeof i18Add === 'function') i18Add(`SINIRLI SÜRE|LIMITED TIME|期間限定|TIEMPO LIMITADO|DURÉE LIMITÉE|BEGRENZTE ZEIT
+Satın aldığında zırh seti ve tüfek kalıcı olarak senin olur.|Once purchased, the armor set and rifle are yours forever.|購入するとアーマーとライフルは永久にあなたのもの。|Al comprarlo, la armadura y el rifle son tuyos para siempre.|Une fois acheté, l'armure et le fusil sont à toi pour toujours.|Nach dem Kauf gehören Rüstung und Gewehr dauerhaft dir.`);
