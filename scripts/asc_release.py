@@ -7,19 +7,21 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.17')
+VERSION = os.environ.get('VERSION', '1.1.18')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Daha akıcı oyun!\n"
-           "• Düşük donanımlı telefonlar için performans modu: oyun telefonunu tanıyıp grafikleri otomatik ayarlıyor.\n"
-           "• Takılma ve donmalar azaltıldı, 3D çatışmalar daha akıcı.\n"
+    'tr': ("Yılbaşı Harekâtı başladı!\n"
+           "• Yılbaşına özel paketlerde %50 indirim, sınırlı süre.\n"
+           "• Yeni Kış Harekâtı Paketi: kış zırh seti, Kış Kurdu tüfeği, 200.000 ₺ ve Terfi Emri.\n"
+           "• Yeni İlk Adım Paketi: oyuna hızlı başlangıç.\n"
            "• Hata düzeltmeleri ve iyileştirmeler."),
-    'en-US': ("Smoother gameplay!\n"
-              "• Performance mode for lower-end phones: the game detects your device and adjusts graphics automatically.\n"
-              "• Fewer stutters and freezes, smoother 3D battles.\n"
+    'en-US': ("New Year Operation is live!\n"
+              "• 50% off New Year packs, for a limited time.\n"
+              "• New Winter Ops Pack: winter armor set, Winter Wolf rifle, 200,000 ₺ and a Promotion Order.\n"
+              "• New First Step Pack: a quick head start.\n"
               "• Bug fixes and improvements."),
 }
 IAP_TEXT = {
