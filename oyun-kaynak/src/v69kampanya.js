@@ -87,7 +87,7 @@ setInterval(() => { try {
   if (!saleAny69() || typeof S === 'undefined' || !S || MO || (typeof Q !== 'undefined' && Q && Q.length)) return;
   if (UI.scr !== 'game') return; if (localStorage.getItem('by_kmp_seen') === String(KMP69.start)) return;
   localStorage.setItem('by_kmp_seen', String(KMP69.start)); an33('kmp_popup', 'show');
-  pushModal({k: 'Yılbaşı Harekâtı', ti: 'Bütün paketler %50 indirimde!', body: `<p>Yılbaşına özel Premium, Komutan, Hikâye, Elit Tim, Özel Harekât, Acemi ve oyun parası paketleri <b>yarı fiyatına</b>.</p><p>Ayrıca yalnızca bu kampanyaya özel <b>Kış Harekâtı Paketi</b>: kampanya bitince bir daha satılmayacak.</p><p class="small muted">Bitmesine: ${cdd69(kmpLeft69())}</p>`,
+  pushModal({k: 'Yılbaşı Harekâtı', ti: 'Bütün paketler %50 indirimde!', body: `<p>Yılbaşına özel Premium, Komutan, Hikâye, Elit Tim, Özel Harekât, Acemi ve oyun parası paketleri <b>yarı fiyatına</b>.</p><p>Ayrıca yalnızca bu kampanya süresince satılan <b>Kış Harekâtı Paketi</b>: özel zırh seti ve Kış Kurdu tüfeği.</p><p class="small muted">Bitmesine: ${cdd69(kmpLeft69())}</p>`,
     ch: [{t: 'Kampanyaya git', fn: () => { an33('kmp_popup', 'go'); A.store33('p') }}, {t: 'Daha sonra', fn: () => {}}]});
 } catch (e) {} }, 4000);
 
@@ -216,7 +216,7 @@ function pakCard69() {
    ${kisHero69()}
    <b class="stencil ylb69-h">Kış Harekâtı Paketi</b>
    <div class="ylb69-lim"><span class="ylb69-lb">SINIRLI SÜRE</span><span class="ylb69-cd">⏱ <i class="cd69">${cdd69(kmpLeft69())}</i></span></div>
-   <p class="ylb69-warn">Bu paket yalnızca yılbaşı kampanyası boyunca satılıyor. Süre dolunca <b>bir daha satışa çıkmayacak</b>; Kış Harekâtı teçhizatı ve Kış Kurdu tüfeği bir daha elde edilemeyecek.</p>
+   <p class="ylb69-warn">Bu fırsat yalnızca <b>yılbaşı kampanyası süresince</b> geçerli. Kış Harekâtı teçhizatı ve Kış Kurdu tüfeğini kaçırma!</p>
    <div class="ylb69-gun"><img src="img/g/kis_silah.webp" alt="" decoding="async"><span><b>Kış Kurdu</b><small>Altın işlemeli özel tüfek</small></span></div>
    <div class="pr33-li"><i>✓</i>Kış Harekâtı zırh seti: kar kamuflajlı üniforma, altın işlemeli zırh yeleği, gece görüşlü kask, kış botları</div>
    <div class="pr33-li"><i>✓</i>Kış Kurdu özel tüfeği: 3D çatışmalarda elinde</div>
@@ -243,7 +243,7 @@ Object.assign(A33, {
 if (typeof offerList62 === 'function') { const _ol = offerList62; offerList62 = function (ctx) { const L = _ol.apply(this, arguments) || []; if (pakOk69() && !L.includes('ylbPak')) L.unshift('ylbPak'); return L } }
 if (typeof showOffer62 === 'function') { const _so = showOffer62; showOffer62 = function (k, ctx) {
   if (k === 'ylbPak') return pushModal({k: 'Yılbaşı Özel', ti: 'Kış Harekâtı Paketi', art: `<div class="ylb69-art">${kisHero69()}</div>`,
-    body: `<p>Kış Harekâtı zırh seti, altın işlemeli <b>Kış Kurdu</b> özel tüfeği, <b>200.000 ₺</b> oyun parası ve <b>1 Terfi Emri</b>.</p><p><b>Sınırlı süre:</b> Kampanya bitince bu paket bir daha satılmayacak. Bitmesine <b>${cdd69(kmpLeft69())}</b> kaldı.</p>`,
+    body: `<p>Kış Harekâtı zırh seti, altın işlemeli <b>Kış Kurdu</b> özel tüfeği, <b>200.000 ₺</b> oyun parası ve <b>1 Terfi Emri</b>.</p><p><b>Sınırlı süre:</b> Bu paket yalnızca yılbaşı kampanyası süresince satışta. Bitmesine <b>${cdd69(kmpLeft69())}</b> kaldı.</p>`,
     ch: [{t: 'Al · ' + price33('ylbPak'), fn: () => go62('ylbPak', 'ylbPak')}, {t: 'Şimdi değil', fn: () => rest62('ylbPak')}]});
   return _so.apply(this, arguments) } }
 /* portre: kış üniforması ve karlı altın çerçeve */
