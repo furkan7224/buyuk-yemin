@@ -169,8 +169,41 @@ function pakGrant69(silent) {
 { const _g = grant33; grant33 = function (k, silent) { if (k === 'ylbPak') return pakGrant69(silent); return _g.apply(this, arguments) } }
 { const _ig = window.IAPGrant; window.IAPGrant = function (k) { if (k === 'ylbPak') { if (!kisOwn69()) pakGrant69(true); return } return _ig(k) } }
 { const _sb = storeBuy; storeBuy = function (k) { if (k === 'ylbPak' && kisOwn69()) return toast('Yılbaşı Özel Paketi zaten sende.'); return _sb.apply(this, arguments) } }
+/* afişteki omuz yamasına oyuncunun ülke bayrağı işlenir (gerçek bayrak çizimi; ülke başına bir kez) */
+const KISART69 = {}, KISBUSY69 = {};
+function kisNat69() { try { return (typeof S !== 'undefined' && S && S.nation) || (UI.d && UI.d.nation) || 'TR' } catch (e) { return 'TR' } }
+function kisArt69(nat) {
+  if (KISART69[nat]) return KISART69[nat];
+  if (KISBUSY69[nat]) return 'img/g/kis_afis.webp';
+  KISBUSY69[nat] = 1;
+  try {
+    const base = new Image(), fl = new Image();
+    let n = 0; const go = () => { if (++n < 2) return; try {
+      const c = document.createElement('canvas'); c.width = base.naturalWidth; c.height = base.naturalHeight; const x = c.getContext('2d');
+      x.drawImage(base, 0, 0);
+      const k = c.width / 900;
+      /* yama köşeleri (900x1200 afiş ölçeğinde): sol üst, sağ üst, sol alt */
+      const P0 = [571 * k, 356 * k], P1 = [606 * k, 338 * k], P2 = [580 * k, 379 * k];
+      const W = 60, H = 40;
+      x.save(); x.setTransform((P1[0] - P0[0]) / W, (P1[1] - P0[1]) / W, (P2[0] - P0[0]) / H, (P2[1] - P0[1]) / H, P0[0], P0[1]);
+      x.beginPath(); if (x.roundRect) x.roundRect(0, 0, W, H, 3); else x.rect(0, 0, W, H); x.clip();
+      x.globalAlpha = .92; x.drawImage(fl, 0, 0, W, H);
+      /* kumaş dokusu ve gölge */
+      x.globalAlpha = 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(255,255,255,.18)'); g.addColorStop(.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.35)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.restore(); x.save(); x.setTransform((P1[0] - P0[0]) / W, (P1[1] - P0[1]) / W, (P2[0] - P0[0]) / H, (P2[1] - P0[1]) / H, P0[0], P0[1]);
+      x.lineWidth = 2.2; x.strokeStyle = 'rgba(40,44,50,.85)'; x.setLineDash([3, 2]); if (x.roundRect) { x.beginPath(); x.roundRect(1, 1, W - 2, H - 2, 3); x.stroke() } else x.strokeRect(1, 1, W - 2, H - 2);
+      x.restore();
+      KISART69[nat] = c.toDataURL('image/jpeg', .9);
+      try { document.querySelectorAll('img.kh69-art').forEach(im => { im.src = KISART69[nat] }) } catch (e) {}
+    } catch (e) {} };
+    base.onload = go; fl.onload = go; base.onerror = fl.onerror = () => {};
+    base.src = 'img/g/kis_afis.webp';
+    fl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="300" height="200" preserveAspectRatio="none">${flagInner(nat)}</svg>`);
+  } catch (e) {}
+  return 'img/g/kis_afis.webp';
+}
 function kisHero69() {
-  return `<div class="kh69"><img class="kh69-art" src="img/g/kis_afis.webp" alt="" decoding="async"><div class="kh69-snow"></div><div class="kh69-fade"></div></div>`;
+  return `<div class="kh69"><img class="kh69-art" src="${kisArt69(kisNat69())}" alt="" decoding="async"><div class="kh69-snow"></div><div class="kh69-fade"></div></div>`;
 }
 function kisPor69(lk) {
   lk = lk || (typeof S !== 'undefined' && S && S.look) || (typeof DEFLOOK !== 'undefined' ? DEFLOOK : {});
