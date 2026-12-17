@@ -371,9 +371,9 @@ KMP_BAS, KMP_BIT = os.environ.get('KMP_BAS', '2026-12-28'), os.environ.get('KMP_
 
 def _schedule(iid, entries):
     inc = []; refs = []
-    for i, (start, pp) in enumerate(entries):
+    for i, (start, end, pp) in enumerate(entries):
         rid = '${p%d}' % i; refs.append({'type': 'inAppPurchasePrices', 'id': rid})
-        inc.append({'type': 'inAppPurchasePrices', 'id': rid, 'attributes': {'startDate': start},
+        inc.append({'type': 'inAppPurchasePrices', 'id': rid, 'attributes': {'startDate': start, 'endDate': end},
                     'relationships': {'inAppPurchasePricePoint': {'data': {'type': 'inAppPurchasePricePoints', 'id': pp}}}})
     return call('POST', '/v1/inAppPurchasePriceSchedules', {'data': {'type': 'inAppPurchasePriceSchedules', 'relationships': {
         'inAppPurchase': {'data': {'type': 'inAppPurchases', 'id': iid}}, 'baseTerritory': {'data': {'type': 'territories', 'id': 'TUR'}},
@@ -385,11 +385,11 @@ def fiyatplan():
     iptal = os.environ.get('KMP_IPTAL', '0') == '1'
     for k, (normal, sale) in FIYAT_PLAN.items():
         iid = iaps[k]; pn = _pp(iid, normal)
-        ent = [(None, pn)] if iptal else [(None, pn), (KMP_BAS, _pp(iid, sale)), (KMP_BIT, pn)]
+        ent = [(None, None, pn)] if iptal else [(None, KMP_BAS, pn), (KMP_BAS, KMP_BIT, _pp(iid, sale)), (KMP_BIT, None, pn)]
         _schedule(iid, ent); log('Plan:', k, normal, '→', 'iptal' if iptal else f'{sale} ({KMP_BAS}) → {normal} ({KMP_BIT})')
     if not iptal:
         for k, pr in FIYAT_HEMEN.items():
-            _schedule(iaps[k], [(None, _pp(iaps[k], pr))]); log('Yeni fiyat:', k, pr)
+            _schedule(iaps[k], [(None, None, _pp(iaps[k], pr))]); log('Yeni fiyat:', k, pr)
     for k in list(FIYAT_PLAN) + list(FIYAT_HEMEN):
         sch = call('GET', f"/v1/inAppPurchasePriceSchedules/{iaps[k]}/manualPrices?include=inAppPurchasePricePoint&limit=50", ok=(200, 404))
         pts = {x['id']: x['attributes'].get('customerPrice') for x in sch.get('included', []) if x['type'] == 'inAppPurchasePricePoints'}
