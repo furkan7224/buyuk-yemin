@@ -341,7 +341,60 @@ NEW_IAP = {
                       'es-ES': ('Pack de Recluta', '150.000 ₺, 3 días sin anuncios y XP x2'),
                       'fr-FR': ('Pack Recrue', '150 000 ₺, 3 jours sans pub et XP x2'),
                       'de-DE': ('Rekrutenpaket', '150.000 ₺, 3 Tage werbefrei und 2x EP')}},
+    'ilk_adim': {'ref': 'Ilk Adim Paketi', 'type': 'CONSUMABLE', 'price': '29.99', 'shot': 'magaza-paketi/iap/ilk-adim.png',
+              'note': ('First Step Pack (consumable): adds 150,000 in-game cash to the active career. It is shown at the top of the Store ("Mağaza", crown icon in the top bar) '
+                       'in a "TEK SEFERLİK" card and can be bought once per player; after purchase the card is hidden.'),
+              'loc': {'tr': ('İlk Adım Paketi', 'Kariyerine 150.000 ₺ oyun parası, tek seferlik'), 'en-US': ('First Step Pack', '₺150,000 in-game cash, one-time offer'),
+                      'ja': ('ファーストステップパック', 'ゲーム内マネー150,000₺、一度限り'), 'es-ES': ('Pack Primer Paso', '150.000 ₺ de dinero del juego, oferta única'),
+                      'fr-FR': ('Pack Premier Pas', "150 000 ₺ d'argent du jeu, offre unique"), 'de-DE': ('Erster-Schritt-Paket', '150.000 ₺ Spielgeld, einmaliges Angebot')}},
 }
+
+
+def _pp(iid, price):
+    url = f'/v2/inAppPurchases/{iid}/pricePoints?filter[territory]=TUR&limit=200'
+    while url:
+        r = call('GET', url)
+        for x in r['data']:
+            if x['attributes'].get('customerPrice') == price: return x['id']
+        nxt = r.get('links', {}).get('next'); url = nxt.replace(BASE, '') if nxt else None
+    raise SystemExit('Fiyat noktası yok: ' + price)
+
+
+# Yılbaşı kampanyası: normal fiyat → kampanya fiyatı (başlangıç) → normal fiyat (bitiş). Yeni asker ürünleri hemen yeni fiyata.
+FIYAT_PLAN = {
+    'komutan': ('449.99', '224.99'), 'para_1m': ('399.99', '199.99'), 'premium': ('299.99', '149.99'), 'para_400': ('199.99', '99.99'),
+    'hikaye': ('99.99', '49.99'), 'acemi': ('99.99', '49.99'), 'ozel_harekat': ('79.99', '39.99'), 'elit_tim': ('59.99', '29.99'),
+}
+FIYAT_HEMEN = {'premium_ind': '149.99', 'hikaye_ind': '49.99'}
+KMP_BAS, KMP_BIT = os.environ.get('KMP_BAS', '2026-12-28'), os.environ.get('KMP_BIT', '2027-01-01')
+
+
+def _schedule(iid, entries):
+    inc = []; refs = []
+    for i, (start, pp) in enumerate(entries):
+        rid = '${p%d}' % i; refs.append({'type': 'inAppPurchasePrices', 'id': rid})
+        inc.append({'type': 'inAppPurchasePrices', 'id': rid, 'attributes': {'startDate': start},
+                    'relationships': {'inAppPurchasePricePoint': {'data': {'type': 'inAppPurchasePricePoints', 'id': pp}}}})
+    return call('POST', '/v1/inAppPurchasePriceSchedules', {'data': {'type': 'inAppPurchasePriceSchedules', 'relationships': {
+        'inAppPurchase': {'data': {'type': 'inAppPurchases', 'id': iid}}, 'baseTerritory': {'data': {'type': 'territories', 'id': 'TUR'}},
+        'manualPrices': {'data': refs}}}, 'included': inc}, ok=(200, 201))
+
+
+def fiyatplan():
+    iaps = {p['attributes']['productId'].split('.')[-1]: p['id'] for p in call('GET', f'/v1/apps/{APP_ID}/inAppPurchasesV2?limit=50')['data']}
+    iptal = os.environ.get('KMP_IPTAL', '0') == '1'
+    for k, (normal, sale) in FIYAT_PLAN.items():
+        iid = iaps[k]; pn = _pp(iid, normal)
+        ent = [(None, pn)] if iptal else [(None, pn), (KMP_BAS, _pp(iid, sale)), (KMP_BIT, pn)]
+        _schedule(iid, ent); log('Plan:', k, normal, '→', 'iptal' if iptal else f'{sale} ({KMP_BAS}) → {normal} ({KMP_BIT})')
+    if not iptal:
+        for k, pr in FIYAT_HEMEN.items():
+            _schedule(iaps[k], [(None, _pp(iaps[k], pr))]); log('Yeni fiyat:', k, pr)
+    for k in list(FIYAT_PLAN) + list(FIYAT_HEMEN):
+        sch = call('GET', f"/v1/inAppPurchasePriceSchedules/{iaps[k]}/manualPrices?include=inAppPurchasePricePoint&limit=50", ok=(200, 404))
+        pts = {x['id']: x['attributes'].get('customerPrice') for x in sch.get('included', []) if x['type'] == 'inAppPurchasePricePoints'}
+        rows = [(m['attributes'].get('startDate'), m['attributes'].get('endDate'), pts.get(m['relationships']['inAppPurchasePricePoint']['data']['id'])) for m in sch.get('data', [])]
+        log('KONTROL', k, sorted(rows, key=lambda r: r[0] or ''))
 
 
 def iapnew():
@@ -526,4 +579,4 @@ def kategori():
         log('Kategori güncelleme', i['id'], r.status_code, r.text[:400].replace(chr(10), ' '))
 
 
-{'prepare': prepare, 'shots': shots, 'kategori': kategori, 'sales': sales, 'submit': submit, 'status': status, 'iapinfo': iapinfo, 'withdraw': withdraw, 'resubmit': resubmit, 'release': release, 'ship': ship, 'swap': swap, 'iapnew': iapnew}[MODE]()
+{'prepare': prepare, 'shots': shots, 'kategori': kategori, 'sales': sales, 'submit': submit, 'status': status, 'iapinfo': iapinfo, 'withdraw': withdraw, 'resubmit': resubmit, 'release': release, 'ship': ship, 'swap': swap, 'iapnew': iapnew, 'fiyatplan': fiyatplan}[MODE]()

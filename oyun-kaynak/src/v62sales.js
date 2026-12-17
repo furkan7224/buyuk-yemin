@@ -1,6 +1,6 @@
 /* =====================================================================
    v62 · 1.1.12 — satış
-   1) Yeni asker indirimi: ilk 48 saat Premium ve Hikâye Paketi %20 indirimli
+   1) Yeni asker indirimi: ilk 24 saat Premium ve Hikâye Paketi %50 indirimli
       (mağazada ayrı ürünler: premium_ind, hikaye_ind; fiyatları gerçekten düşük).
       Uygulamada mağaza fiyatı gelmezse indirim hiç gösterilmez, normal ürün satılır.
    2) Fırsat penceresi: doğal anlarda (gün sonu, başarılı harekât, eylem hakkı
@@ -14,10 +14,10 @@ PID33.premiumI = 'com.gulergamestudios.buyukyemin.premium_ind';
 PID33.storyI = 'com.gulergamestudios.buyukyemin.hikaye_ind';
 PROD33.premiumI = {ti: 'Premium', price: '₺239,99', type: 'non'};
 PROD33.storyI = {ti: 'Hikâye Paketi', price: '₺79,99', type: 'non'};
-const DISC62 = {h: 48, pct: 20, map: {premium: 'premiumI', story: 'storyI'}};
+const DISC62 = {h: 24, pct: 50, map: {premium: 'premiumI', story: 'storyI'}};
 function native62() { try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) } catch (e) { return false } }
 function discLeft62() { return first47() + DISC62.h * 36e5 - Date.now() }
-/* indirim yalnızca: ilk 48 saat + ürün henüz alınmamış + (uygulamada) mağaza indirimli ürünün fiyatını vermiş */
+/* indirim yalnızca: ilk 24 saat + ürün henüz alınmamış + (uygulamada) mağaza indirimli ürünün fiyatını vermiş */
 function disc62(k) {
   if (discLeft62() <= 0) return false;
   if (k === 'premium' && isPrem33()) return false;
@@ -46,7 +46,7 @@ function discBar62(where) {
   if (disc62('story')) rows.push(`<button class="d62-r" data-a="buy" data-v="story"><span class="d62-n">Hikâye Paketi</span><s>${esc(basePrice62('story'))}</s><b>${esc(price33('story'))}</b><em>›</em></button>`);
   return `<div class="card d62${where === 'store' ? ' d62s' : ''}"><div class="tpk-shine"></div>
    <div class="d62-h"><span class="d62-b">YENİ ASKER İNDİRİMİ</span><span class="d62-t">⏱ <i class="cd62">${cd62(discLeft62())}</i></span></div>
-   <div class="d62-m"><b class="stencil">%20</b><span><b>İlk 48 saate özel</b><small>Süre bitince fiyatlar normale döner.</small></span></div>
+   <div class="d62-m"><b class="stencil">%50</b><span><b>İlk 24 saate özel</b><small>Süre bitince fiyatlar normale döner.</small></span></div>
    ${rows.join('')}</div>`;
 }
 { const _hq = vHQ; vHQ = function () { return discBar62('hq') + _hq.apply(this, arguments) } }
@@ -104,8 +104,8 @@ function showOffer62(k, ctx) {
     if (disc62('premium')) ch.push({t: `Premium · ${price33('premium')}`, fn: () => go62(k, 'premium')});
     if (disc62('story')) ch.push({t: `Hikâye Paketi · ${price33('story')}`, fn: () => go62(k, 'story')});
     ch.push(no);
-    return pushModal({k: 'Yeni asker indirimi', ti: 'İlk 48 saate özel %20 indirim', art: `<div class="d62-art"><b class="stencil">%20</b><span>⏱ <i class="cd62">${cd62(discLeft62())}</i></span></div>`,
-      body: `<p>Kariyerinin başındasın. Premium ve Hikâye Paketi bu süre boyunca %20 indirimli; süre bitince fiyatlar normale döner.</p>
+    return pushModal({k: 'Yeni asker indirimi', ti: 'İlk 24 saate özel %50 indirim', art: `<div class="d62-art"><b class="stencil">%50</b><span>⏱ <i class="cd62">${cd62(discLeft62())}</i></span></div>`,
+      body: `<p>Kariyerinin başındasın. Premium ve Hikâye Paketi bu süre boyunca %50 indirimli; süre bitince fiyatlar normale döner.</p>
       ${disc62('premium') ? `<div class="d62-li"><span>Premium</span><s>${esc(basePrice62('premium'))}</s><b>${pr('premium')}</b></div>` : ''}
       ${disc62('story') ? `<div class="d62-li"><span>Hikâye Paketi</span><s>${esc(basePrice62('story'))}</s><b>${pr('story')}</b></div>` : ''}
       <p class="small muted">Tek seferlik ödeme. Abonelik değildir.</p>`, ch});
@@ -158,11 +158,11 @@ setTimeout(() => { try { if (S && UI.scr === 'game' && !MO) promo62('open') } ca
 .d62-li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(226,191,99,.18)}.d62-li span{flex:1}`;
 document.head.appendChild(st) })();
 if (typeof i18Add === 'function') i18Add(`YENİ ASKER İNDİRİMİ|NEW RECRUIT DISCOUNT|新兵割引|DESCUENTO DE RECLUTA|RÉDUCTION NOUVELLE RECRUE|REKRUTEN-RABATT
-İlk 48 saate özel|Only for your first 48 hours|最初の48時間限定|Solo tus primeras 48 horas|Seulement tes 48 premières heures|Nur in deinen ersten 48 Stunden
+İlk 24 saate özel|Only for your first 24 hours|最初の24時間限定|Solo tus primeras 24 horas|Seulement tes 24 premières heures|Nur in deinen ersten 24 Stunden
 Süre bitince fiyatlar normale döner.|Prices return to normal when time runs out.|時間切れで通常価格に戻ります。|Al acabar el tiempo, los precios vuelven a la normalidad.|À la fin du délai, les prix redeviennent normaux.|Danach gelten wieder die normalen Preise.
 Yeni asker indirimi|New recruit discount|新兵割引|Descuento de recluta|Réduction nouvelle recrue|Rekruten-Rabatt
-İlk 48 saate özel %20 indirim|20% off for your first 48 hours|最初の48時間 20%オフ|20% de descuento tus primeras 48 horas|-20 % pendant tes 48 premières heures|20 % Rabatt in deinen ersten 48 Stunden
-Kariyerinin başındasın. Premium ve Hikâye Paketi bu süre boyunca %20 indirimli; süre bitince fiyatlar normale döner.|You're just starting your career. Premium and the Story Pack are 20% off during this time; prices return to normal afterwards.|キャリアは始まったばかり。この期間はプレミアムとストーリーパックが20%オフ。終了後は通常価格に戻ります。|Acabas de empezar tu carrera. Premium y el Paquete de Historias tienen un 20% de descuento durante este tiempo; después los precios vuelven a la normalidad.|Ta carrière commence. Premium et le Pack Histoires sont à -20 % pendant cette période ; ensuite les prix redeviennent normaux.|Deine Karriere beginnt gerade. Premium und das Story-Paket sind in dieser Zeit 20 % günstiger; danach gelten wieder die normalen Preise.
+İlk 24 saate özel %50 indirim|50% off for your first 24 hours|最初の24時間 50%オフ|50% de descuento tus primeras 24 horas|-50 % pendant tes 24 premières heures|50 % Rabatt in deinen ersten 24 Stunden
+Kariyerinin başındasın. Premium ve Hikâye Paketi bu süre boyunca %50 indirimli; süre bitince fiyatlar normale döner.|You're just starting your career. Premium and the Story Pack are 50% off during this time; prices return to normal afterwards.|キャリアは始まったばかり。この期間はプレミアムとストーリーパックが50%オフ。終了後は通常価格に戻ります。|Acabas de empezar tu carrera. Premium y el Paquete de Historias tienen un 50% de descuento durante este tiempo; después los precios vuelven a la normalidad.|Ta carrière commence. Premium et le Pack Histoires sont à -50 % pendant cette période ; ensuite les prix redeviennent normaux.|Deine Karriere beginnt gerade. Premium und das Story-Paket sind in dieser Zeit 50 % günstiger; danach gelten wieder die normalen Preise.
 Tek seferlik ödeme. Abonelik değildir.|One-time payment. Not a subscription.|買い切り。サブスクではありません。|Pago único. No es una suscripción.|Paiement unique. Pas d'abonnement.|Einmalzahlung. Kein Abo.
 Yeni askerlere özel|For new recruits|新兵限定|Para nuevos reclutas|Pour les nouvelles recrues|Für neue Rekruten
 Kariyerine güçlü başla.|Start your career strong.|キャリアを力強くスタート。|Empieza tu carrera con fuerza.|Commence ta carrière en force.|Starte stark in deine Karriere.

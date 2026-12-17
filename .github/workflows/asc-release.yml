@@ -7,7 +7,7 @@ on:
         required: true
         default: status
         type: choice
-        options: [status, sales, prepare, submit, iapinfo, withdraw, resubmit, release, ship, swap, iapnew, shots, kategori]
+        options: [status, sales, prepare, submit, iapinfo, withdraw, resubmit, release, ship, swap, iapnew, shots, kategori, fiyatplan]
       yayin:
         description: "MANUAL / AFTER_APPROVAL"
         required: false
@@ -52,6 +52,7 @@ jobs:
           MIN_BUILD: '0'
           VENDOR: ${{ inputs.vendor }}
           IAP_KEY: ${{ inputs.urun }}
+          KMP_IPTAL: ${{ inputs.urun == 'iptal' && '1' || '0' }}
           IAP_SUBMIT: ${{ inputs.urun_gonder }}
           KATEGORI_YAZ: ${{ inputs.urun_gonder }}
         run: python scripts/asc_release.py ${{ inputs.islem }}
