@@ -13,15 +13,13 @@ BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Yılbaşı Harekâtı başladı!\n"
-           "• Yılbaşına özel paketlerde %50 indirim, sınırlı süre.\n"
-           "• Yeni Kış Harekâtı Paketi: kış zırh seti, Kış Kurdu tüfeği, 200.000 ₺ ve Terfi Emri.\n"
-           "• Yeni İlk Adım Paketi: oyuna hızlı başlangıç.\n"
+    'tr': ("Yılbaşı kampanyası başladı!\n"
+           "• Premium ve Hikâye Paketi 1 Ocak'a kadar herkese %20 indirimli.\n"
+           "• Yeni Kış Harekâtı Paketi: kış zırh seti, Kış Kurdu tüfeği, 200.000 ₺ ve Terfi Emri. Sadece kampanya süresince.\n"
            "• Hata düzeltmeleri ve iyileştirmeler."),
-    'en-US': ("New Year Operation is live!\n"
-              "• 50% off New Year packs, for a limited time.\n"
-              "• New Winter Ops Pack: winter armor set, Winter Wolf rifle, 200,000 ₺ and a Promotion Order.\n"
-              "• New First Step Pack: a quick head start.\n"
+    'en-US': ("The New Year campaign is live!\n"
+              "• Premium and the Story Pack are 20% off for everyone until January 1.\n"
+              "• New Winter Ops Pack: winter armor set, Winter Wolf rifle, 200,000 ₺ and a Promotion Order. Only during the campaign.\n"
               "• Bug fixes and improvements."),
 }
 IAP_TEXT = {
@@ -343,12 +341,6 @@ NEW_IAP = {
                       'es-ES': ('Pack de Recluta', '150.000 ₺, 3 días sin anuncios y XP x2'),
                       'fr-FR': ('Pack Recrue', '150 000 ₺, 3 jours sans pub et XP x2'),
                       'de-DE': ('Rekrutenpaket', '150.000 ₺, 3 Tage werbefrei und 2x EP')}},
-    'ilk_adim': {'ref': 'Ilk Adim Paketi', 'type': 'CONSUMABLE', 'price': '29.99', 'shot': 'magaza-paketi/iap/ilk-adim.png',
-              'note': ('First Step Pack (consumable): adds 150,000 in-game cash to the active career. It is shown at the top of the Store ("Mağaza", crown icon in the top bar) '
-                       'in a "TEK SEFERLİK" card and can be bought once per player; after purchase the card is hidden.'),
-              'loc': {'tr': ('İlk Adım Paketi', 'Kariyerine 150.000 ₺ oyun parası, tek seferlik'), 'en-US': ('First Step Pack', '₺150,000 in-game cash, one-time offer'),
-                      'ja': ('ファーストステップパック', 'ゲーム内マネー150,000₺、一度限り'), 'es-ES': ('Pack Primer Paso', '150.000 ₺ de dinero del juego, oferta única'),
-                      'fr-FR': ('Pack Premier Pas', "150 000 ₺ d'argent du jeu, offre unique"), 'de-DE': ('Erster-Schritt-Paket', '150.000 ₺ Spielgeld, einmaliges Angebot')}},
     'yilbasi_paketi': {'ref': 'Kis Harekati Paketi', 'type': 'NON_CONSUMABLE', 'price': '99.99', 'shot': 'magaza-paketi/iap/kis-harekati.png',
               'note': ('Winter Ops Pack (non-consumable, New Year sale item). Shown at the top of the Store ("Mağaza", crown icon in the top bar) while the in-game New Year sale '
                        'is running (from the release of this version until January 1), with a countdown. It permanently unlocks the Winter Ops cosmetic set (winter armor portrait '
@@ -370,12 +362,10 @@ def _pp(iid, price):
     raise SystemExit('Fiyat noktası yok: ' + price)
 
 
-# Yılbaşı kampanyası: normal fiyat → kampanya fiyatı (başlangıç) → normal fiyat (bitiş). Yeni asker ürünleri hemen yeni fiyata.
-FIYAT_PLAN = {
-    'komutan': ('449.99', '224.99'), 'para_1m': ('399.99', '199.99'), 'premium': ('299.99', '149.99'), 'para_400': ('199.99', '99.99'),
-    'hikaye': ('99.99', '49.99'), 'acemi': ('99.99', '49.99'), 'ozel_harekat': ('79.99', '39.99'), 'elit_tim': ('59.99', '29.99'),
-}
-FIYAT_HEMEN = {'premium_ind': '149.99', 'hikaye_ind': '49.99'}
+# Yılbaşı kampanyası 1.1.18: mağaza fiyatı DEĞİŞMEZ (%50 planı iptal; %20 indirim oyunda premium_ind/hikaye_ind ile).
+# fiyatplan yalnızca KMP_IPTAL=1 ile eski fiyatlara sıfırlama için kalır.
+FIYAT_PLAN = {}
+FIYAT_HEMEN = {}
 KMP_BAS, KMP_BIT = os.environ.get('KMP_BAS', '2026-12-18'), os.environ.get('KMP_BIT', '2027-01-01')
 
 

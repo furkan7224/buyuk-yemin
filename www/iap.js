@@ -24,16 +24,7 @@
     {key:'komutan',id:BASE+'komutan',non:true},
     {key:'cashM',id:BASE+'para_400'},
     {key:'cashX',id:BASE+'para_1m'},
-    /* 1.1.18: Yılbaşı kampanya ürünleri (Android) ve İlk Adım Paketi */
-    {key:'premium',id:BASE+'premium_ylb',non:true},
-    {key:'story',id:BASE+'hikaye_ylb',non:true},
-    {key:'acemi',id:BASE+'acemi_ylb',non:true},
-    {key:'elite',id:BASE+'elit_tim_ylb',non:true},
-    {key:'ozel',id:BASE+'ozel_harekat_ylb',non:true},
-    {key:'komutan',id:BASE+'komutan_ylb',non:true},
-    {key:'cashM',id:BASE+'para_400_ylb'},
-    {key:'cashX',id:BASE+'para_1m_ylb'},
-    {key:'ilk',id:BASE+'ilk_adim'},
+    /* 1.1.18: Yılbaşı Kış Harekâtı Paketi */
     {key:'ylbPak',id:BASE+'yilbasi_paketi',non:true}
   ];
   var byId={};PRODUCTS.forEach(function(p){byId[p.id]=p});
