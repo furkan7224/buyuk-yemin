@@ -19,6 +19,8 @@
     {key:'terfi',id:BASE+'terfi'},
     {key:'premium',id:BASE+'premium_ind',non:true},
     {key:'story',id:BASE+'hikaye_ind',non:true},
+    {key:'premium',id:BASE+'premium_yeni',non:true},
+    {key:'story',id:BASE+'hikaye_yeni',non:true},
     {key:'elite',id:BASE+'elit_tim',non:true},
     {key:'ozel',id:BASE+'ozel_harekat',non:true},
     {key:'komutan',id:BASE+'komutan',non:true},

@@ -22702,13 +22702,50 @@ function kmpOn69() { const n = Date.now(); return KMP69.on && n >= KMP69.start &
 function kmpLeft69() { return KMP69.end - Date.now() }
 function cdd69(ms) { ms = Math.max(0, ms); const d = Math.floor(ms / 864e5); return (d ? d + ' gün ' : '') + cd62(ms - d * 864e5) }
 
+/* ---------- 0) YENİ ASKER İNDİRİMİ: ilk 48 saat %30 (premium_yeni, hikaye_yeni) ---------- */
+PID33.premiumN = B69 + 'premium_yeni';
+PID33.storyN = B69 + 'hikaye_yeni';
+PROD33.premiumN = {ti: 'Premium', price: '₺209,99', type: 'non'};
+PROD33.storyN = {ti: 'Hikâye Paketi', price: '₺69,99', type: 'non'};
+function newLeft69() { return first47() + 48 * 36e5 - Date.now() }
+/* %30 ürünleri: ilk 48 saat + (uygulamada) mağaza fiyatı gelmiş olmalı; yoksa eski %20 ürünleri kullanılır */
+function new30_69() {
+  if (newLeft69() <= 0) return false;
+  if (native62()) { try { return !!(window.IAPBridge && window.IAPBridge.price(PID33.premiumN) && window.IAPBridge.price(PID33.storyN)) } catch (e) { return false } }
+  return true;
+}
+const MAP20_69 = {premium: 'premiumI', story: 'storyI'}, MAP30_69 = {premium: 'premiumN', story: 'storyN'};
+try { Object.defineProperty(DISC62, 'map', {get: () => new30_69() ? MAP30_69 : MAP20_69, configurable: true}) } catch (e) {}
+try { Object.defineProperty(DISC62, 'pct', {get: () => new30_69() ? 30 : 20, configurable: true}) } catch (e) {}
+{ const _sb = storeBuy; storeBuy = function (k) {
+  if (k === 'premiumN' && isPrem33() || k === 'storyN' && (hasStory32() || isPrem33())) return toast('Bu zaten sende.');
+  return _sb.apply(this, arguments) } }
+{ const _g = grant33; grant33 = function (k, silent) {
+  if (k === 'premiumN') { an33('purchase', 'premium_yeni'); return _g('premium', silent) }
+  if (k === 'storyN') { an33('purchase', 'hikaye_yeni'); return _g('story', silent) }
+  return _g.apply(this, arguments) } }
+function rows69() {
+  const r = [];
+  if (disc62('premium')) r.push(`<button class="d62-r" data-a="buy" data-v="premium"><span class="d62-n">Premium</span><s>${esc(basePrice62('premium'))}</s><b>${esc(price33('premium'))}</b><em>›</em></button>`);
+  if (disc62('story')) r.push(`<button class="d62-r" data-a="buy" data-v="story"><span class="d62-n">Hikâye Paketi</span><s>${esc(basePrice62('story'))}</s><b>${esc(price33('story'))}</b><em>›</em></button>`);
+  return r.join('');
+}
+function bar30_69(where) {
+  return `<div class="card d62${where === 'store' ? ' d62s' : ''}"><div class="tpk-shine"></div>
+   <div class="d62-h"><span class="d62-b">YENİ ASKER İNDİRİMİ</span><span class="d62-t">⏱ <i class="cd30">${cd62(newLeft69())}</i></span></div>
+   <div class="d62-m"><b class="stencil">%30</b><span><b>İlk 48 saate özel</b><small>Süre bitince fiyatlar normale döner.</small></span></div>
+   ${rows69()}</div>`;
+}
+setInterval(() => { const els = document.getElementsByClassName('cd30'); if (!els.length) return; const t = cd62(newLeft69()); for (const e of els) e.textContent = t; if (newLeft69() <= 0) try { render() } catch (e) {} }, 1000);
+
 /* ---------- 1) YILBAŞI İNDİRİMİ: %20 herkese ---------- */
 /* indirim süresi: kampanyada 1 Ocak'a kadar, sonra yeni asker kuralı (ilk 48 saat) */
 { const _dl = discLeft62; discLeft62 = function () { const d = _dl(); return kmpOn69() ? Math.max(kmpLeft69(), d) : d } }
 /* kampanya şeridi (karargâh ve mağaza): yeni asker şeridinin yerine */
 { const _db = discBar62; discBar62 = function (where) {
-  if (!kmpOn69()) return _db.apply(this, arguments);
   if (!discAny62()) return '';
+  if (new30_69()) return bar30_69(where);
+  if (!kmpOn69()) return _db.apply(this, arguments);
   const rows = [];
   if (disc62('premium')) rows.push(`<button class="d62-r" data-a="buy" data-v="premium"><span class="d62-n">Premium</span><s>${esc(basePrice62('premium'))}</s><b>${esc(price33('premium'))}</b><em>›</em></button>`);
   if (disc62('story')) rows.push(`<button class="d62-r" data-a="buy" data-v="story"><span class="d62-n">Hikâye Paketi</span><s>${esc(basePrice62('story'))}</s><b>${esc(price33('story'))}</b><em>›</em></button>`);
@@ -22720,6 +22757,16 @@ function cdd69(ms) { ms = Math.max(0, ms); const d = Math.floor(ms / 864e5); ret
 setInterval(() => { const els = document.getElementsByClassName('cd69'); if (!els.length) return; const t = cdd69(kmpLeft69()); for (const e of els) e.textContent = t; if (kmpLeft69() <= 0) try { render() } catch (e) {} }, 1000);
 /* fırsat penceresindeki indirim teklifi: kampanya metni */
 if (typeof showOffer62 === 'function') { const _so = showOffer62; showOffer62 = function (k, ctx) {
+  if (k === 'disc' && new30_69()) {
+    const ch = [];
+    if (disc62('premium')) ch.push({t: `Premium · ${price33('premium')}`, fn: () => go62(k, 'premium')});
+    if (disc62('story')) ch.push({t: `Hikâye Paketi · ${price33('story')}`, fn: () => go62(k, 'story')});
+    ch.push({t: 'Şimdi değil', fn: () => rest62(k)});
+    return pushModal({k: 'Yeni asker indirimi', ti: 'İlk 48 saate özel %30 indirim', art: `<div class="d62-art"><b class="stencil">%30</b><span>⏱ <i class="cd30">${cd62(newLeft69())}</i></span></div>`,
+      body: `<p>Kariyerinin başındasın. Premium ve Hikâye Paketi bu süre boyunca %30 indirimli; süre bitince fiyatlar normale döner.</p>
+      ${disc62('premium') ? `<div class="d62-li"><span>Premium</span><s>${esc(basePrice62('premium'))}</s><b>${esc(price33('premium'))}</b></div>` : ''}
+      ${disc62('story') ? `<div class="d62-li"><span>Hikâye Paketi</span><s>${esc(basePrice62('story'))}</s><b>${esc(price33('story'))}</b></div>` : ''}`, ch});
+  }
   if (k === 'disc' && kmpOn69()) {
     const ch = [];
     if (disc62('premium')) ch.push({t: `Premium · ${price33('premium')}`, fn: () => go62(k, 'premium')});
@@ -22737,7 +22784,7 @@ setInterval(() => { try {
   if (UI.scr !== 'game') return; if (localStorage.getItem('by_kmp_seen') === String(KMP69.start)) return;
   const d = discAny62(), p = typeof pakOk69 === 'function' && pakOk69(); if (!d && !p) return;
   localStorage.setItem('by_kmp_seen', String(KMP69.start)); an33('kmp_popup', 'show');
-  pushModal({k: 'Yılbaşı kampanyası', ti: 'Yılbaşı kampanyası başladı!', body: `${d ? `<p>Premium ve Hikâye Paketi <b>1 Ocak'a kadar %20 indirimli</b>.</p>` : ''}${p ? `<p>Ayrıca yalnızca kampanya süresince satılan <b>Kış Harekâtı Paketi</b>: özel zırh seti, Kış Kurdu tüfeği, 200.000 ₺ ve Terfi Emri.</p>` : ''}<p class="small muted">Bitmesine: ${cdd69(kmpLeft69())}</p>`,
+  pushModal({k: 'Yılbaşı kampanyası', ti: 'Yılbaşı kampanyası başladı!', body: `${d ? (new30_69() ? `<p>Yeni askere özel: Premium ve Hikâye Paketi <b>ilk 48 saat %30 indirimli</b>.</p>` : `<p>Premium ve Hikâye Paketi <b>1 Ocak'a kadar %20 indirimli</b>.</p>`) : ''}${p ? `<p>Ayrıca yalnızca kampanya süresince satılan <b>Kış Harekâtı Paketi</b>: özel zırh seti, Kış Kurdu tüfeği, 200.000 ₺ ve Terfi Emri.</p>` : ''}<p class="small muted">Bitmesine: ${cdd69(kmpLeft69())}</p>`,
     ch: [{t: 'Mağazaya git', fn: () => { an33('kmp_popup', 'go'); A.store33('p') }}, {t: 'Daha sonra', fn: () => {}}]});
 } catch (e) {} }, 4000);
 if (typeof i18Add === 'function') i18Add(`YILBAŞI İNDİRİMİ|NEW YEAR SALE|新年セール|REBAJAS DE AÑO NUEVO|SOLDES DU NOUVEL AN|NEUJAHRS-RABATT
@@ -22750,7 +22797,9 @@ Yılbaşı kampanyası|New Year campaign|新年キャンペーン|Campaña de A�
 Yılbaşı kampanyası başladı!|The New Year campaign has started!|新年キャンペーン開始！|¡Empezó la campaña de Año Nuevo!|La campagne du Nouvel An a commencé !|Die Neujahrsaktion hat begonnen!
 Mağazaya git|Go to the store|ストアへ|Ir a la tienda|Aller à la boutique|Zum Shop
 Daha sonra|Later|あとで|Más tarde|Plus tard|Später
-Şimdi değil|Not now|今はやめる|Ahora no|Pas maintenant|Nicht jetzt`);
+Şimdi değil|Not now|今はやめる|Ahora no|Pas maintenant|Nicht jetzt
+İlk 48 saate özel %30 indirim|30% off for your first 48 hours|最初の48時間 30%オフ|30% de descuento tus primeras 48 horas|-30 % pendant tes 48 premières heures|30 % Rabatt in deinen ersten 48 Stunden
+Kariyerinin başındasın. Premium ve Hikâye Paketi bu süre boyunca %30 indirimli; süre bitince fiyatlar normale döner.|You're just starting your career. Premium and the Story Pack are 30% off during this time; prices return to normal afterwards.|キャリアは始まったばかり。この期間はプレミアムとストーリーパックが30%オフ。終了後は通常価格に戻ります。|Acabas de empezar tu carrera. Premium y el Paquete de Historias tienen un 30% de descuento durante este tiempo; después los precios vuelven a la normalidad.|Ta carrière commence. Premium et le Pack Histoires sont à -30 % pendant cette période ; ensuite les prix redeviennent normaux.|Deine Karriere beginnt gerade. Premium und das Story-Paket sind in dieser Zeit 30 % günstiger; danach gelten wieder die normalen Preise.`);
 
 /* ---------- 4) YILBAŞI ÖZEL PAKETİ (₺99,99, kampanya süresince) ----------
    200.000 ₺ oyun parası + 1 Terfi Emri hakkı + Kış Harekâtı kamuflajı (kalıcı):

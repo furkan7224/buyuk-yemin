@@ -309,8 +309,8 @@ NEW_IAP = {
                       'ja': ('ゲーム内マネー1,000,000₺', 'キャリアに1,000,000₺'), 'es-ES': ('1.000.000 ₺ de juego', '1.000.000 ₺ de dinero del juego'),
                       'fr-FR': ('1 000 000 ₺ de jeu', '1 000 000 ₺ d\'argent du jeu'), 'de-DE': ('1.000.000 ₺ Spielgeld', '1.000.000 ₺ Spielgeld für deine Karriere')}},
     'premium_ind': {'ref': 'Premium Yeni Asker Indirimi', 'type': 'NON_CONSUMABLE', 'price': '239.99',
-              'note': ('New-recruit price of Premium (one-time, non-consumable, 20% below the regular Premium product). It is offered only during the first 48 hours '
-                       'after install, in a "YENİ ASKER İNDİRİMİ" card at the top of the Store ("Mağaza" from the crown icon in the top bar) and on the Headquarters screen, '
+              'note': ('New-recruit price of Premium (one-time, non-consumable, 20% below the regular Premium product). In version 1.1.18 it is offered to all players '
+                       'during the New Year sale (until January 1) in a "YILBAŞI İNDİRİMİ" card at the top of the Store ("Mağaza" from the crown icon in the top bar) and on the Headquarters screen, '
                        'with a visible countdown. It unlocks exactly the same features as the regular Premium product and can be restored with "Satın alımları geri yükle".'),
               'shot': 'magaza-paketi/iap/indirim.png',
               'loc': {'tr': ('Premium · Yeni Asker', 'Premium, ilk 48 saate özel %20 indirimli'),
@@ -341,6 +341,28 @@ NEW_IAP = {
                       'es-ES': ('Pack de Recluta', '150.000 ₺, 3 días sin anuncios y XP x2'),
                       'fr-FR': ('Pack Recrue', '150 000 ₺, 3 jours sans pub et XP x2'),
                       'de-DE': ('Rekrutenpaket', '150.000 ₺, 3 Tage werbefrei und 2x EP')}},
+    'premium_yeni': {'ref': 'Premium Yeni Asker 30', 'type': 'NON_CONSUMABLE', 'price': '209.99',
+              'note': ('New-recruit price of Premium (one-time, non-consumable, 30% below the regular Premium product). It is offered only during the first 48 hours '
+                       'after install, in a "YENİ ASKER İNDİRİMİ" card at the top of the Store ("Mağaza" from the crown icon in the top bar) and on the Headquarters screen, '
+                       'with a visible countdown. It unlocks exactly the same features as the regular Premium product and can be restored with "Satın alımları geri yükle".'),
+              'shot': 'magaza-paketi/iap/indirim.png',
+              'loc': {'tr': ('Premium · Yeni Asker', 'Premium, ilk 48 saate özel %30 indirimli'),
+                      'en-US': ('Premium · New Recruit', 'Premium at 30% off for your first 48 hours'),
+                      'ja': ('プレミアム・新兵価格', '最初の48時間限定で30%オフのプレミアム'),
+                      'es-ES': ('Premium · Recluta', 'Premium con 30% de descuento las primeras 48 h'),
+                      'fr-FR': ('Premium · Recrue', 'Premium à -30 % pendant tes 48 premières heures'),
+                      'de-DE': ('Premium · Rekrut', 'Premium 30 % günstiger in den ersten 48 Std.')}},
+    'hikaye_yeni': {'ref': 'Hikaye Paketi Yeni Asker 30', 'type': 'NON_CONSUMABLE', 'price': '69.99',
+              'note': ('New-recruit price of the Story Pack (one-time, non-consumable, 30% below the regular Story Pack product). It is offered only during the first 48 hours '
+                       'after install, in a "YENİ ASKER İNDİRİMİ" card at the top of the Store and on the Headquarters screen, with a visible countdown. '
+                       'It unlocks exactly the same four stories as the regular Story Pack and can be restored with "Satın alımları geri yükle".'),
+              'shot': 'magaza-paketi/iap/indirim.png',
+              'loc': {'tr': ('Hikâye Paketi · Yeni Asker', 'Dört hikâye, ilk 48 saate özel %30 indirimli'),
+                      'en-US': ('Story Pack · New Recruit', 'All four stories at 30% off for 48 hours'),
+                      'ja': ('ストーリーパック・新兵価格', '4つの物語が最初の48時間30%オフ'),
+                      'es-ES': ('Paquete Historias · Recluta', 'Las cuatro historias con 30% de descuento 48 h'),
+                      'fr-FR': ('Pack Histoires · Recrue', 'Les quatre histoires à -30 % pendant 48 h'),
+                      'de-DE': ('Story-Paket · Rekrut', 'Alle vier Geschichten 30 % günstiger für 48 Std.')}},
     'yilbasi_paketi': {'ref': 'Kis Harekati Paketi', 'type': 'NON_CONSUMABLE', 'price': '99.99', 'shot': 'magaza-paketi/iap/kis-harekati.png',
               'note': ('Winter Ops Pack (non-consumable, New Year sale item). Shown at the top of the Store ("Mağaza", crown icon in the top bar) while the in-game New Year sale '
                        'is running (from the release of this version until January 1), with a countdown. It permanently unlocks the Winter Ops cosmetic set (winter armor portrait '
