@@ -7,20 +7,20 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.16')
+VERSION = os.environ.get('VERSION', '1.1.17')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Daha akıcı çatışmalar!\n"
-           "• Elle oynanan çatışmalarda nişan alırken ve ateş ederken görüşün kayması düzeltildi.\n"
-           "• Özel Harekât ekranında tüm görevler artık kaydırılarak görülebiliyor.\n"
-           "• Performans iyileştirmeleri ve hata düzeltmeleri."),
-    'en-US': ("Smoother battles!\n"
-              "• Fixed the view drifting while aiming and firing in playable battles.\n"
-              "• All Special Operations missions can now be scrolled into view.\n"
-              "• Performance improvements and bug fixes."),
+    'tr': ("Daha akıcı oyun!\n"
+           "• Düşük donanımlı telefonlar için performans modu: oyun telefonunu tanıyıp grafikleri otomatik ayarlıyor.\n"
+           "• Takılma ve donmalar azaltıldı, 3D çatışmalar daha akıcı.\n"
+           "• Hata düzeltmeleri ve iyileştirmeler."),
+    'en-US': ("Smoother gameplay!\n"
+              "• Performance mode for lower-end phones: the game detects your device and adjusts graphics automatically.\n"
+              "• Fewer stutters and freezes, smoother 3D battles.\n"
+              "• Bug fixes and improvements."),
 }
 IAP_TEXT = {
     'altin_kucuk': {'ref': '50.000 TL Oyun Parasi',
