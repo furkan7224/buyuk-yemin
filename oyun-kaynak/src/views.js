@@ -273,7 +273,7 @@ function titleScene(){
  const sv=loadSave();let nat=sv?sv.nation:'TR';let fi=0;const imgs={};
  const getImg=k=>{if(!imgs[k]){const im=new Image();im.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="150" height="100">${flagInner(k)}</svg>`);imgs[k]=im}return imgs[k]};
  NK.forEach(getImg);const parts=[...Array(40)].map(()=>[R(),R(),.2+R()*.8]);const t0=performance.now();
- function draw(now){const w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;if(cv.width!==Math.round(w*dpr)){cv.width=w*dpr;cv.height=h*dpr}
+ function draw(now){const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(window.LOWFX?1.25:2,devicePixelRatio||1);if(cv.width!==Math.round(w*dpr)){cv.width=w*dpr;cv.height=h*dpr}
   ctx.setTransform(dpr,0,0,dpr,0,0);const t=Math.max(0,(now-t0)/1000);if(!sv||!NAT[nat])nat=NK[Math.floor(t/3.5)%NK.length];const acc=NAT[nat].th.acc;
   let g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0c0e12');g.addColorStop(.42,shade(acc,-.72));g.addColorStop(.58,shade(acc,-.35));g.addColorStop(.62,'#151510');g.addColorStop(1,'#0a0b08');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
   ctx.fillStyle=shade(acc,.2);ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(w*.3,h*.5,Math.min(w,h)*.12,0,6.3);ctx.fill();ctx.globalAlpha=1;

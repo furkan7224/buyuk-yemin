@@ -50,13 +50,14 @@ export function create(opts) {
   const arena = ENV[opts.arena] ? opts.arena : (kind === 'hava' ? 'hava_us' : kind === 'deniz' ? 'sahil' : 'sehir');
   const P = ENV[arena]; const AIR = !!P.air; const NIGHTM = !!P.night;
   P.tint = NIGHTM ? 0x8f8c84 : 0x9c8a70;
+  const LOW = !!opts.low;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: !LOW, powerPreference: 'high-performance' });
   } catch (e) { onError && onError(e); return null; }
   const DPR = Math.min(2, window.devicePixelRatio || 1);
-  renderer.setPixelRatio(DPR > 1.5 ? 1.5 : DPR);
-  renderer.shadowMap.enabled = !P.under; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setPixelRatio(LOW ? Math.min(1, DPR) : (DPR > 1.5 ? 1.5 : DPR));
+  renderer.shadowMap.enabled = !P.under && !LOW; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = P.exp || 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -83,7 +84,7 @@ export function create(opts) {
   /* lights */
   scene.add(new THREE.HemisphereLight(P.hemiS, P.hemiG, P.hemiI));
   const sun = new THREE.DirectionalLight(P.sun, P.sunI);
-  sun.castShadow = !P.under; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0005;
+  sun.castShadow = !P.under && !LOW; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0005;
   Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 160 });
   scene.add(sun); scene.add(sun.target);
   let flL = null, flI = 0;
@@ -134,7 +135,7 @@ export function create(opts) {
   const crate = (x, z, s = 1.1) => box(s, s, s, plankM, x, s / 2, z, rnd(-.3, .3));
   const water = (w, d, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: texR('tx_water', w / 20, d / 20), roughness: .3, metalness: .1, color: NIGHTM ? 0x56607a : 0xffffff })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); world.add(m); (world.userData.waters = world.userData.waters || []).push(m); return m; };
   const wire = (x, z, len) => { const m = new THREE.MeshStandardMaterial({ color: 0x3a3632, metalness: .6, roughness: .5 }); for (let i = 0; i < len; i += .9) { const c = new THREE.Mesh(new THREE.TorusGeometry(.35, .015, 4, 10), m); c.position.set(x - len / 2 + i, .35, z); c.rotation.y = Math.PI / 2 + rnd(-.3, .3); world.add(c); } };
-  const lamp = (x, y, z, col = 0xffb060, I = 10, d = 16) => { const l = new THREE.PointLight(col, I, d, 1.6); l.position.set(x, y, z); world.add(l); const b = new THREE.Mesh(new THREE.SphereGeometry(.12, 8, 6), new THREE.MeshBasicMaterial({ color: col })); b.position.copy(l.position); world.add(b); };
+  const lamp = (x, y, z, col = 0xffb060, I = 10, d = 16) => { const l = new THREE.Object3D(); if (!LOW) { const pl = new THREE.PointLight(col, I, d, 1.6); l.add(pl); } l.position.set(x, y, z); world.add(l); const b = new THREE.Mesh(new THREE.SphereGeometry(.12, 8, 6), new THREE.MeshBasicMaterial({ color: col })); b.position.copy(l.position); world.add(b); };
   const containerM = ['#b4cdf0', '#f0906a', '#b0cc8c', '#f2d27a'].map(c => matR('tx_container', 2, 1, { color: c, emissive: c, emissiveIntensity: .06 }));
   const container = (x, z, ry = 0, y = 0) => box(2.5, 2.6, 6.1, containerM[Math.floor(Math.random() * 4)], x, y + 1.3, z, ry);
   const smokeCol = (x, z) => { world.userData.smokes = world.userData.smokes || []; world.userData.smokes.push({ x, z, t: Math.random() }); };
@@ -511,8 +512,13 @@ export function create(opts) {
     cam.fov += ((g.ads ? 30 : 52) - cam.fov) * Math.min(1, dt * 10); cam.updateProjectionMatrix();
     sun.position.set(cam.position.x + P.sunPos[0], P.sunPos[1], cam.position.z + P.sunPos[2]); sun.target.position.set(cam.position.x, 0, cam.position.z - 20);
     backdrop.position.set(cam.position.x, 70, cam.position.z);
+    const nowR = performance.now();
+    if (!LOW && lastR) { const fd = nowR - lastR; slowAcc += fd; slowN++; if (slowAcc > 5000) { if (slowAcc / slowN > 50 && window.lowfx68) window.lowfx68(true); slowAcc = 0; slowN = 0; } }
+    if (LOW && lastR && nowR - lastR < 30) return;
+    lastR = nowR;
     renderer.render(scene, cam);
   }
+  let lastR = 0, slowAcc = 0, slowN = 0;
   function setStage(i) { stage = i; }
   function project(e) { const o = e._o; if (!o || !o.m) return null; const p = o.m.position.clone(); p.y = o.veh ? p.y + 2.8 : (1.95 - (o.crouchH || 0) * .45) * o.m.scale.x - (o.duckY || 0); p.project(cam); return { x: (p.x + 1) / 2, y: (1 - p.y) / 2, front: p.z < 1 }; }
   function textAt(e) { return project(e); }

@@ -58,7 +58,7 @@ function tacUI57(){
   </div></div>
  <div class="tend57" id="tend57" hidden></div>`;
  document.body.appendChild(el);
- const cv=el.querySelector('#tc57');const fit=()=>{const r=cv.getBoundingClientRect(),dp=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dp);cv.height=Math.round(r.height*dp);g.dp=dp;const tt=el.querySelector('.tt57').getBoundingClientRect(),tb=el.querySelector('.tbot57').getBoundingClientRect();g.y0=(tt.bottom-r.top+4)*dp;g.y1=(tb.top-r.top+26)*dp};fit();g.cv=cv;g.cx=cv.getContext('2d');g.fit=fit;window.addEventListener('resize',fit);
+ const cv=el.querySelector('#tc57');const fit=()=>{const r=cv.getBoundingClientRect(),dp=Math.min(window.LOWFX?1.25:2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dp);cv.height=Math.round(r.height*dp);g.dp=dp;const tt=el.querySelector('.tt57').getBoundingClientRect(),tb=el.querySelector('.tbot57').getBoundingClientRect();g.y0=(tt.bottom-r.top+4)*dp;g.y1=(tb.top-r.top+26)*dp};fit();g.cv=cv;g.cx=cv.getContext('2d');g.fit=fit;window.addEventListener('resize',fit);
  cv.addEventListener('pointerdown',tacTap57);
  el.querySelector('.tbtns57').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)tacBtn57(b.dataset.t)});
  el.querySelector('#tunits57').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;const v=b.dataset.u;if(v==='all'){g.own.forEach(u=>u.sel=u.hp>0?1:0)}else{const u=g.own[+v];if(u&&u.hp>0){const only=g.own.filter(x=>x.sel).length===1&&u.sel;g.own.forEach(x=>x.sel=0);u.sel=only?0:1;if(only)g.own.forEach(x=>x.sel=x.hp>0?1:0)}}tacHud57(1)});

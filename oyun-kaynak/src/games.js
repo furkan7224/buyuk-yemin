@@ -56,7 +56,7 @@ function mgShoot(){
  $('#mgb').innerHTML=`<div class="mg-hud"><span>Maket <b id="ms">0</b>/10</span><span>Puan <b id="mp">0</b></span><span>Şarjör <b id="ma">10</b>/10</span></div><div class="small muted">Silah: <b class="acc">${esc(equipped().p.n)}</b></div>
  <canvas class="mg-canvas" id="cv" style="height:min(62vh,460px)"></canvas>
  <div class="row"><button class="btn ghost grow" id="breath">Nefes tut</button><div class="small muted grow" id="mmsg" style="text-align:right">Sürükle, nişan al, bırak.</div></div>`;
- const cv=$('#cv'),ctx=cv.getContext('2d');const dpr=Math.min(2,devicePixelRatio||1);
+ const cv=$('#cv'),ctx=cv.getContext('2d');const dpr=Math.min(window.LOWFX?1.25:2,devicePixelRatio||1);
  let W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
  const hz=H*.36,skill=S.st.nisan,fat=S.fatigue;
  const DEP=[{y:H*.86,s:1,life:1900,lab:'25 m'},{y:H*.66,s:.6,life:2300,lab:'50 m'},{y:H*.52,s:.36,life:2700,lab:'100 m'}];
@@ -170,7 +170,7 @@ function mgNav(){
  const WL=.18;const hAt=(u,v)=>{const x=clamp(u*(N-1),0,N-1),y=clamp(v*(N-1),0,N-1);const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;const g=(a,b)=>Hm[Math.min(N-1,b)*N+Math.min(N-1,a)];return g(xi,yi)*(1-xf)*(1-yf)+g(xi+1,yi)*xf*(1-yf)+g(xi,yi+1)*(1-xf)*yf+g(xi+1,yi+1)*xf*yf};
  const elev=h=>Math.round(320+h*1480);
  $('#mgb').innerHTML=`<div class="mg-hud"><span>Görev <b id="mi">1</b>/4</span><span>Puan <b id="mp">0</b>/100</span></div><div class="brief"><span class="n" id="bn">1</span><div><b id="bt"></b><span class="small" id="bx"></span></div></div><canvas class="mg-canvas" id="cv"></canvas><div id="fb"></div>`;
- const cv=$('#cv'),ctx=cv.getContext('2d');const W=cv.clientWidth,Hh=W;cv.style.height=Hh+'px';const dpr=Math.min(2,devicePixelRatio||1);const RES=Math.min(360,Math.round(W));
+ const cv=$('#cv'),ctx=cv.getContext('2d');const W=cv.clientWidth,Hh=W;cv.style.height=Hh+'px';const dpr=Math.min(window.LOWFX?1.25:2,devicePixelRatio||1);const RES=Math.min(360,Math.round(W));
  const off=document.createElement('canvas');off.width=RES;off.height=RES;const oc=off.getContext('2d');const img=oc.createImageData(RES,RES);
  const pal=[[0,[86,120,70]],[.3,[110,138,78]],[.5,[150,145,92]],[.7,[150,118,80]],[.88,[180,160,140]],[1,[232,228,220]]];
  const col=h=>{for(let i=1;i<pal.length;i++)if(h<=pal[i][0]){const[a,ca]=pal[i-1],[b,cb]=pal[i];const t=(h-a)/(b-a);return ca.map((c,j)=>c+(cb[j]-c)*t)}return pal[pal.length-1][1]};

@@ -2997,7 +2997,7 @@ function mgShoot(){
  $('#mgb').innerHTML=`<div class="mg-hud"><span>Maket <b id="ms">0</b>/10</span><span>Puan <b id="mp">0</b></span><span>Şarjör <b id="ma">10</b>/10</span></div><div class="small muted">Silah: <b class="acc">${esc(equipped().p.n)}</b></div>
  <canvas class="mg-canvas" id="cv" style="height:min(62vh,460px)"></canvas>
  <div class="row"><button class="btn ghost grow" id="breath">Nefes tut</button><div class="small muted grow" id="mmsg" style="text-align:right">Sürükle, nişan al, bırak.</div></div>`;
- const cv=$('#cv'),ctx=cv.getContext('2d');const dpr=Math.min(2,devicePixelRatio||1);
+ const cv=$('#cv'),ctx=cv.getContext('2d');const dpr=Math.min(window.LOWFX?1.25:2,devicePixelRatio||1);
  let W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
  const hz=H*.36,skill=S.st.nisan,fat=S.fatigue;
  const DEP=[{y:H*.86,s:1,life:1900,lab:'25 m'},{y:H*.66,s:.6,life:2300,lab:'50 m'},{y:H*.52,s:.36,life:2700,lab:'100 m'}];
@@ -3111,7 +3111,7 @@ function mgNav(){
  const WL=.18;const hAt=(u,v)=>{const x=clamp(u*(N-1),0,N-1),y=clamp(v*(N-1),0,N-1);const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;const g=(a,b)=>Hm[Math.min(N-1,b)*N+Math.min(N-1,a)];return g(xi,yi)*(1-xf)*(1-yf)+g(xi+1,yi)*xf*(1-yf)+g(xi,yi+1)*(1-xf)*yf+g(xi+1,yi+1)*xf*yf};
  const elev=h=>Math.round(320+h*1480);
  $('#mgb').innerHTML=`<div class="mg-hud"><span>Görev <b id="mi">1</b>/4</span><span>Puan <b id="mp">0</b>/100</span></div><div class="brief"><span class="n" id="bn">1</span><div><b id="bt"></b><span class="small" id="bx"></span></div></div><canvas class="mg-canvas" id="cv"></canvas><div id="fb"></div>`;
- const cv=$('#cv'),ctx=cv.getContext('2d');const W=cv.clientWidth,Hh=W;cv.style.height=Hh+'px';const dpr=Math.min(2,devicePixelRatio||1);const RES=Math.min(360,Math.round(W));
+ const cv=$('#cv'),ctx=cv.getContext('2d');const W=cv.clientWidth,Hh=W;cv.style.height=Hh+'px';const dpr=Math.min(window.LOWFX?1.25:2,devicePixelRatio||1);const RES=Math.min(360,Math.round(W));
  const off=document.createElement('canvas');off.width=RES;off.height=RES;const oc=off.getContext('2d');const img=oc.createImageData(RES,RES);
  const pal=[[0,[86,120,70]],[.3,[110,138,78]],[.5,[150,145,92]],[.7,[150,118,80]],[.88,[180,160,140]],[1,[232,228,220]]];
  const col=h=>{for(let i=1;i<pal.length;i++)if(h<=pal[i][0]){const[a,ca]=pal[i-1],[b,cb]=pal[i];const t=(h-a)/(b-a);return ca.map((c,j)=>c+(cb[j]-c)*t)}return pal[pal.length-1][1]};
@@ -3460,7 +3460,7 @@ function titleScene(){
  const sv=loadSave();let nat=sv?sv.nation:'TR';let fi=0;const imgs={};
  const getImg=k=>{if(!imgs[k]){const im=new Image();im.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="150" height="100">${flagInner(k)}</svg>`);imgs[k]=im}return imgs[k]};
  NK.forEach(getImg);const parts=[...Array(40)].map(()=>[R(),R(),.2+R()*.8]);const t0=performance.now();
- function draw(now){const w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;if(cv.width!==Math.round(w*dpr)){cv.width=w*dpr;cv.height=h*dpr}
+ function draw(now){const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(window.LOWFX?1.25:2,devicePixelRatio||1);if(cv.width!==Math.round(w*dpr)){cv.width=w*dpr;cv.height=h*dpr}
   ctx.setTransform(dpr,0,0,dpr,0,0);const t=Math.max(0,(now-t0)/1000);if(!sv||!NAT[nat])nat=NK[Math.floor(t/3.5)%NK.length];const acc=NAT[nat].th.acc;
   let g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0c0e12');g.addColorStop(.42,shade(acc,-.72));g.addColorStop(.58,shade(acc,-.35));g.addColorStop(.62,'#151510');g.addColorStop(1,'#0a0b08');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
   ctx.fillStyle=shade(acc,.2);ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(w*.3,h*.5,Math.min(w,h)*.12,0,6.3);ctx.fill();ctx.globalAlpha=1;
@@ -21285,7 +21285,7 @@ function tacUI57(){
   </div></div>
  <div class="tend57" id="tend57" hidden></div>`;
  document.body.appendChild(el);
- const cv=el.querySelector('#tc57');const fit=()=>{const r=cv.getBoundingClientRect(),dp=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dp);cv.height=Math.round(r.height*dp);g.dp=dp;const tt=el.querySelector('.tt57').getBoundingClientRect(),tb=el.querySelector('.tbot57').getBoundingClientRect();g.y0=(tt.bottom-r.top+4)*dp;g.y1=(tb.top-r.top+26)*dp};fit();g.cv=cv;g.cx=cv.getContext('2d');g.fit=fit;window.addEventListener('resize',fit);
+ const cv=el.querySelector('#tc57');const fit=()=>{const r=cv.getBoundingClientRect(),dp=Math.min(window.LOWFX?1.25:2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dp);cv.height=Math.round(r.height*dp);g.dp=dp;const tt=el.querySelector('.tt57').getBoundingClientRect(),tb=el.querySelector('.tbot57').getBoundingClientRect();g.y0=(tt.bottom-r.top+4)*dp;g.y1=(tb.top-r.top+26)*dp};fit();g.cv=cv;g.cx=cv.getContext('2d');g.fit=fit;window.addEventListener('resize',fit);
  cv.addEventListener('pointerdown',tacTap57);
  el.querySelector('.tbtns57').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)tacBtn57(b.dataset.t)});
  el.querySelector('#tunits57').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;const v=b.dataset.u;if(v==='all'){g.own.forEach(u=>u.sel=u.hp>0?1:0)}else{const u=g.own[+v];if(u&&u.hp>0){const only=g.own.filter(x=>x.sel).length===1&&u.sel;g.own.forEach(x=>x.sel=0);u.sel=only?0:1;if(only)g.own.forEach(x=>x.sel=x.hp>0?1:0)}}tacHud57(1)});
@@ -21559,7 +21559,7 @@ function fpsStart58(cfg){
  F58={kind,arena,tier,air,wl,w:wl[0],ammo,imgs,stage:0,en:[],queue:[],fx:[],t:0,st:0,hp:100,cam:.35,camT:.35,aimY:.12,ads:0,expose:0,firing:0,cd:0,relT:0,heat:0,hurt:0,shots:0,hits:0,heads:0,kills:0,total:0,lastHit:-9,phase:'fight',trans:0,shake:0,bob:0,drift:0,done:0,maxCon:2+Math.floor(tier/2),tk:0,allyLost:0,story:cfg||null,nst:cfg&&cfg.q?cfg.q.length:3,auto:(()=>{try{return localStorage.getItem('by_fps_auto')!=='0'}catch(e){return true}})()};
  SND58.init();try{const fs=fpsFlagSvg58();if(fs){const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(fs);F58.flagImg=im;F58.flagSvg=fs}}catch(e){}
  const go2d=()=>{fpsUI58();fpsStage58(0);requestAnimationFrame(fpsLoop58)};
- if(fpsGL58()){F58.mode3=1;F58.loading=1;fpsUI58();fpsLoad3D58(()=>{const g=F58;if(!g)return;try{g.m3=window.FPS3D.create({canvas:document.getElementById('fc58'),base:'img/g/',model:'models/soldier.json',flagSvg:g.flagSvg,allies:g.air?0:Math.min(6,(g.story&&g.story.allies!=null?g.story.allies:4)+(typeof eliteN63==='function'?eliteN63():0)),allyBoost:(typeof eliteB63==='function'?eliteB63():null),onAllyHit:(e,dm,head)=>fpsTeamDmg58(e,dm,head),onAllyDown:()=>{const g2=F58;if(!g2)return;g2.allyLost++;g2.toast={s:'Tim arkadaşın vuruldu!',t:1.8};fpsHud58(1)},kind:g.kind,tier:g.tier,arena:g.arena,
+ if(fpsGL58()){F58.mode3=1;F58.loading=1;fpsUI58();fpsLoad3D58(()=>{const g=F58;if(!g)return;try{g.m3=window.FPS3D.create({canvas:document.getElementById('fc58'),base:'img/g/',model:'models/soldier.json',flagSvg:g.flagSvg,allies:g.air?0:Math.min(6,(g.story&&g.story.allies!=null?g.story.allies:4)+(typeof eliteN63==='function'?eliteN63():0)),allyBoost:(typeof eliteB63==='function'?eliteB63():null),onAllyHit:(e,dm,head)=>fpsTeamDmg58(e,dm,head),onAllyDown:()=>{const g2=F58;if(!g2)return;g2.allyLost++;g2.toast={s:'Tim arkadaşın vuruldu!',t:1.8};fpsHud58(1)},kind:g.kind,tier:g.tier,arena:g.arena,low:!!window.LOWFX,
    onReady:()=>{if(!F58)return;F58.loading=0;const ld=document.getElementById('fld58');if(ld)ld.remove();fpsStage58(0)},onError:()=>{fpsFallback58()},onHurt:(dm,a)=>{SND58.hurt();if(F58){(F58.dirHits=F58.dirHits||[]).push({a:a||0,t:1.2})}},onBoom:()=>SND58.boom()});if(!g.m3)return fpsFallback58();g.fit()}catch(e){fpsFallback58()}},()=>fpsFallback58());requestAnimationFrame(fpsLoop58)}
  else go2d()}
 function fpsArena58(kind){let a=null;try{a=FPS58.OPA[S.op&&S.op.id]}catch(e){}
@@ -21588,7 +21588,7 @@ function fpsUI58(){const g=F58;const el=document.createElement('div');el.classNa
  <button id="ffire58" class="ffire58"><b>ATEŞ</b></button>
  <div class="fend58" id="fend58" hidden></div></div>`;
  document.body.appendChild(el);const stg=el.querySelector('#fpsr58');const cv=el.querySelector('#fc58');
- const fit=()=>{const iw=window.innerWidth,ih=window.innerHeight;const rot=ih>iw;g.rot=rot;el.classList.toggle('rot',rot);const sw=rot?ih:iw,sh=rot?iw:ih;stg.style.width=sw+'px';stg.style.height=sh+'px';const dp=Math.min(2,window.devicePixelRatio||1);g.dp=dp;g.sw=sw;g.sh=sh;if(g.mode3){const ov=document.getElementById('fo58');ov.width=Math.round(sw*dp);ov.height=Math.round(sh*dp);g.ov=ov;if(g.m3)g.m3.resize(sw,sh)}else{cv.width=Math.round(sw*dp);cv.height=Math.round(sh*dp)}};
+ const fit=()=>{const iw=window.innerWidth,ih=window.innerHeight;const rot=ih>iw;g.rot=rot;el.classList.toggle('rot',rot);const sw=rot?ih:iw,sh=rot?iw:ih;stg.style.width=sw+'px';stg.style.height=sh+'px';const dp=Math.min(window.LOWFX?1:2,window.devicePixelRatio||1);g.dp=dp;g.sw=sw;g.sh=sh;if(g.mode3){const ov=document.getElementById('fo58');ov.width=Math.round(sw*dp);ov.height=Math.round(sh*dp);g.ov=ov;if(g.m3)g.m3.resize(sw,sh)}else{cv.width=Math.round(sw*dp);cv.height=Math.round(sh*dp)}};
  g.cv=cv;fit();g.cx=g.mode3?g.ov.getContext('2d'):cv.getContext('2d');g.fit=fit;window.addEventListener('resize',fit);
  try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').then(()=>setTimeout(fit,300)).catch(()=>{})}catch(e){}
  const loc=e=>g.rot?{x:e.clientY,y:window.innerWidth-e.clientX}:{x:e.clientX,y:e.clientY};
@@ -22626,6 +22626,57 @@ setInterval(() => { try { if (rvPend67 && Date.now() - rvPend67.t < 120e3 && rvC
 { const _c = ceremony; ceremony = function () { const r = _c.apply(this, arguments); try { if (rvOk67()) rvPend67 = { t: Date.now(), c: 'rank' } } catch (e) {} return r } }
 /* satın alma anını kaydet (satın almadan hemen sonra istemeyelim) */
 { const _g = grant33; grant33 = function () { try { const o = rget67(); o.buy = Date.now(); rset67(o) } catch (e) {} return _g.apply(this, arguments) } }
+
+/* ============ v68: ZAYIF TELEFON MODU ============
+   Google Play'de "GPU yanıt vermiyor" kaynaklı donmalar (ANR) zayıf Android telefonlarda
+   görülüyor. Bu dosya zayıf cihazı algılar ve ağır grafik yükünü azaltır:
+   - Cam bulanıklığı (backdrop-filter) ve blur filtreleri kapanır
+   - Canvas'lar daha düşük piksel yoğunluğunda çizilir
+   - 3D çatışma: kenar yumuşatma ve gölgeler kapanır, çözünürlük düşer, 30 FPS sınırı
+   Güçlü telefonlarda hiçbir şey değişmez. */
+(function () {
+  let low = false, forced = null;
+  try { forced = localStorage.getItem('by_lowfx') } catch (e) {}
+  if (forced === '1') low = true;
+  else if (forced !== '0') {
+    try {
+      const ua = navigator.userAgent || '';
+      const android = /Android/i.test(ua);
+      const mem = navigator.deviceMemory || 0, cores = navigator.hardwareConcurrency || 0;
+      if (android && ((mem && mem <= 4) || (cores && cores <= 4))) low = true;
+    } catch (e) {}
+  }
+  window.LOWFX = low;
+  const css = `.lowfx *,.lowfx *::before,.lowfx *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.lowfx .cflag,.lowfx .tpw-bg svg{filter:none!important}
+.lowfx .tpw-bg svg{opacity:.45}`;
+  const apply = () => {
+    if (!window.LOWFX) return;
+    document.documentElement.classList.add('lowfx');
+    if (!document.getElementById('lowfx68')) { const st = document.createElement('style'); st.id = 'lowfx68'; st.textContent = css; (document.head || document.documentElement).appendChild(st); }
+  };
+  apply();
+  window.lowfx68 = function (on) { window.LOWFX = !!on; try { localStorage.setItem('by_lowfx', on ? '1' : '0') } catch (e) {} if (on) apply(); else { document.documentElement.classList.remove('lowfx'); const st = document.getElementById('lowfx68'); if (st) st.remove(); } };
+  /* Otomatik algılama yetmezse: açılıştan sonra kare hızını ölç; Android'de sürekli
+     yavaşsa zayıf moda geç (bir kez karar verilir, cihazda saklanır). */
+  if (!low && forced == null && /Android/i.test(navigator.userAgent || '')) {
+    let n = 0, t0 = 0, slow = 0, runs = 0;
+    const tick = (t) => {
+      if (document.hidden) { t0 = 0; n = 0; return requestAnimationFrame(tick); }
+      if (!t0) { t0 = t; n = 0; return requestAnimationFrame(tick); }
+      n++;
+      if (t - t0 >= 3000) {
+        const fps = n * 1000 / (t - t0); runs++;
+        if (fps < 30) slow++;
+        if (slow >= 2) { window.lowfx68(true); return; }
+        if (runs >= 4) return;
+        t0 = 0;
+      }
+      requestAnimationFrame(tick);
+    };
+    setTimeout(() => requestAnimationFrame(tick), 4000);
+  }
+})();
 
 /* ============ OLAY BAĞLAMA ============ */
 const A={
