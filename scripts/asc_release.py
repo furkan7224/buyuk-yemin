@@ -3,6 +3,7 @@
 Kullanım: asc_release.py prepare|submit|status
 Ortam: APP_STORE_KEY_ID, APP_STORE_ISSUER_ID, APP_STORE_KEY_PATH, VERSION, APP_ID
 """
+import json
 import os, time, sys, time, json, hashlib
 import jwt, requests
 
@@ -542,14 +543,18 @@ def sales():
             log('GUN', day, r.status_code, r.text[:120].replace(chr(10), ' ')); continue
         rows = gzip.decompress(r.content).decode().splitlines()
         h = rows[0].split('\t'); ix = {k: i for i, k in enumerate(h)}
-        inst = iap = 0; rev = 0.0; per = {}; ctry = {}
+        inst = iap = 0; rev = 0.0; per = {}; ctry = {}; app = {}
         for line in rows[1:]:
             c = line.split('\t'); t = c[ix['Product Type Identifier']]; u = int(float(c[ix['Units']] or 0))
             pr = float(c[ix['Developer Proceeds']] or 0) * u
-            if t in ('1', '1F', '1T', 'F1'): inst += u; ctry[c[ix['Country Code']]] = ctry.get(c[ix['Country Code']], 0) + u
+            cur = c[ix['Currency of Proceeds']]
+            an = (c[ix['Parent Identifier']] if 'Parent Identifier' in ix and c[ix['Parent Identifier']].strip() else c[ix['Title']] if 'Title' in ix else '?')
+            a = app.setdefault(an.strip() or '?', {'ind': 0, 'sat': 0, 'gelir': {}})
+            if t in ('1', '1F', '1T', 'F1'): inst += u; a['ind'] += u; ctry[c[ix['Country Code']]] = ctry.get(c[ix['Country Code']], 0) + u
             elif t.startswith('IA') or t in ('FI1',):
-                iap += u; rev += pr; k = c[ix['SKU']]; per[k] = per.get(k, 0) + u
+                iap += u; rev += pr; k = c[ix['SKU']]; per[k] = per.get(k, 0) + u; a['sat'] += u; a['gelir'][cur] = round(a['gelir'].get(cur, 0) + pr, 2)
         log('GUN', day, 'indirme', inst, 'satin_alma', iap, 'gelir', round(rev, 2), c[ix['Currency of Proceeds']] if rows[1:] else '', per, sorted(ctry.items(), key=lambda x: -x[1])[:4])
+        log('UYG', day, json.dumps(app, ensure_ascii=False))
 
 def shots():
     """Sürüm ekran görüntülerini magaza-paketi/ekran'daki yeni setle değiştirir (tr -> tr, diğer diller -> en)."""
