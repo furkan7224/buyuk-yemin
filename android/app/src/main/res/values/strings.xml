@@ -4,4 +4,6 @@
     <string name="title_activity_main">Büyük Yemin</string>
     <string name="package_name">com.gulergamestudios.buyukyemin</string>
     <string name="custom_url_scheme">com.gulergamestudios.buyukyemin</string>
+    <string name="facebook_app_id">1718366242970878</string>
+    <string name="facebook_client_token">460c7cee11740bc7e05dab4a84a6b1fd</string>
 </resources>

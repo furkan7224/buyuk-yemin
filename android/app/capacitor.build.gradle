@@ -14,6 +14,7 @@ dependencies {
     implementation project(':capacitor-firebase-analytics')
     implementation project(':capacitor-firebase-crashlytics')
     implementation project(':revenuecat-purchases-capacitor')
+    implementation project(':capacitor-meta-events')
 
 }
 

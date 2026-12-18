@@ -27,7 +27,7 @@ on:
       surum:
         description: "Sürüm numarası"
         required: true
-        default: "1.1.18"
+        default: "1.1.19"
 jobs:
   asc:
     runs-on: ubuntu-latest
