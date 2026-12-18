@@ -9,6 +9,7 @@ import jwt, requests
 APP_ID = os.environ.get('APP_ID', '6830630846')
 VERSION = os.environ.get('VERSION', '1.1.19')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
+PRIVACY_URL = os.environ.get('PRIVACY_URL', 'https://gulerstudio.dev/gizlilik.html')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
@@ -106,6 +107,18 @@ def prepare():
             attrs['whatsNew'] = WHATS_NEW[loc]
         call('PATCH', f"/v1/appStoreVersionLocalizations/{l['id']}", {'data': {'type': 'appStoreVersionLocalizations', 'id': l['id'], 'attributes': attrs}})
         log('Metinler güncellendi:', loc)
+    # gizlilik politikası adresi (uygulama bilgisi düzeyinde, düzenlenebilir appInfo üzerinden)
+    try:
+        for ai in call('GET', f'/v1/apps/{APP_ID}/appInfos')['data']:
+            if ai['attributes'].get('appStoreState') in ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION'):
+                continue
+            for al in call('GET', f"/v1/appInfos/{ai['id']}/appInfoLocalizations")['data']:
+                call('PATCH', f"/v1/appInfoLocalizations/{al['id']}", {'data': {'type': 'appInfoLocalizations', 'id': al['id'], 'attributes': {'privacyPolicyUrl': PRIVACY_URL}}})
+                log('Gizlilik adresi:', al['attributes'].get('locale'), PRIVACY_URL)
+    except SystemExit as e:
+        log('Gizlilik adresi güncellenemedi (devam):', e)
+    except Exception as e:
+        log('Gizlilik adresi güncellenemedi (devam):', e)
     # satın alma ürünleri (yalnızca metinleri değişince: IAP_SYNC=1)
     iaps = call('GET', f'/v1/apps/{APP_ID}/inAppPurchasesV2?limit=50')['data'] if os.environ.get('IAP_SYNC') == '1' else []
     for p in iaps:
