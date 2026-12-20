@@ -8,7 +8,7 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.19')
+VERSION = os.environ.get('VERSION', '1.1.20')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 PRIVACY_URL = os.environ.get('PRIVACY_URL', 'https://gulerstudio.dev/gizlilik.html')
 BASE = 'https://api.appstoreconnect.apple.com'
