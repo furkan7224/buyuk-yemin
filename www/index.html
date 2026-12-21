@@ -2530,7 +2530,7 @@ function threatInfo(){const N=NAT[S.nation];const W=S.world;
 function pickOp(){
  const t=T(),k=B().k;let pool=OPS.filter(o=>o.k.includes(k)&&t>=o.t[0]&&t<=o.t[1]);if(!pool.length)pool=OPS.filter(o=>t>=o.t[0]&&t<=o.t[1]);if(!pool.length)pool=OPS;
  const fresh=pool.filter(o=>!(S.opSeen||[]).includes(o.id));const fm=fresh.filter(o=>o.m);const o=fm.length&&R()<.45?pick(fm):pick(fresh.length?fresh:pool);S.opSeen=[...(S.opSeen||[]),o.id].slice(-6);
- const ti=threatInfo();S.op={intel:null,code:pick(CODE_A)+' '+pick(CODE_B),id:o.id,en:ti.en,thr:ti.th,city:ti.city,al:ti.al,ph:0,picks:[],ord:o.ph.map(p=>p.slice(1).map((_,i)=>i+1).sort(()=>R()-.5)),notes:[]};S.op.intel=intelOf(S.op);
+ const ti=threatInfo();S.op={intel:null,code:pick(CODE_A)+' '+pick(CODE_B),id:o.id,en:ti.en,thr:ti.th,city:(o.sc==='deniz'?portOf31(ti.city,ti.cn):ti.city),al:ti.al,ph:0,picks:[],ord:o.ph.map(p=>p.slice(1).map((_,i)=>i+1).sort(()=>R()-.5)),notes:[]};S.op.intel=intelOf(S.op);
 }
 function opText(s){const o=S.op;return fill(s,{sehir:o.city[0],dusman:NAT[o.en].n,yon:o.thr[0],birlik:'Senin '+UNITP[T()],muttefik:o.al?NAT[o.al].n:'müttefik kuvvetler'})}
 function opPick(i){
@@ -3602,7 +3602,7 @@ function pickOp(){
  const t=T(),k=B().k;let pool=OPS.filter(o=>o.k.includes(k)&&t>=o.t[0]&&t<=o.t[1]);if(!pool.length)pool=OPS.filter(o=>t>=o.t[0]&&t<=o.t[1]);if(!pool.length)pool=OPS;
  const fresh=pool.filter(o=>!(S.opSeen||[]).includes(o.id));const fm=fresh.filter(o=>o.m);const o=fm.length&&R()<.45?pick(fm):pick(fresh.length?fresh:pool);S.opSeen=[...(S.opSeen||[]),o.id].slice(-8);
  const ti=threatInfo();const ms=mkSteps(o);timSync();
- S.op={intel:null,code:pick(CODE_A)+' '+pick(CODE_B),id:o.id,en:ti.en,thr:ti.th,city:ti.city,al:ti.al,ph:0,picks:[],notes:[],g:ms.g,steps:ms.steps,mod:ms.mod,saat:String(Math.floor(R()*5)).padStart(2,'0')+':'+String(Math.floor(R()*6)*10).padStart(2,'0'),st:0,ords:ms.steps.map(()=>[0,1,2].sort(()=>R()-.5)),hp:100,amm:100,giz:ms.g==='masa'?50:70,mom:50,sivil:0,clk:0,logs:[],hes:0,wia:[],uye:uye(),km:4+Math.floor(R()*14),hard:!!S.nextHard};
+ S.op={intel:null,code:pick(CODE_A)+' '+pick(CODE_B),id:o.id,en:ti.en,thr:ti.th,city:(o.sc==='deniz'?portOf31(ti.city,ti.cn):ti.city),al:ti.al,ph:0,picks:[],notes:[],g:ms.g,steps:ms.steps,mod:ms.mod,saat:String(Math.floor(R()*5)).padStart(2,'0')+':'+String(Math.floor(R()*6)*10).padStart(2,'0'),st:0,ords:ms.steps.map(()=>[0,1,2].sort(()=>R()-.5)),hp:100,amm:100,giz:ms.g==='masa'?50:70,mom:50,sivil:0,clk:0,logs:[],hes:0,wia:[],uye:uye(),km:4+Math.floor(R()*14),hard:!!S.nextHard};
  S.nextHard=false;S.op.intel=intelOf(S.op);if(S.op.hard)S.op.intel.en=Math.round(S.op.intel.en*1.4);if(S.wx)newWeather(ti.city);
 }
 function upgradeOp(){const o=S.op;if(!o||o.steps)return;const def=OPS.find(x=>x.id===o.id);const ms=mkSteps(def);Object.assign(o,{g:ms.g,steps:ms.steps,mod:ms.mod,saat:String(Math.floor(R()*5)).padStart(2,'0')+':'+String(Math.floor(R()*6)*10).padStart(2,'0'),st:0,ords:ms.steps.map(()=>[0,1,2].sort(()=>R()-.5)),hp:100,amm:100,giz:70,mom:50,sivil:0,clk:0,logs:[],hes:0,wia:[],uye:uye(),km:8,picks:[],notes:[]})}
@@ -4656,7 +4656,7 @@ function pickOp(){
  if(o.id==='elcilik'&&ti.cn===S.nation){ti.cn=pick(NK.filter(x=>x!==S.nation));ti.city=pick(NAT[ti.cn].cities);ti.saha=allied(S.nation,ti.cn)?'muttefik':'dusman';ti.th=[NAT[ti.cn].n+' içleri',ti.city[1]+.5,ti.city[2]+.5]}
  S.opSeen=[...(S.opSeen||[]),o.id].slice(-10);
  const ms=mkSteps(o);timSync();
- S.op={intel:null,code:pick(CODE_A)+' '+pick(CODE_B),id:o.id,en:ti.en,thr:ti.th,city:ti.city,cn:ti.cn,saha:ti.saha,al:ti.al,ph:0,picks:[],notes:[],g:ms.g,steps:ms.steps,mod:ms.mod,saat:String(Math.floor(R()*5)).padStart(2,'0')+':'+String(Math.floor(R()*6)*10).padStart(2,'0'),st:0,ords:ms.steps.map(()=>[0,1,2].sort(()=>R()-.5)),hp:100,amm:100,giz:ms.g==='masa'?50:70,mom:50,sivil:0,clk:0,logs:[],hes:0,wia:[],uye:uye(),km:4+Math.floor(R()*14),hard:!!S.nextHard,chain:chain?chain.from:null};
+ S.op={intel:null,code:pick(CODE_A)+' '+pick(CODE_B),id:o.id,en:ti.en,thr:ti.th,city:(o.sc==='deniz'?portOf31(ti.city,ti.cn):ti.city),cn:ti.cn,saha:ti.saha,al:ti.al,ph:0,picks:[],notes:[],g:ms.g,steps:ms.steps,mod:ms.mod,saat:String(Math.floor(R()*5)).padStart(2,'0')+':'+String(Math.floor(R()*6)*10).padStart(2,'0'),st:0,ords:ms.steps.map(()=>[0,1,2].sort(()=>R()-.5)),hp:100,amm:100,giz:ms.g==='masa'?50:70,mom:50,sivil:0,clk:0,logs:[],hes:0,wia:[],uye:uye(),km:4+Math.floor(R()*14),hard:!!S.nextHard,chain:chain?chain.from:null};
  S.nextHard=false;S.op.intel=intelOf(S.op);if(S.op.hard)S.op.intel.en=Math.round(S.op.intel.en*1.4);if(chain){S.op.intel.en=Math.round(S.op.intel.en*.85)}if(S.wx&&ti.cn===S.nation)newWeather(ti.city)}
 const CHAINS={kesif:'hvt',koy:'hvt',hvt:'tunel',tunel:'ihaussu',avci:'hvt',ihasurusu:'ihaussu',kacak:'liman',liman:'hvt',radar:'havaalani',kontrol:'avci',devriye:'tunel'};
 function chainAfter(def,res){const nx=CHAINS[def.id];if(!nx||res<2||R()>.6)return null;const o=S.op;const next=OPS.find(x=>x.id===nx);if(!next)return null;
@@ -6005,9 +6005,18 @@ const PTN31={
  garnizon:['İç bölge garnizonu','Sakin ve düzenli kışla hayatı',['Yorgunluk günde −3','Ruh hali günde +0,2']]};
 function postType31(i,nat){if(!S)return'garnizon';nat=nat||S.nation;i=i??S.post;const C=NAT[nat].cities;const c=C[i];if(!c)return'garnizon';if(c[3])return'karargah';if(i<=2)return'metropol';
  const th=NAT[nat].thr||[];const d=th.length?Math.min(...th.map(t=>hav([c[2],c[1]],[t[2],t[1]]))):9999;return d<=260?'sinir':'garnizon'}
+/* 1.1.21: kıyı şehirleri (indeks; kurgu adlarda da aynı) — deniz harekâtı/tayini iç şehirden olmasın */
+const COAST31={TR:[1,2,3,6],ABD:[1,3,5,6,8],RUS:[1,2,3,8],CIN:[1,2],ALM:[1,7],IGB:[3,5,6,7,8,9],FRA:[2,4,5,8,9],JPN:[0,1,2,4,5,6,7,8],PAK:[1,6],ISR:[0,1,4,5],ITA:[2,4,6,7,8,9],SUR:[4,5],UZB:[],AZE:[0,2,5]};
+function isCoast31(k,i){return(COAST31[k]||[]).includes(i)}
+function nearPort31(k,c){const P=(COAST31[k]||[]).map(j=>[j,NAT[k].cities[j]]).filter(x=>x[1]);if(!P.length||!c)return null;return P.sort((a,b)=>hav([a[1][2],a[1][1]],[c[2],c[1]])-hav([b[1][2],b[1][1]],[c[2],c[1]]))[0]}
+function portOf31(city,k){try{if(!city)return city;k=(k&&NAT[k])?k:(Object.keys(NAT).find(n=>NAT[n].cities.some(c=>c[0]===city[0]))||S.nation);const i=NAT[k].cities.findIndex(c=>c[0]===city[0]);if(i>=0&&isCoast31(k,i))return city;
+ let p=nearPort31(k,city);if(!p&&S&&S.nation!==k)p=nearPort31(S.nation,city);return p?p[1]:city}catch(e){return city}}
 function postCity31(){return S&&S.post!=null?NAT[S.nation].cities[S.post]:null}
-function postInit31(first){if(S.post!=null&&NAT[S.nation].cities[S.post])return;const C=NAT[S.nation].cities;const idx=C.map((_,i)=>i);
+function postInit31(first){const nv=(()=>{try{return B().nv}catch(e){return false}})();
+ if(S.post!=null&&NAT[S.nation].cities[S.post]){const C0=NAT[S.nation].cities;if(nv&&!C0[S.post][3]&&!isCoast31(S.nation,S.post)){const p=nearPort31(S.nation,C0[S.post]);if(p)S.post=p[0]}return}
+ const C=NAT[S.nation].cities;const idx=C.map((_,i)=>i);
  let pool=idx.filter(i=>!C[i][3]);const sn=pool.filter(i=>postType31(i)==='sinir');if(S.rank>=14)pool=idx.filter(i=>C[i][3]);else if(sn.length&&R()<.4)pool=sn;
+ if(nv&&S.rank<14){const cp=pool.filter(i=>isCoast31(S.nation,i));const ca=idx.filter(i=>!C[i][3]&&isCoast31(S.nation,i));pool=cp.length?cp:ca.length?ca:pool}
  S.post=pick(pool.length?pool:idx);S.postSince=S.day;S.postCd=S.day+10;
  if(first)log('İlk görev yerin: '+C[S.post][0]+'.')}
 function tayinChance31(i){const t=postType31(i);let p=.4+(S.trust-50)/120+T()*.07;p+=({sinir:.3,garnizon:.1,metropol:-.1,karargah:-.2+(S.rank>=11?.25:0)})[t];return clamp(p,.1,.95)}
@@ -6031,6 +6040,7 @@ function tayinReq31(i){if(!useAP())return;const C=NAT[S.nation].cities;
 function tayinPromo31(tierUp){const C=NAT[S.nation].cities;if(S.rank>=18){if(!C[S.post]||!C[S.post][3]){const ci=C.findIndex(c=>c[3]);if(ci>=0){S.post=ci;S.postSince=S.day;log('Görev yeri: '+C[ci][0]+' (Genelkurmay).')}}return}
  if(!tierUp&&R()>.55)return;const idx=C.map((_,i)=>i).filter(i=>i!==S.post);let pool=idx;
  if(S.rank>=14&&R()<.5)pool=idx.filter(i=>C[i][3]);else if(R()<.45){const sn=idx.filter(i=>postType31(i)==='sinir');if(sn.length)pool=sn}
+ if((()=>{try{return B().nv}catch(e){return false}})()&&!(S.rank>=14&&pool.every(i=>C[i][3]))){const cp=pool.filter(i=>isCoast31(S.nation,i));const ca=idx.filter(i=>isCoast31(S.nation,i));pool=cp.length?cp:ca.length?ca:pool}
  const to=pick(pool.length?pool:idx);const t=postType31(to);
  pushModal({k:'Tayin dönemi',ti:'Yeni görev yerin: '+C[to][0],art:postMap31(to),body:`<p>Terfinle birlikte Personel Başkanlığı seni <b>${esc(C[to][0])}</b>’e (${esc(PTN31[t][0].toLocaleLowerCase('tr'))}) tayin etti.</p><div class="fx">${PTN31[t][2].map(x=>`<span>${esc(x)}</span>`).join('')}</div>`,
   ch:[{t:'Emri kabul et',fn:()=>setTimeout(()=>postMove31(to,'Emri tereddütsüz kabul ettin. Komutanlar bunu not etti.'),0)},
