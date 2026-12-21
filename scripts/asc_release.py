@@ -634,4 +634,21 @@ def yorumlar():
     status()
 
 
-{'prepare': prepare, 'yorumlar': yorumlar, 'shots': shots, 'kategori': kategori, 'sales': sales, 'submit': submit, 'status': status, 'iapinfo': iapinfo, 'withdraw': withdraw, 'resubmit': resubmit, 'release': release, 'ship': ship, 'swap': swap, 'iapnew': iapnew, 'fiyatplan': fiyatplan}[MODE]()
+def yanitla():
+    """scripts/yanitlar.json'daki başlıklara göre, henüz cevaplanmamış yorumlara geliştirici cevabı yazar."""
+    Y = json.load(open(os.path.join(os.path.dirname(__file__), 'yanitlar.json'), encoding='utf-8'))
+    r = call('GET', f'/v1/apps/{APP_ID}/customerReviews?sort=-createdDate&limit=50&exists[publishedResponse]=false')['data']
+    done = set()
+    for x in r:
+        t = (x['attributes'].get('title') or '').strip()
+        if t in Y and t not in done:
+            try:
+                q = call('POST', '/v1/customerReviewResponses', {'data': {'type': 'customerReviewResponses', 'attributes': {'responseBody': Y[t]},
+                         'relationships': {'review': {'data': {'type': 'customerReviews', 'id': x['id']}}}}})
+            except SystemExit:
+                q = None
+            log('CEVAP', t, 'TAMAM' if q is not None else 'HATA'); done.add(t)
+    log('Eşleşmeyen başlıklar:', [t for t in Y if t not in done])
+
+
+{'prepare': prepare, 'yorumlar': yorumlar, 'shots': shots, 'kategori': kategori, 'sales': sales, 'submit': submit, 'status': status, 'iapinfo': iapinfo, 'withdraw': withdraw, 'resubmit': resubmit, 'release': release, 'ship': ship, 'swap': swap, 'iapnew': iapnew, 'fiyatplan': fiyatplan, 'yanitla': yanitla}[MODE]()
