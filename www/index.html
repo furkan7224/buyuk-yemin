@@ -21277,7 +21277,7 @@ function tacStart57(){
  const foe=TAC57.FOE[kind].filter(f=>!(f[3]>tier)).map(([t,x,y])=>{const d=TAC57.E[t];return {t,own:0,d,x,y,a:Math.PI,hp:Math.round(d.hp*hk),mx:Math.round(d.hp*hk),cd:1+Math.random()*1.5,ox:x,oy:y,ph:Math.random()*6}});
  const imgs={};const need=new Set(['tm_'+kind,...own.map(u=>u.d.img),...foe.map(u=>u.d.img)]);
  G57={kind,tier,night,own,foe,fx:[],pr:[],imgs,t:0,lim:110,sup:{n:sup[0],c:sup[1]},supMode:0,strikes:[],salvoCd:0,ret:0,done:0,last:0,marks:[],hint:1};
- need.forEach(n=>{const im=new Image();im.decoding='async';im.src='img/g/'+n+'.webp';imgs[n]=im});
+ need.forEach(n=>{const im=new Image();im.decoding='async';im.onerror=()=>{im.onerror=null;im.src='img/g/fp_rifle.webp'};im.src='img/g/'+n+'.webp';imgs[n]=im});
  tacUI57();requestAnimationFrame(tacLoop57);
 }
 function tacFlag57(){let f='';try{f=`<svg viewBox="0 0 30 20" preserveAspectRatio="none">${flagInner(S.nation)}</svg>`}catch(e){}let nm='',bn='';try{nm=NAT[S.nation].n}catch(e){}try{bn=String(B().n||'').split('·')[0].trim()}catch(e){}if(!S){try{f=`<svg viewBox="0 0 30 20" preserveAspectRatio="none">${flagInner('TR')}</svg>`}catch(e){}nm='Türkiye';bn=(F58&&F58.story&&F58.story.ti)||''}return `<div class="tf57">${f}<div><b>${esc(nm)}</b><i>${esc(bn)}</i></div></div>`}
@@ -21514,6 +21514,9 @@ const FPS58={
     mg:{n:'Makineli',img:'fp_mg',rate:.075,dmg:30,mag:80,res:240,rel:3,spr:.012,kick:.009,veh:.1},
     rpg:{n:'Roketatar',img:'fp_rpg',rate:1.1,dmg:260,mag:1,res:4,rel:2.2,spr:.002,kick:.05,veh:1,aoe:.07},
     mini:{n:'Minigun',img:'fp_minigun',rate:.05,dmg:28,mag:999,res:0,rel:0,spr:.014,kick:.006,veh:.22,heat:1},
+    carb:{n:'Karabina',img:'fp_carbine',rate:.095,dmg:30,mag:30,res:150,rel:1.4,spr:.007,kick:.011,veh:.05},
+    dmr:{n:'Nişancı Tüfeği',img:'fp_dmr',rate:.3,dmg:62,mag:20,res:100,rel:2,spr:.003,kick:.02,veh:.07},
+    snp:{n:'Keskin Nişancı',img:'fp_sniper',rate:1.05,dmg:150,mag:5,res:30,rel:2.6,spr:.0008,kick:.045,veh:.1},
     rkt:{n:'Roket',img:'fp_minigun',rate:.9,dmg:240,mag:1,res:6,rel:1.4,spr:.004,kick:.03,veh:1,aoe:.08}},
  E:{rifle:{img:'fe_rifle',hp:100,h:.30,dmg:5,aim:[1.5,2.5],kind:'inf'},
     kneel:{img:'fe_kneel',hp:100,h:.22,dmg:5,aim:[1.3,2.3],kind:'inf'},
@@ -21562,10 +21565,12 @@ const SND58=(function(){let ctx=null,nb=null,on=true;try{if(localStorage.getItem
 function fpsStart58(cfg){
  if(cfg){if(F58)return}else if(!fpsAvail58())return;const kind=cfg&&cfg.kind||fpsKind58();let tier=0;try{tier=cfg?(cfg.tier||1):(typeof tacTier57==='function'?tacTier57():0)}catch(e){}
  const o=S&&S.op;const arena=cfg&&cfg.arena||fpsArena58(kind);const air=/^hava_/.test(arena);
- const wl=cfg&&cfg.wl||(air?['mini','rkt']:(tier>=2?['rifle','mg','rpg']:['rifle','rpg']));
+ /* 1.1.22: çatışmada cephanelikte kuşanılan ana silah kullanılır */
+ const prim=(()=>{try{const id=equipped().p.id;return({tufek:'rifle',karabina:'carb',dmr:'dmr',sniper:'snp',mg:'mg'})[id]||'rifle'}catch(e){return 'rifle'}})();
+ const wl=cfg&&cfg.wl||(air?['mini','rkt']:[prim].concat(tier>=2?[prim==='mg'?'rifle':'mg']:[],['rpg']));
  const ammo={};wl.forEach(k=>{const w=FPS58.W[k];ammo[k]={m:w.mag,r:w.res+(k==='rpg'||k==='rkt'?tier:0)}});
  const imgs={};const need=new Set();FPS58.ST[kind].forEach(s=>{need.add(s[0]);if(s[1]!=='heli')need.add(s[1]);s[2].forEach(e=>need.add(FPS58.E[e].img));if(s[3])need.add(FPS58.E[s[3]].img)});wl.forEach(k=>need.add(FPS58.W[k].img));
- need.forEach(n=>{const im=new Image();im.decoding='async';const kis=typeof window.kisOn69==='function'&&window.kisOn69()&&n==='fp_rifle';im.src='img/g/'+n+(kis?'_kis':'')+'.webp';imgs[n]=im});
+ need.forEach(n=>{const im=new Image();im.decoding='async';im.onerror=()=>{im.onerror=null;im.src='img/g/fp_rifle.webp'};const kis=typeof window.kisOn69==='function'&&window.kisOn69()&&n==='fp_rifle';im.src='img/g/'+n+(kis?'_kis':'')+'.webp';imgs[n]=im});
  F58={kind,arena,tier,air,wl,w:wl[0],ammo,imgs,stage:0,en:[],queue:[],fx:[],t:0,st:0,hp:100,cam:.35,camT:.35,aimY:.12,ads:0,expose:0,firing:0,cd:0,relT:0,heat:0,hurt:0,shots:0,hits:0,heads:0,kills:0,total:0,lastHit:-9,phase:'fight',trans:0,shake:0,bob:0,drift:0,done:0,maxCon:2+Math.floor(tier/2),tk:0,allyLost:0,story:cfg||null,nst:cfg&&cfg.q?cfg.q.length:3,auto:(()=>{try{return localStorage.getItem('by_fps_auto')!=='0'}catch(e){return true}})()};
  SND58.init();try{const fs=fpsFlagSvg58();if(fs){const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(fs);F58.flagImg=im;F58.flagSvg=fs}}catch(e){}
  const go2d=()=>{fpsUI58();fpsStage58(0);requestAnimationFrame(fpsLoop58)};

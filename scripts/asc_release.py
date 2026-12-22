@@ -8,7 +8,7 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.21')
+VERSION = os.environ.get('VERSION', '1.1.22')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 PRIVACY_URL = os.environ.get('PRIVACY_URL', 'https://gulerstudio.dev/gizlilik.html')
 BASE = 'https://api.appstoreconnect.apple.com'
@@ -18,12 +18,14 @@ WHATS_NEW = {
     'tr': ("Yılbaşı kampanyası başladı!\n"
            "• Premium ve Hikâye Paketi 1 Ocak'a kadar herkese %20 indirimli.\n"
            "• Yeni Kış Harekâtı Paketi: kış zırh seti, Kış Kurdu tüfeği, 200.000 ₺ ve Terfi Emri. Sadece kampanya süresince.\n"
-           "• Deniz harekâtları artık her zaman kıyı şehirlerindeki limanlardan başlıyor; Deniz Kuvvetleri personeli kıyı şehirlerine tayin ediliyor.\n"
+           "• Çatışmalarda artık cephanelikte kuşandığın silahı kullanıyorsun: karabina, nişancı tüfeği, keskin nişancı tüfeği ve makineli tüfek kendi görüntüsü ve gücüyle.\n"
+           "• Deniz harekâtları artık her zaman kıyı şehirlerindeki limanlardan başlıyor.\n"
            "• Hata düzeltmeleri ve iyileştirmeler."),
     'en-US': ("The New Year campaign is live!\n"
               "• Premium and the Story Pack are 20% off for everyone until January 1.\n"
               "• New Winter Ops Pack: winter armor set, Winter Wolf rifle, 200,000 ₺ and a Promotion Order. Only during the campaign.\n"
-              "• Naval operations now always start from coastal ports; Navy personnel are posted to coastal cities.\n"
+              "• In firefights you now use the weapon equipped in the armory: carbine, marksman rifle, sniper rifle and machine gun each with their own look and power.\n"
+              "• Naval operations now always start from coastal ports.\n"
               "• Bug fixes and improvements."),
 }
 IAP_TEXT = {
