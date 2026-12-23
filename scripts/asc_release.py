@@ -8,26 +8,26 @@ import os, time, sys, time, json, hashlib
 import jwt, requests
 
 APP_ID = os.environ.get('APP_ID', '6830630846')
-VERSION = os.environ.get('VERSION', '1.1.22')
+VERSION = os.environ.get('VERSION', '1.1.23')
 MARKETING_URL = os.environ.get('MARKETING_URL', 'https://furkan7224.github.io')
 PRIVACY_URL = os.environ.get('PRIVACY_URL', 'https://gulerstudio.dev/gizlilik.html')
 BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Yılbaşı kampanyası başladı!\n"
-           "• Premium ve Hikâye Paketi 1 Ocak'a kadar herkese %20 indirimli.\n"
-           "• Yeni Kış Harekâtı Paketi: kış zırh seti, Kış Kurdu tüfeği, 200.000 ₺ ve Terfi Emri. Sadece kampanya süresince.\n"
-           "• Çatışmalarda artık cephanelikte kuşandığın silahı kullanıyorsun: karabina, nişancı tüfeği, keskin nişancı tüfeği ve makineli tüfek kendi görüntüsü ve gücüyle.\n"
-           "• Deniz harekâtları artık her zaman kıyı şehirlerindeki limanlardan başlıyor.\n"
+    'tr': ("Yeni adımız: Büyük Yemin: Asker Simülatörü!\n"
+           "• Yeni uygulama simgesi: erden generale uzanan kariyerin.\n"
+           "• Hikâye modlarındaki çatışmaların sonucu artık hikâyeye yansıyor: kazandığında da kaybettiğinde de ne olduğunu görüyorsun.\n"
+           "• Yılbaşı kampanyası sürüyor: Premium ve Hikâye Paketi 1 Ocak'a kadar %20 indirimli.\n"
            "• Hata düzeltmeleri ve iyileştirmeler."),
-    'en-US': ("The New Year campaign is live!\n"
-              "• Premium and the Story Pack are 20% off for everyone until January 1.\n"
-              "• New Winter Ops Pack: winter armor set, Winter Wolf rifle, 200,000 ₺ and a Promotion Order. Only during the campaign.\n"
-              "• In firefights you now use the weapon equipped in the armory: carbine, marksman rifle, sniper rifle and machine gun each with their own look and power.\n"
-              "• Naval operations now always start from coastal ports.\n"
+    'en-US': ("Our new name: Grand Oath: Soldier Simulator!\n"
+              "• New app icon: your career from private to general.\n"
+              "• Battles in story mode now change the story: win or lose, you see what happens next.\n"
+              "• The New Year campaign continues: Premium and the Story Pack are 20% off until January 1.\n"
               "• Bug fixes and improvements."),
 }
+# Mağaza adı (uygulama bilgisi düzeyinde; yeni sürümle birlikte incelemeye girer)
+APP_NAMES = {'tr': 'Büyük Yemin: Asker Simülatörü', 'en-US': 'Grand Oath: Soldier Simulator'}
 IAP_TEXT = {
     'altin_kucuk': {'ref': '50.000 TL Oyun Parasi',
                     'tr': ('50.000 ₺ Oyun Parası', 'Kariyerinde harcamak için 50.000 ₺ oyun parası'),
@@ -115,11 +115,15 @@ def prepare():
     # gizlilik politikası adresi (uygulama bilgisi düzeyinde, düzenlenebilir appInfo üzerinden)
     try:
         for ai in call('GET', f'/v1/apps/{APP_ID}/appInfos')['data']:
-            if ai['attributes'].get('appStoreState') in ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION'):
+            if ai['attributes'].get('appStoreState') in ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION') or ai['attributes'].get('state') in ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION', 'ACCEPTED', 'REPLACED_WITH_NEW_INFO'):
                 continue
             for al in call('GET', f"/v1/appInfos/{ai['id']}/appInfoLocalizations")['data']:
-                call('PATCH', f"/v1/appInfoLocalizations/{al['id']}", {'data': {'type': 'appInfoLocalizations', 'id': al['id'], 'attributes': {'privacyPolicyUrl': PRIVACY_URL}}})
-                log('Gizlilik adresi:', al['attributes'].get('locale'), PRIVACY_URL)
+                at = {'privacyPolicyUrl': PRIVACY_URL}
+                lc = al['attributes'].get('locale')
+                if lc in APP_NAMES and al['attributes'].get('name') != APP_NAMES[lc]:
+                    at['name'] = APP_NAMES[lc]
+                call('PATCH', f"/v1/appInfoLocalizations/{al['id']}", {'data': {'type': 'appInfoLocalizations', 'id': al['id'], 'attributes': at}})
+                log('Uygulama bilgisi:', lc, at.get('name', al['attributes'].get('name')), PRIVACY_URL)
     except SystemExit as e:
         log('Gizlilik adresi güncellenemedi (devam):', e)
     except Exception as e:

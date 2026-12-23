@@ -28,7 +28,7 @@ Four people around the table:
 
 Everyone is looking at you.`,
  ch:['Authorise Tuna: strike the drone base.','Put the army on alert, but don\'t open fire.','Call Vaskar\'s President Kessel on the emergency line.']},
-r2:{ti:'The Video',b:(st,fl)=>`${fl.strike1?'At 05:40 our missiles hit the drone base. Vaskar state television shows the burning hangars and screams about "a cowardly attack".\n\n':fl.called?'Kessel picks up on the first ring. His voice is tired. "We didn\'t send it," he says. "I swear." Then the line drops.\n\n':''}07:00. Deniz plays a video. Soldiers in Vaskar uniforms watch Greenvale burn, laughing and raising their glasses. It has already been viewed forty million times.
+r2:{ti:'The Video',b:(st,fl)=>`${fl.strike1?'At 05:40 the drone base is in flames. Vaskar state television shows the burning hangars and screams about "a cowardly attack".\n\n':fl.called?'Kessel picks up on the first ring. His voice is tired. "We didn\'t send it," he says. "I swear." Then the line drops.\n\n':''}07:00. Deniz plays a video. Soldiers in Vaskar uniforms watch Greenvale burn, laughing and raising their glasses. It has already been viewed forty million times.
 
 — The people are in the streets, sir. They're gathering outside parliament. They want revenge.
 

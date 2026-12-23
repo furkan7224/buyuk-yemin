@@ -28,7 +28,7 @@ Le *général Tuna Kara*, chef d'état-major, le poing sur la table :
 
 Tout le monde te regarde.`,
  ch:['Donne ton feu vert à Tuna : qu\'il frappe la base de drones.','Mets l\'armée en alerte, sans ouvrir le feu.','Appelle le président vaskarien Kessel sur la ligne d\'urgence.']},
-r2:{ti:'La vidéo',b:(st,fl)=>`${fl.strike1?'À 5 h 40, nos missiles frappent la base de drones. La télévision d\'État de Vaskar montre les hangars en feu et hurle à « l\'attaque lâche ».\n\n':fl.called?'Kessel décroche à la première sonnerie. Sa voix est fatiguée. « Ce n\'est pas nous », dit-il. « Je le jure. » Puis la ligne coupe.\n\n':''}7 h. Deniz lance une vidéo. Des soldats en uniforme vaskarien regardent brûler Valvert, rient et lèvent leur verre. Elle a déjà été vue quarante millions de fois.
+r2:{ti:'La vidéo',b:(st,fl)=>`${fl.strike1?'À 5 h 40, la base de drones est en flammes. La télévision d\'État de Vaskar montre les hangars en feu et hurle à « l\'attaque lâche ».\n\n':fl.called?'Kessel décroche à la première sonnerie. Sa voix est fatiguée. « Ce n\'est pas nous », dit-il. « Je le jure. » Puis la ligne coupe.\n\n':''}7 h. Deniz lance une vidéo. Des soldats en uniforme vaskarien regardent brûler Valvert, rient et lèvent leur verre. Elle a déjà été vue quarante millions de fois.
 
 — La population est dans la rue, monsieur. Elle se rassemble devant le parlement. Elle veut vengeance.
 

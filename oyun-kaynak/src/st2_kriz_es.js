@@ -28,7 +28,7 @@ El *general Tuna Kara*, jefe del Estado Mayor, con el puño sobre la mesa:
 
 Todos te miran.`,
  ch:['Autoriza a Tuna: que ataque la base de drones.','Pon al ejército en alerta, pero sin abrir fuego.','Llama por la línea de emergencia al presidente de Vaskar, Kessel.']},
-r2:{ti:'El vídeo',b:(st,fl)=>`${fl.strike1?'A las 05:40 nuestros misiles alcanzan la base de drones. La televisión estatal de Vaskar muestra los hangares en llamas y grita "ataque cobarde".\n\n':fl.called?'Kessel contesta al primer tono. Su voz suena cansada. "No lo enviamos nosotros", dice. "Lo juro." Luego se corta la línea.\n\n':''}Las 07:00. Deniz pone un vídeo. Soldados con uniforme vaskariano miran arder Valleverde, ríen y alzan sus copas. Ya tiene cuarenta millones de visualizaciones.
+r2:{ti:'El vídeo',b:(st,fl)=>`${fl.strike1?'A las 05:40 la base de drones está en llamas. La televisión estatal de Vaskar muestra los hangares en llamas y grita "ataque cobarde".\n\n':fl.called?'Kessel contesta al primer tono. Su voz suena cansada. "No lo enviamos nosotros", dice. "Lo juro." Luego se corta la línea.\n\n':''}Las 07:00. Deniz pone un vídeo. Soldados con uniforme vaskariano miran arder Valleverde, ríen y alzan sus copas. Ya tiene cuarenta millones de visualizaciones.
 
 — La gente está en la calle, señor. Se concentran frente al parlamento. Quieren venganza.
 

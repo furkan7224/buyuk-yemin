@@ -45,7 +45,7 @@ Herkes sana bakıyor.`,
  ch:[{t:'Tuna\'ya yetki ver: drone üssünü vursun.',set:{strike1:1},fx:{hazirlik:12,halk:10,diplomasi:-18},go:'r2'},
      {t:'Orduyu alarma geçir ama ateş açma.',set:{alert:1},fx:{hazirlik:10},go:'r2'},
      {t:'Vaskar Cumhurbaşkanı Kessel\'i acil hattan ara.',set:{called:1},fx:{diplomasi:12,halk:-4},go:'r2'}]},
-r2:{c:0,art:'video',ti:'Video',b:(st,fl)=>`${fl.strike1?'Saat 05.40\'ta füzelerimiz drone üssünü vuruyor. Vaskar devlet televizyonu yanan hangarları gösteriyor ve "alçakça bir saldırı" diye bağırıyor.\n\n':fl.called?'Kessel telefonu ilk çalışta açıyor. Sesi yorgun. "Biz göndermedik" diyor. "Yemin ederim." Sonra hat kesiliyor.\n\n':''}Sabah 07.00. Deniz bir video açıyor. Vaskar üniformalı askerler, Yeşilova'nın yanışını izleyip gülüyor ve kadeh kaldırıyor. Video şimdiden kırk milyon kez izlendi.
+r2:{c:0,art:'video',ti:'Video',b:(st,fl)=>`${fl.strike1?'Saat 05.40\'ta drone üssü alevler içinde. Vaskar devlet televizyonu yanan hangarları gösteriyor ve "alçakça bir saldırı" diye bağırıyor.\n\n':fl.called?'Kessel telefonu ilk çalışta açıyor. Sesi yorgun. "Biz göndermedik" diyor. "Yemin ederim." Sonra hat kesiliyor.\n\n':''}Sabah 07.00. Deniz bir video açıyor. Vaskar üniformalı askerler, Yeşilova'nın yanışını izleyip gülüyor ve kadeh kaldırıyor. Video şimdiden kırk milyon kez izlendi.
 
 — Halk sokakta, efendim. Meclis önünde toplanıyorlar. İntikam istiyorlar.
 

@@ -28,7 +28,7 @@ Vier Personen am Tisch:
 
 Alle sehen dich an.`,
  ch:['Gib Tuna grünes Licht: Er soll die Drohnenbasis angreifen.','Versetz die Armee in Alarmbereitschaft, aber kein Feuer.','Ruf Vaskars Präsidenten Kessel über die Notleitung an.']},
-r2:{ti:'Das Video',b:(st,fl)=>`${fl.strike1?'Um 05:40 Uhr treffen unsere Raketen die Drohnenbasis. Vaskars Staatsfernsehen zeigt die brennenden Hangars und schreit von einem „feigen Angriff".\n\n':fl.called?'Kessel nimmt beim ersten Klingeln ab. Seine Stimme klingt müde. „Wir haben sie nicht geschickt", sagt er. „Ich schwöre es." Dann bricht die Leitung ab.\n\n':''}07:00 Uhr. Deniz spielt ein Video ab. Soldaten in vaskarischen Uniformen sehen Grüntal brennen, lachen und erheben ihre Gläser. Es wurde schon vierzig Millionen Mal angesehen.
+r2:{ti:'Das Video',b:(st,fl)=>`${fl.strike1?'Um 05:40 Uhr steht die Drohnenbasis in Flammen. Vaskars Staatsfernsehen zeigt die brennenden Hangars und schreit von einem „feigen Angriff".\n\n':fl.called?'Kessel nimmt beim ersten Klingeln ab. Seine Stimme klingt müde. „Wir haben sie nicht geschickt", sagt er. „Ich schwöre es." Dann bricht die Leitung ab.\n\n':''}07:00 Uhr. Deniz spielt ein Video ab. Soldaten in vaskarischen Uniformen sehen Grüntal brennen, lachen und erheben ihre Gläser. Es wurde schon vierzig Millionen Mal angesehen.
 
 — Die Menschen sind auf der Straße, Herr Präsident. Sie versammeln sich vor dem Parlament. Sie wollen Rache.
 
