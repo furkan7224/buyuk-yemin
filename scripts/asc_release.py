@@ -15,15 +15,15 @@ BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Yeni adımız: Büyük Yemin: Asker Simülatörü!\n"
-           "• Yeni uygulama simgesi: erden generale uzanan kariyerin.\n"
-           "• Hikâye modlarındaki çatışmaların sonucu artık hikâyeye yansıyor: kazandığında da kaybettiğinde de ne olduğunu görüyorsun.\n"
-           "• Yılbaşı kampanyası sürüyor: Premium ve Hikâye Paketi 1 Ocak'a kadar %20 indirimli.\n"
+    'tr': ("Yeni: Çevrimiçi Sıralama!\n"
+           "• Dünyanın ve ülkenin en iyi askerleri arasında yerini gör.\n"
+           "• Oynayarak kazandığın her terfi seni sıralamada yukarı taşır.\n"
+           "• Karargâhtaki altın kupaya dokun, adını yaz ve yarışa katıl.\n"
            "• Hata düzeltmeleri ve iyileştirmeler."),
-    'en-US': ("Our new name: Grand Oath: Soldier Simulator!\n"
-              "• New app icon: your career from private to general.\n"
-              "• Battles in story mode now change the story: win or lose, you see what happens next.\n"
-              "• The New Year campaign continues: Premium and the Story Pack are 20% off until January 1.\n"
+    'en-US': ("New: Online Leaderboard!\n"
+              "• See where you stand among the best soldiers in the world and in your country.\n"
+              "• Every promotion you earn by playing moves you up the ranks.\n"
+              "• Tap the gold trophy at headquarters, pick a name and join the race.\n"
               "• Bug fixes and improvements."),
 }
 # Mağaza adı (uygulama bilgisi düzeyinde; yeni sürümle birlikte incelemeye girer)
