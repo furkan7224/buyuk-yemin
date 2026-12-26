@@ -75,7 +75,7 @@ function fpsArena58(kind){let a=null;try{a=FPS58.OPA[S.op&&S.op.id]}catch(e){}
  if(S&&S.op&&S.op.id==='havaalani'&&k==='hava')a='hava_us';
  return a||(kind==='hava'?'hava_us':kind==='deniz'?'sahil':'sehir')}
 function fpsFlagSvg58(){let f='';try{f=flagInner(S&&S.nation||'TR')}catch(e){try{f=flagInner('TR')}catch(_){}}return f?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" preserveAspectRatio="none">${f}</svg>`:''}
-function fpsGL58(){try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
+function fpsGL58(){try{if(window.__gl58!=null)return window.__gl58;const c=document.createElement('canvas');const x=window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl'));try{const l=x&&x.getExtension('WEBGL_lose_context');if(l)l.loseContext()}catch(e){}c.width=c.height=0;return window.__gl58=!!x}catch(e){return false}}
 function fpsLoad3D58(ok,bad){if(window.FPS3D)return ok();const sc=document.createElement('script');sc.src='fps3d.js';sc.onload=()=>window.FPS3D?ok():bad();sc.onerror=bad;document.head.appendChild(sc)}
 function fpsFallback58(){const g=F58;if(!g)return;const el=document.getElementById('fps58');if(el)el.remove();g.mode3=0;g.m3=null;g.loading=0;fpsUI58();fpsStage58(0)}
 function fpsStage58(i){const g=F58;const s=FPS58.ST[g.kind][i];g.stage=i;g.en=[];g.queue=s[2].slice();
