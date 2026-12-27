@@ -15,17 +15,18 @@ BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Yeni: Çevrimiçi Sıralama!\n"
-           "• Dünyanın ve ülkenin en iyi askerleri arasında yerini gör.\n"
-           "• Oynayarak kazandığın her terfi seni sıralamada yukarı taşır.\n"
-           "• Karargâhtaki altın kupaya dokun, adını yaz ve yarışa katıl.\n"
+    'tr': ("Sıralama ve performans güncellemesi\n"
+           "• Mareşal ve Büyükamiral puanları artık 18.999'da durmuyor: kazandığın her zafer ve yükseldiğin her makam puanını artırmaya devam eder.\n"
+           "• Eşit puanda o puana ilk ulaşan önde kalır.\n"
+           "• Arka plandayken ve reklam açıkken daha az pil ve işlemci kullanımı.\n"
            "• Hata düzeltmeleri ve iyileştirmeler."),
-    'en-US': ("New: Online Leaderboard!\n"
-              "• See where you stand among the best soldiers in the world and in your country.\n"
-              "• Every promotion you earn by playing moves you up the ranks.\n"
-              "• Tap the gold trophy at headquarters, pick a name and join the race.\n"
+    'en-US': ("Leaderboard and performance update\n"
+              "• Marshal and Grand Admiral scores no longer stop at 18,999: every victory and every office you rise to keeps adding points.\n"
+              "• On equal scores, whoever reached it first stays ahead.\n"
+              "• Lower battery and CPU use in the background and while ads are shown.\n"
               "• Bug fixes and improvements."),
 }
+
 # Mağaza adı (uygulama bilgisi düzeyinde; yeni sürümle birlikte incelemeye girer)
 APP_NAMES = {'tr': 'Büyük Yemin: Asker Simülatörü', 'en-US': 'Grand Oath: Soldier Simulator'}
 IAP_TEXT = {

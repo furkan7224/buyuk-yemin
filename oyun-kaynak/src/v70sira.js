@@ -83,7 +83,7 @@ function srScore70() {
   const lb = srLb70(); if (!lb) return null;
   const r = Math.max(0, Math.min(18, lb.r | 0));
   let p = 0;
-  if (r >= 18) { const P = S.pol || {}; p = Math.min(999, (S.wins || 0) * 25 + (P.i || 0) * 150 + Math.min(300, P.d || 0)) }
+  if (r >= 18) { const P = S.pol || {}; p = Math.max(0, Math.floor((S.wins || 0) * 25 + (P.i || 0) * 150 + Math.min(300, P.d || 0))) } // en üst rütbede sınır yok
   else if (r === S.rank) { const need = RANKS[r].xp || 1; p = Math.min(999, Math.max(0, Math.floor((S.xp || 0) / need * 1000))) }
   let rs = 'land'; try { rs = (B().rs || 'land') } catch (e) {}
   if (!/^[a-z]{2,8}$/.test(rs)) rs = 'land';
