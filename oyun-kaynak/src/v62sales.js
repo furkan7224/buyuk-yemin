@@ -122,7 +122,7 @@ function showOffer62(k, ctx) {
     body: `<p>Terfi Emri ile hemen bir üst rütbeye geçersin ve kalıcı olarak her gün +1 eylem hakkı kazanırsın. Her rütbede bir kez kullanılır.</p>
     <p class="small muted po37-p"><b>${pr('terfi')}</b></p>`,
     ch: [{t: `Terfi al · ${price33('terfi')}`, fn: () => go62(k, 'terfi')}, no]});
-  if (k === 'story') return pushModal({k: 'Hikâye Paketi', ti: '4 hikâye, 18 elle oynanan çatışma', art: cr,
+  if (k === 'story') return pushModal({k: 'Hikâye Paketi', ti: '6 hikâye, 23 elle oynanan çatışma', art: cr,
     body: `<p>Köstebek, Kriz Masası, Esir ve Efsane Birlik: her kararın bambaşka bir sona götürdüğü sinematik hikâyeler. Çatışmalara 3D savaşla kendin giriyorsun.</p>
     <p class="small muted po37-p"><span>Tek seferlik ödeme</span> · <b>${pr('story')}</b></p>`,
     ch: [{t: `Paketi aç · ${price33('story')}`, fn: () => go62(k, 'story')}, {t: 'Hikâyelere göz at', fn: () => { an33('promo_ok', 'story_look'); UI.scr = 'tales'; render() }}, no]});

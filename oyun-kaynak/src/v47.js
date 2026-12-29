@@ -50,7 +50,7 @@ function acemiCard47(compact) {
 
 /* ---------- 2) KARŞILAŞTIRMA TABLOSU ---------- */
 function cmp47() {
-  const R = [['Tecrübe', '1×', '2×'], ['Günlük eylem hakkı', 'Standart', '+2'], ['Reklamlar', 'Var', 'Yok'], ['Hikâye modu', 'Kilitli', '4 hikâyenin tamamı'],
+  const R = [['Tecrübe', '1×', '2×'], ['Günlük eylem hakkı', 'Standart', '+2'], ['Reklamlar', 'Var', 'Yok'], ['Hikâye modu', 'Kilitli', '6 hikâyenin tamamı'],
     ['Başlangıç rütbesi', 'Er', 'İstediğin rütbe'], ['Kariyer yuvası', '1', '3'], ['Aylık oyun parası', '—', money(CASH36.monthly)]];
   return `<div class="card cmp47"><div class="cmp47-r cmp47-hd"><span></span><span>Ücretsiz</span><span>${crown33(14)} Premium</span></div>${R.map(r => `<div class="cmp47-r"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span></div>`).join('')}<p class="cmp47-n">Tek seferlik ödeme · abonelik yok · ömür boyu senin</p></div>`;
 }

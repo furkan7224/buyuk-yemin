@@ -10,7 +10,7 @@ function premTop36(){if(!S||isPrem33())return '';
  return `<button class="card ptop36" data-a="store33" data-v="p"><div class="tpk-shine"></div>
  <div class="pt36-h"><span class="pt36-cr">${crown33(20)}</span><span class="pt36-tag">PREMIUM</span><span class="pt36-once">Tek seferlik ödeme</span></div>
  <b class="stencil pt36-t">Rütbeleri bekleme.</b><span class="pt36-s">İstediğin rütbeden başla, ${nx?'sıradaki terfine':'zirveye'} 2 kat hızlı ulaş.</span>
- <span class="pt36-l"><span><i>✓</i>2 kat tecrübe</span><span><i>✓</i>Her gün +2 eylem</span><span><i>✓</i>Reklamsız oyun</span><span><i>✓</i>4 hikâyenin tamamı</span></span>
+ <span class="pt36-l"><span><i>✓</i>2 kat tecrübe</span><span><i>✓</i>Her gün +2 eylem</span><span><i>✓</i>Reklamsız oyun</span><span><i>✓</i>6 hikâyenin tamamı</span></span>
  <span class="pt36-cta"><span>Premium'a geç</span><b>${esc(price33('premium'))}</b><em>›</em></span></button>`}
 {const _hq=vHQ;vHQ=function(){return premTop36()+_hq.apply(this,arguments)}}
 

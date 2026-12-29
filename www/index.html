@@ -12482,7 +12482,7 @@ function premTop36(){if(!S||isPrem33())return '';
  return `<button class="card ptop36" data-a="store33" data-v="p"><div class="tpk-shine"></div>
  <div class="pt36-h"><span class="pt36-cr">${crown33(20)}</span><span class="pt36-tag">PREMIUM</span><span class="pt36-once">Tek seferlik ödeme</span></div>
  <b class="stencil pt36-t">Rütbeleri bekleme.</b><span class="pt36-s">İstediğin rütbeden başla, ${nx?'sıradaki terfine':'zirveye'} 2 kat hızlı ulaş.</span>
- <span class="pt36-l"><span><i>✓</i>2 kat tecrübe</span><span><i>✓</i>Her gün +2 eylem</span><span><i>✓</i>Reklamsız oyun</span><span><i>✓</i>4 hikâyenin tamamı</span></span>
+ <span class="pt36-l"><span><i>✓</i>2 kat tecrübe</span><span><i>✓</i>Her gün +2 eylem</span><span><i>✓</i>Reklamsız oyun</span><span><i>✓</i>6 hikâyenin tamamı</span></span>
  <span class="pt36-cta"><span>Premium'a geç</span><b>${esc(price33('premium'))}</b><em>›</em></span></button>`}
 {const _hq=vHQ;vHQ=function(){return premTop36()+_hq.apply(this,arguments)}}
 
@@ -19450,7 +19450,7 @@ function acemiCard47(compact) {
 
 /* ---------- 2) KARŞILAŞTIRMA TABLOSU ---------- */
 function cmp47() {
-  const R = [['Tecrübe', '1×', '2×'], ['Günlük eylem hakkı', 'Standart', '+2'], ['Reklamlar', 'Var', 'Yok'], ['Hikâye modu', 'Kilitli', '4 hikâyenin tamamı'],
+  const R = [['Tecrübe', '1×', '2×'], ['Günlük eylem hakkı', 'Standart', '+2'], ['Reklamlar', 'Var', 'Yok'], ['Hikâye modu', 'Kilitli', '6 hikâyenin tamamı'],
     ['Başlangıç rütbesi', 'Er', 'İstediğin rütbe'], ['Kariyer yuvası', '1', '3'], ['Aylık oyun parası', '—', money(CASH36.monthly)]];
   return `<div class="card cmp47"><div class="cmp47-r cmp47-hd"><span></span><span>Ücretsiz</span><span>${crown33(14)} Premium</span></div>${R.map(r => `<div class="cmp47-r"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span></div>`).join('')}<p class="cmp47-n">Tek seferlik ödeme · abonelik yok · ömür boyu senin</p></div>`;
 }
@@ -22279,7 +22279,7 @@ function showOffer62(k, ctx) {
     body: `<p>Terfi Emri ile hemen bir üst rütbeye geçersin ve kalıcı olarak her gün +1 eylem hakkı kazanırsın. Her rütbede bir kez kullanılır.</p>
     <p class="small muted po37-p"><b>${pr('terfi')}</b></p>`,
     ch: [{t: `Terfi al · ${price33('terfi')}`, fn: () => go62(k, 'terfi')}, no]});
-  if (k === 'story') return pushModal({k: 'Hikâye Paketi', ti: '4 hikâye, 18 elle oynanan çatışma', art: cr,
+  if (k === 'story') return pushModal({k: 'Hikâye Paketi', ti: '6 hikâye, 23 elle oynanan çatışma', art: cr,
     body: `<p>Köstebek, Kriz Masası, Esir ve Efsane Birlik: her kararın bambaşka bir sona götürdüğü sinematik hikâyeler. Çatışmalara 3D savaşla kendin giriyorsun.</p>
     <p class="small muted po37-p"><span>Tek seferlik ödeme</span> · <b>${pr('story')}</b></p>`,
     ch: [{t: `Paketi aç · ${price33('story')}`, fn: () => go62(k, 'story')}, {t: 'Hikâyelere göz at', fn: () => { an33('promo_ok', 'story_look'); UI.scr = 'tales'; render() }}, no]});
@@ -23517,6 +23517,1187 @@ var A70 = {
 .s70-rules{margin-top:14px;text-align:center}
 .s70-acts{margin-top:6px}
 `; document.head.appendChild(st) })();
+/* =====================================================================
+   HİKÂYE · SINIR ÖTESİ (v71 · 1.1.27)
+   Sen: Binbaşı, Bora Komando Taburu komutanı · Yüzbaşı Kaan Demirel
+   Kıdemli Başçavuş Mehmet Arslan ("Hoca") · Teğmen Elif Tunç (İHA) · Er Yusuf (Sarıkayalı)
+   Örgüt: Gölge Cephesi · sahadaki lideri "Akrep" · esir: yol mühendisi Cem Kaya
+   Gerçek bir örgüt, ülke ya da olay anlatılmaz; yerler kurgusaldır.
+   ===================================================================== */
+(function(){
+const S={
+/* ---------------- 1. BÖLÜM · SARIKAYA ---------------- */
+a1:{c:0,art:'attack',ti:'Sarıkaya',b:`Saat 01.40. Telsizin cızırtısıyla uyanıyorsun.
+
+— Komutanım, Sarıkaya'ya roket düşüyor!
+
+Lojmanın penceresinden gökyüzündeki izleri görüyorsun. Sınırın öte yanındaki Karadağ'dan kalkıp kasabanın üstüne iniyorlar. Biri ilkokulun çatısına düşüyor.
+
+Sabaha karşı tablo netleşiyor: iki sivil hayatını kaybetti. Okulun bekçisi Rıza amca ve gece nöbetindeki fırıncı. On bir yaralı. Roketler sınırın ötesindeki Zerdeli vadisinden atılmış. Saldırıyı *Gölge Cephesi* üstlendi.
+
+Sen Bora Komando Taburu'nun komutanısın. Telsizde Tugay Komutanı Tuğgeneral Selçuk Er:
+
+— Kırk sekiz saat içinde sınır ötesi harekât onayı çıkacak. Planı sen hazırlayacaksın. Ama önce bu gece ne yapacağına karar ver.`,
+ ch:[{t:"Topçuya karşılık ateşi emri ver. Rampaları hemen sustur.",set:{retal:1},fx:{moral:8,sivil:-6,istihbarat:-4},go:'a2'},
+     {t:"Teğmen Elif'in İHA'sını kaldır. Atış noktalarını izle.",set:{drone:1},fx:{istihbarat:12},go:'a2'},
+     {t:"Kasabaya in. Yaralılarla ve ailelerle konuş.",set:{town:1},fx:{sivil:10,moral:4},go:'a2'}]},
+a2:{c:0,art:'brief',ti:'Harita masası',b:(st,fl)=>`${fl.retal?'Topçu yarım saat boyunca vadiyi dövdü. Rampalar sustu, ama sabah gelen keşif raporu soğuk: rampalar boş tarlalara kurulmuştu ve atanlar çoktan kaçmıştı.\n\n':fl.drone?'Elif\'in İHA\'sı bütün gece vadiyi izledi. Sabah ekranda üç pikap ve dağın yamacında bir mağara ağzı vardı. Örgütün "Kartal Yuvası" dediği yer.\n\n':'Okulun bahçesinde Rıza amcanın oğluyla konuştun. "Komutanım," dedi, "biz bu kasabadan gitmeyeceğiz. Siz de bizi bırakmayın." Bütün kasaba seni izliyor.\n\n'}Öğlen, harekât çadırında harita masasının başındasınız.
+
+*Yüzbaşı Kaan Demirel*, yardımcın, parmağını Karadağ'ın sırtına koyuyor:
+
+— Bu gece helikopterle sırta inelim, şafakta Zerdeli'ye yürüyelim. Hızlı ve sert.
+
+*Kıdemli Başçavuş Mehmet Arslan*, herkesin "Hoca" dediği yirmi iki yıllık keskin nişancı, başını sallıyor:
+
+— Helikopter sesi vadide yankılanır komutanım. Yaya geçelim, dere yatağından. Yavaş ama sessiz.
+
+*Teğmen Elif Tunç*, İHA operatörü, ekranı çeviriyor:
+
+— Örgütün sahadaki lideri, kod adı Akrep, büyük ihtimalle Kartal Yuvası'nda. Yerini kesinleştirmem için bir gün daha lazım.
+
+Köşede Sarıkayalı er Yusuf sessizce çay dağıtıyor. Ailesi o kasabada.`,
+ ch:[{t:"Kaan'ın planı: bu gece helikopterle sırta inin.",set:{heli:1},fx:{moral:6,istihbarat:-4},go:'a3'},
+     {t:"Hoca'nın planı: yaya, dere yatağından sızın.",set:{foot:1},fx:{istihbarat:4,moral:-4},go:'a3'},
+     {t:"Elif'e bir gün daha ver.",set:{wait:1,foot:1},fx:{istihbarat:12,sivil:-8},go:'a3'}]},
+a3:{c:0,art:'outpost',ti:'Son gece',b:(st,fl)=>`${fl.wait?'Bekleme gecesinde kasabaya iki roket daha düştü. Kimse ölmedi, ama sabah meydanda kalabalık toplandı: "Ordu ne bekliyor?" Elif ise sabah elinde kesin koordinatlarla geldi.\n\n':''}Harekâttan önceki son gece. Karakolun nöbet kulesinde sınırın ötesine bakıyorsun. Karadağ simsiyah.
+
+Arkandan biri öksürüyor. Er Yusuf.
+
+— Komutanım, beni de götürün. Zerdeli'yi bilirim. Dayım oradan koyun getirirdi; çocukken yaz aylarını o köyde geçirdim. Dillerini konuşurum, keçi yollarını bilirim.
+
+Yirmi yaşında. Askerliğinin dördüncü ayında. Gözleri kararlı.
+
+Kaan yanına geliyor, alçak sesle:
+
+— Komutanım, o bir acemi. Ama haklı: o köyü bizden iyi bilen yok.`,
+ ch:[{t:"Yusuf'u tima al. Yolları biliyor.",set:{yusuf:1},fx:{istihbarat:6,moral:4},go:'b1'},
+     {t:"Hayır. Acemi bir eri sınır ötesine götürmem.",set:{noYusuf:1},fx:{moral:-2},go:'b1'}]},
+
+/* ---------------- 2. BÖLÜM · ZERDELİ ---------------- */
+b1:{c:1,art:(st,fl)=>fl.heli?'heli':'ridge',ti:'Sınırın ötesi',b:(st,fl)=>`${fl.heli?'Helikopterler sırtın yüz metre altından süzülüyor. Kapı açılıyor, halatlar düşüyor. Doksan saniyede herkes yerde. İniş bölgesi sessiz.\n\nYarım saat sonra Elif telsizden fısıldıyor: "Vadide hareket var. Helikopter sesini duymuş olabilirler."':'Dere yatağında altı saat. Buz gibi su dizlerinize kadar. Kimse konuşmuyor, sadece nefesler ve suyun sesi. Şafaktan önce sırta çıkıyorsunuz. Kimse sizi görmedi.'}
+
+Gün ağarırken sis vadiden yükseliyor. Hoca birden elini kaldırıyor. Herkes yere yapışıyor.
+
+Yirmi metre ötede bir çoban çocuk. On iki yaşında ya var ya yok. Keçilerinin arasında durmuş, size bakıyor. Elinde ucuz bir cep telefonu var.
+
+Kimse kıpırdamıyor. Çocuk da.`,
+ ch:[{t:"Çocuğu bırak. Telefonunu al, ona ekmek ver.",set:{boyFree:1},fx:{sivil:10,istihbarat:-4},go:'b2'},
+     {t:"Çocuğu operasyon bitene kadar yanınızda tut.",set:{boyHeld:1},fx:{istihbarat:4,sivil:-6,moral:-2},go:'b2'},
+     {t:"Yusuf onunla kendi şivesinde konuşsun.",req:(st,fl)=>!!fl.yusuf,why:"Yusuf timde olmalı",set:{boyTalk:1},fx:{istihbarat:10,sivil:6},go:'b2'}]},
+b2:{c:1,art:'valley',ti:'Zerdeli',b:(st,fl)=>`${fl.boyTalk?'Çocuğun adı Mirza. Yusuf\'la on dakika konuştu, önce ürkek, sonra hızlı hızlı. Sonra parmağıyla köyün üst mahallesini gösterdi: "Silahlı adamlar Hacı Nuri\'nin ambarında. Köylüler onlardan korkuyor."':fl.boyHeld?'Çocuk bütün gün tek kelime etmedi. Akşamüstü annesinin adını sayıklamaya başladı. Hoca ona kendi kumanyasını verdi ve bir daha kimseye bakmadı.':'Çocuk keçileriyle tepenin ardında kayboldu. Bir saat sonra köyden bir pikap tozu dumana katarak dağa doğru çıktı.'}
+
+Zerdeli kırk evlik bir köy. Taş duvarlar, düz damlar, ortada bir çeşme. Elif'in İHA'sı köyün üst tarafındaki büyük bir ambarı gösteriyor. Önünde iki silahlı nöbetçi var, kapının önünde de bir kamyon.
+
+— Termal görüntüde içeride sandıklar var, diyor Elif. Roketler orada olabilir. Ama komutanım, köyde kadınlar ve çocuklar da var.
+
+Kaan şarjörünü kontrol ediyor. Hoca dürbününü indiriyor.
+
+— Köyün muhtarı Hacı Nuri, diyor Elif. Ambar onun. Örgütle mi, yoksa onların elinde mi, bilmiyoruz.`,
+ ch:[{t:"Gece ambara sessiz baskın yap.",set:{raid:1},okset:{raid:1,map:1},noset:{raid:1,raidFail:1},go:'b3'},
+     {t:"Hacı Nuri'yle gizlice görüş.",p:(st,fl)=>fl.boyTalk?.78:fl.town?.55:.45,okset:{nuri:1,map:1},okfx:{sivil:12,istihbarat:8},noset:{nuriFail:1},nofx:{sivil:-6,moral:-6},ok:'b3',no:'b3'},
+     {t:"Ambarı havadan vurdur.",set:{air:1},fx:{istihbarat:-6,sivil:-14,moral:4},go:'b3'}]},
+b3:{c:1,art:(st,fl)=>fl.air?'attack':'fire',ti:'Ambar',b:(st,fl)=>`${fl.raid&&!fl.raidFail?'Ambarın kapısı kırıldığında içeride dört roket rampası, mühimmat sandıkları ve duvara asılı bir harita vardı. Haritada kırmızı bir işaret ve yanında el yazısıyla iki kelime: *Kartal Yuvası.* Köyde tek bir sivil yara almadı.':fl.raidFail?'Çatışma uzadı. Ambarın arka kapısından bir kamyon karanlığa kaçtı. İçeride yalnızca boş sandıklar ve yırtılmış bir harita kaldı. Parçalardan biri Kartal Yuvası\'na çıkan keçi yolunu gösteriyor.':fl.nuri?'Hacı Nuri seni ahırın arkasında karşıladı. Elleri titriyordu. "Oğlumu zorla götürdüler," dedi. "Yirmi yaşında. Ambar artık onların. Her gece yarısı kamyon gelip roketleri dağa taşıyor." Sonra katlanmış bir kâğıt uzattı: Kartal Yuvası\'na giden keçi yolunun elle çizilmiş haritası.':fl.nuriFail?'Hacı Nuri kapıyı açmadı. Bir saat sonra köyün bir ucundan ıslık sesleri yükseldi. Bir uyarıydı bu. Ambar boşaltıldı, nöbetçiler kamyonla dağa kaçtı.':'Bomba ambarı yerle bir etti. İkincil patlamalar yarım saat sürdü, cephane gerçekten oradaydı. Ama ateş yandaki iki eve sıçradı. Sabah köylüler enkazdan yaşlı bir kadını çıkardılar. Yaralıydı, ama yaşıyordu. Köyün kadınları size bakmıyor bile.'}
+
+Gece yarısı Elif dinlediği telsiz konuşmalarından birini sana getiriyor. Yüzü bembeyaz:
+
+— Komutanım, üç hafta önce sınırda kaçırılan yol mühendisi Cem Kaya'yı hatırlıyor musunuz? Yaşıyor. Kartal Yuvası'nda tutuyorlar. Akrep de orada.
+
+Kaan haritaya eğiliyor:
+
+— Dört saatlik tırmanış. Bu gece ya da hiç.`,
+ ch:[{t:"Bütün tim keçi yolundan tırmansın.",req:(st,fl)=>!!fl.map,why:"Yolun haritası gerekli",set:{goat:1},fx:{istihbarat:8},go:'c1'},
+     {t:"Ana patikadan hızlı ilerleyin.",set:{fast:1},fx:{moral:4,istihbarat:-6},go:'c1'},
+     {t:"Hoca karşı sırta keskin nişancı olarak çıksın, siz alttan yaklaşın.",set:{sniper:1},fx:{moral:2,istihbarat:4},go:'c1'}]},
+
+/* ---------------- 3. BÖLÜM · KARTAL YUVASI ---------------- */
+c1:{c:2,art:'cave',ti:'Kartal Yuvası',b:(st,fl)=>`${fl.fast?'Ana patikanın ortasında Kaan birden duruyor. Ayağının yirmi santim önünde yarı gömülü bir tel. Sabaha kadar üç mayın daha buluyorsunuz. Tırmanış iki saat uzuyor, herkes tükenmiş.':fl.goat?'Keçi yolu dar ve dik ama boş. Hacı Nuri\'nin çizimi ya da ambardaki harita taş taş doğru çıkıyor. Gece üçte mağaranın tam üstündesiniz.':'Hoca karşı sırta yerleşiyor. Telsizden sakin sesi geliyor: "Girişte iki nöbetçi, birinin elinde telsiz var. İkisi de benim."'}
+
+Mağaranın ağzında bir jeneratör uğulduyor. Elif'in termal kamerası içeride on beş kadar kişi sayıyor. Ve bir yan odada, duvara zincirlenmiş biri. Kıpırdamıyor ama sıcak. *Cem Kaya.*
+
+Telsizde örgütün frekansından bir ses. Sakin, alaycı:
+
+— Askerler dağda üşümesin. Yukarı gelsinler, çay hazır.
+
+Elif başını kaldırıyor:
+
+— Akrep bu. Bizi bekliyorlar mı, yoksa blöf mü, bilmiyorum.
+
+Kaan:
+
+— Girersek esiri kurtarabiliriz ama içerisi labirent komutanım.
+
+Tuğgeneral Selçuk telsizde:
+
+— Hava unsuru hazır. Tek bir bomba girişi kapatır. Ama esir de içeride kalır. Karar senin.`,
+ ch:[{t:"İçeri girin. Önce esir.",set:{inside:1},okset:{rescued:1},noset:{rescueFail:1},go:'c2'},
+     {t:"Girişi bombalat. Kaçanları dışarıda karşıla.",set:{bomb:1},fx:{moral:4,sivil:-4,istihbarat:-6},go:'c2'},
+     {t:"Hoca nöbetçileri sessizce indirsin, içeri sızın.",req:(st,fl)=>!!fl.sniper,why:"Hoca karşı sırtta olmalı",p:(st,fl)=>fl.boyTalk?.78:.68,okset:{rescued:1,quiet:1},okfx:{moral:10,istihbarat:6},noset:{rescueFail:1},nofx:{moral:-10},ok:'c2',no:'c2'}]},
+c2:{c:2,art:(st,fl)=>fl.bomb?'attack':'tunnel',ti:'Tüneller',b:(st,fl)=>`${fl.rescued?'Cem Kaya\'yı yan odada buluyorsunuz. Zayıflamış, sakalları uzamış, bilekleri yara içinde, ama yaşıyor. Ağzından çıkan ilk kelime: "Annem. Annem biliyor mu yaşadığımı?"':fl.rescueFail?'Yan oda boş. Zincirler duvarda asılı, yerdeki battaniye hâlâ sıcak. Esiri başka bir tünelden götürmüşler. Duvarda tebeşirle yazılmış bir isim var: *Cem.* Altında bir tarih.':'Bomba girişi çökertiyor. Toz dağıldığında termal kamerada içeride hiçbir hareket yok. Cem Kaya\'nın annesine bunun nasıl anlatılacağını düşünmek istemiyorsun.'}
+
+${fl.yusuf&&!fl.bomb?'Çıkışta bir kurşun Yusuf\'un omzuna saplanıyor. Kaan onu sırtına alıyor. Yusuf dişlerini sıkıyor: "İyiyim komutanım, iyiyim."\n\n':''}Elif'in sesi telsizde:
+
+— Komutanım, arka tünelden bir grup çıktı! Üç kişi, dağın öbür yüzüne iniyorlar. Biri telsizle konuşuyor. Ses analizi: Akrep.
+
+Kaan'ın yüzü terden parlıyor. Timde yorgunluk var, yaralı var${fl.rescued?', kurtarılmış bir esir var':''}. Helikopter iniş bölgesi bir saat geride.`,
+ ch:[{t:"Akrep'in peşine düş.",set:{chase:1},fx:{moral:-4,istihbarat:6},go:'d1'},
+     {t:"Önce yaralıları ve esiri iniş bölgesine götür.",set:{evac:1},fx:{moral:8},go:'d1'}]},
+
+/* ---------------- 4. BÖLÜM · AKREP ---------------- */
+d1:{c:3,art:'drone',ti:'Çoban kulübesi',b:(st,fl)=>`${fl.chase?'Arka tünelin izini sürüyorsunuz. Şafak sökerken Elif\'in İHA\'sı onu buluyor.':'Yaralıları iniş bölgesine taşırken Elif\'in İHA\'sı onu buluyor.'}
+
+Dağın öbür yüzünde, bir dere kıyısında taş bir çoban kulübesi. Akrep ve iki koruması içeride. Kulübenin önünde bir kadın çamaşır asıyor. İki küçük çocuk kapının önünde oynuyor.
+
+— Kimin ailesi olduğu belli değil, diyor Elif. Çobanın ailesi olabilir. Akrep onları kalkan olarak kullanıyor olabilir.
+
+Tuğgeneral Selçuk:
+
+— Hava unsuru on dakika uzakta. Bu adam iki yılda kırk roket attı. Sarıkaya'yı unutma. Ama karar senin.
+
+${fl.nuri?'Telsizde Hacı Nuri\'nin sesi, Elif\'in verdiği yedek telsizden: "Komutan, o kulübe Halil çobanın. Kadın gelini, çocuklar torunları. Akrep onları rehin tutuyor."':''}`,
+ ch:[{t:"Kulübeyi kuşat, teslim olması için çağrı yap.",p:(st,fl)=>Math.min(.85,.45+(fl.nuri?.15:0)+(fl.boyTalk?.1:0)+(fl.yusuf?.05:0)),okset:{caught:1,called:1},okfx:{sivil:10,moral:6},noset:{caught:1,kaanHurt:1},nofx:{moral:-10},ok:'d2',no:'d2'},
+     {t:"Hava saldırısı emri ver.",set:{strike:1},fx:{moral:4,sivil:-24},go:'d2'},
+     {t:"Kadın ve çocuklar uzaklaşana kadar bekle.",p:.55,okset:{caught:1,waited:1},okfx:{sivil:12},noset:{escaped:1},nofx:{moral:-8},ok:'d2',no:'d2'}]},
+d2:{c:3,art:(st,fl)=>fl.strike?'attack':fl.escaped?'ridge':'dawn',ti:'Akrep',b:(st,fl)=>`${fl.strike?'Bomba kulübeyi yerle bir ediyor. Akrep ölüyor. Kadın ve iki çocuk da. Akşam haberlerinde örgütün kanalları çocukların fotoğraflarını yayınlıyor. Saldırıyı "katliam" diye duyuruyorlar. Sarıkaya\'da kimse sevinmiyor.':fl.escaped?'Akşam karanlığında kulübeden dört kişinin çıktığını görüyorsunuz. Ama kadın ve çocuklar ortada. Hoca nişan alıyor, sonra yavaşça parmağını tetikten çekiyor. Ateş edemiyorsunuz. Akrep dere boyunca karanlığa karışıyor.':fl.kaanHurt?'Çağrıya kurşunla cevap veriyorlar. Çatışma on dakika sürüyor. Korumalardan biri öldürülüyor, Akrep yaralı ele geçiriliyor. Kadın ve çocuklar kurtuluyor. Ama Kaan bacağından vuruldu. Kan kaybediyor.':fl.waited?'Öğleden sonra kadın çocukları alıp dereye iniyor. Gelmeyecekler. Hoca kapıdaki korumayı tek atışla indiriyor, tim içeri dalıyor. Akrep silahına uzanamadan yerde. Ellerinde kelepçe, yüzü aylardır afişlerde gördüğünden yaşlı.':'Hoca çağrıyı yöre dilinde yapıyor. Yarım saat hiçbir şey olmuyor. Sonra kapı açılıyor. Önce kadın ve çocuklar çıkıyor. Ardından korumalar, silahlarını yere atarak. En son Akrep, elleri başının üstünde. Yüzü aylardır afişlerde gördüğünden yaşlı.'}
+
+Elif telsizde:
+
+— Komutanım, vadiden yukarı en az otuz kişi çıkıyor. Kartal Yuvası'ndan kaçanlar ve köylerden toplananlar. Helikopterler yirmi dakika uzakta.`,
+ ch:[{t:"Devam et",go:'e1'}]},
+
+/* ---------------- 5. BÖLÜM · DÖNÜŞ ---------------- */
+e1:{c:4,art:'ridge',ti:'Dönüş',b:(st,fl)=>`İniş bölgesi sırtın düzlüğünde. Çevrede kayalar, aşağıda vadi. Militanların sesi yükseliyor, ilk kurşunlar kayalara çarpıyor.
+
+${fl.caught?'Akrep kelepçeli halde bir kayanın dibinde oturuyor ve gülümsüyor: "Beni buradan sağ çıkaramazsınız binbaşı."\n\n':''}${fl.rescued?'Cem Kaya battaniyeye sarılmış, titriyor ama gözlerini senden ayırmıyor.\n\n':''}${fl.kaanHurt?'Kaan\'ın bacağına turnike bağlı. Yüzü kireç gibi.\n\n':''}${fl.yusuf?'Yusuf yaralı omzuyla tüfeğini kayaya dayamış.\n\n':''}Hoca yanına sokuluyor:
+
+— Komutanım, yirmi dakika. Ya burayı tutarız, ya da başka bir yol buluruz.`,
+ ch:[{t:"İniş bölgesini savun. Herkes birlikte dönecek.",okset:{held:1},noset:{lost:1},go:(st,fl)=>sinirEnd71(st,fl)},
+     {t:"Köye in, Hacı Nuri'nin evinde helikopteri bekleyin.",req:(st,fl)=>!!fl.nuri,why:"Hacı Nuri'yle görüşmüş olmalısın",set:{village:1,held:1},fx:{sivil:8},go:(st,fl)=>sinirEnd71(st,fl)},
+     {t:"Yaralıları helikoptere bindir, sen timle artçı kal.",p:(st,fl)=>Math.min(.85,.55+(fl.sniper?.15:0)+(st.moral>=60?.1:0)),okset:{held:1,rear:1},okfx:{moral:10},noset:{lost:1,rear:1},nofx:{moral:-10},ok:(st,fl)=>sinirEnd71(st,fl),no:(st,fl)=>sinirEnd71(st,fl)}]},
+
+/* ---------------- SONLAR ---------------- */
+end_zafer:{c:4,art:'flag',end:{k:'zafer',ti:'Kartal Yuvası',tone:'good',medal:'Sınır Ötesi Üstün Cesaret Madalyası'},b:(st,fl)=>`Helikopterler sırtın üstünden alçalırken son militan grubu vadiye geri çekiliyor. Herkes biniyor. Herkes. ${fl.village?'Hacı Nuri kapının önünde elini kalbine koyup sizi uğurluyor.':''}
+
+Sarıkaya'ya indiğinizde kasaba meydanda. Cem Kaya'nın annesi kalabalığı yarıp oğluna sarılıyor ve uzun süre bırakmıyor.
+
+Akrep bir hafta sonra mahkemede. Örgütün sınırdaki ağını o anlatıyor: depolar, yollar, isimler. Gölge Cephesi'nin Karadağ'daki varlığı üç ay içinde çöküyor.
+
+${fl.yusuf?'Yusuf\'un omzu iyileşiyor. Taburcu olduğu gün sana bir fotoğraf getiriyor: Mirza ve keçileri. "Köyden gönderdiler komutanım."\n\n':''}Okulun yeni çatısı bahar gelmeden bitiyor. Açılışta çocuklar bir pankart açıyor: *Bizi bırakmadığınız için teşekkürler.*
+
+*Sınırın ötesine gittin. Ve herkesi geri getirdin.*`},
+end_yarim:{c:4,art:'dawn',end:{k:'yarim',ti:'Yarım Zafer',tone:'mid'},b:(st,fl)=>`Helikopterler sizi sırttan alıyor. Akrep kelepçeli, başı önünde.
+
+Sarıkaya'da sizi alkışlarla karşılıyorlar. Akrep'in yakalanması akşam haberlerinin ilk sırasında.
+
+Ama bir ev var ki ışıkları yanmıyor. Cem Kaya'nın annesi kapıyı açmıyor.
+
+${fl.bomb?'Üç gün sonra Kartal Yuvası\'nın enkazında arama ekibi Cem\'i buluyor.':'Bir ay sonra Akrep ifadesinde Cem\'i başka bir gruba "sattıklarını" söylüyor. İzini süren ekipler hâlâ dağda.'}
+
+Bir akşam o kapıyı sen çalıyorsun. Kadın uzun süre sana bakıyor, sonra tek bir şey söylüyor:
+
+— Siz elinizden geleni yaptınız. Biliyorum. Ama ben oğlumu istiyorum.
+
+*Hedefi vurdun. Ama birini geride bıraktın ve bunu hiç unutmayacaksın.*`},
+end_sehit:{c:4,art:'outpost',end:{k:'sehit',ti:'Şehit',tone:'mid'},b:(st,fl)=>`Helikopterler sırtın üstüne alçaldığında çatışma son anına gelmişti. ${fl.yusuf?'Yusuf, yaralı omzuna rağmen sonuna kadar kayanın arkasından ateş etti. Son helikoptere biner binmez gözlerini kapattı ve bir daha açmadı.':'Hoca, herkes binene kadar kayanın arkasından ateş etti. Son helikoptere en son o bindi. Göğsünde bir kurşun vardı. Sarıkaya\'ya varmadan gözlerini kapattı.'}
+
+${fl.caught?'Akrep yakalandı. ':''}${fl.rescued?'Cem Kaya annesine kavuştu. ':''}Gazeteler harekâtı "başarılı" diye yazdı.
+
+Cenaze töreni Sarıkaya'da yapılıyor. Bütün kasaba orada. Bayrağa sarılı tabutu sen de omzunda taşıyorsun.
+
+${fl.yusuf?'Yusuf\'un annesi seni bir kenara çekiyor: "O sizinle gitmek istedi komutanım. Hep sizden bahsederdi." Sana Yusuf\'un askerlik fotoğrafını veriyor.':'Hoca\'nın yirmi iki yıllık dürbününü masanda saklıyorsun. Her sabah ona bakıyorsun.'}
+
+*Görevi tamamladın. Ama bedelini bir isimle ödedin.*`},
+end_kacti:{c:4,art:'ridge',end:{k:'kacti',ti:'Akrep Kaçtı',tone:'mid'},b:(st,fl)=>`Helikopterler sizi alıyor. Herkes sağ. ${fl.rescued?'Cem Kaya da sizinle.':''}
+
+Ama Akrep yok.
+
+Bir hafta sonra örgütün kanalında bir video yayınlanıyor. Akrep, arkasında Karadağ, kameraya gülümsüyor: "Askerler dağımıza geldi ve eli boş döndü."
+
+Ama aynı videonun yorumlarında başka bir şey var. Zerdeli'den biri yazmış: "Asker kadını ve çocukları kurtarmak için ateş etmedi. Sen onların arkasına saklandın."
+
+O yorum bir gecede binlerce kez paylaşılıyor. Vadide örgüte verilen destek eriyor. ${fl.nuri?'Hacı Nuri\'nin oğlu bir ay sonra örgütten kaçıp karakola teslim oluyor.':''}
+
+*Akrep'i yakalayamadın. Ama bir vadinin gözünde onu yendin.*`},
+end_bedel:{c:4,art:'attack',end:{k:'bedel',ti:'Ağır Bedel',tone:'bad'},b:(st,fl)=>`Helikopterler sizi alıyor. Akrep öldü. Resmî açıklama kısa: "Sınır ötesinde etkisiz hale getirildi."
+
+Ama dağda kalan fotoğraflar daha uzun yaşıyor. İki çocuk, bir kadın, yıkılmış bir çoban kulübesi. Fotoğraflar dünyanın her yerinde manşet oluyor.
+
+Uluslararası soruşturma başlıyor. Tugay komutanlığı senden yazılı ifade istiyor. Gölge Cephesi'ne bir ayda yüzlerce yeni militan katılıyor; afişlerinde o iki çocuğun yüzü var.
+
+Sarıkaya'ya bir sonraki roket kırk gün sonra düşüyor.
+
+Bir gece Hoca kapını çalıyor. Elinde iki çay.
+
+— Komutanım, diyor, bazen düşmanı vurmak onu yenmek değildir.
+
+*Akrep'i öldürdün. Ama yerine yüz tane Akrep doğdu.*`},
+end_cekilme:{c:2,art:'outpost',end:{k:'cekilme',ti:'Geri Çekilme',tone:'bad'},b:`Tim tükendi. Yaralılar taşınamıyor, cephane azalıyor, telsizde Kaan'ın sesi titriyor.
+
+Tuğgeneral Selçuk'un emri kısa: "Harekâtı iptal et. Geri dön."
+
+Gece boyunca dere yatağından geri çekiliyorsunuz. Sabah sınırı geçtiğinizde kimse konuşmuyor.
+
+Sarıkaya'da gazeteciler karakolun önünde bekliyor. Örgütün kanalı "askerleri dağdan kovduk" diye bağırıyor.
+
+Bir hafta sonra yerine yeni bir tabur komutanı atanıyor. Sana bir masa görevi veriyorlar.
+
+Bazı geceler hâlâ Karadağ'ın sırtını rüyanda görüyorsun.
+
+*Bir timi savaşa götürmek için önce onların sana inanması gerekir.*`}
+};
+/* final karar: sonucu bayraklar belirler */
+window.sinirEnd71=function(st,fl){if(fl.strike)return 'end_bedel';if(fl.lost)return 'end_sehit';if(fl.escaped)return 'end_kacti';if(!fl.rescued)return 'end_yarim';return 'end_zafer'};
+registerTale({id:'sinir',ti:'Sınır Ötesi',genre:'Sınır ötesi harekât · Aksiyon',color:'#c8783a',cover:'cover',isNew:1,
+ sub:'Kasabaya roket düştü. Fail sınırın ötesinde, bir esir de onların elinde.',
+ pitch:'Gece yarısı sınırdaki Sarıkaya kasabasına roketler yağdı. Saldırıyı Gölge Cephesi üstlendi. Lideri Akrep, sınırın ötesindeki dağlarda, Kartal Yuvası denen bir mağarada saklanıyor ve üç hafta önce kaçırılan bir mühendisi de orada tutuyor. Komando taburunun komutanı sensin. Sınırı geçeceksin, bir köyün güvenini kazanacak ya da kaybedeceksin. Sonunda da kimin eve döneceğine karar vereceksin.',
+ chapters:[{ti:'Sarıkaya',sub:'Roketler gece düştü'},{ti:'Zerdeli',sub:'Sınırın ötesindeki köy'},{ti:'Kartal Yuvası',sub:'Mağaradaki esir'},{ti:'Akrep',sub:'Çoban kulübesi'},{ti:'Dönüş',sub:'Kimse geride kalmayacak'}],
+ stats:{moral:60,istihbarat:40,sivil:50},statDefs:[['moral','Tim morali','var(--green)'],['istihbarat','İstihbarat','var(--blue)'],['sivil','Sivil güven','var(--acc)']],
+ fail:(st,fl,c)=>st.moral<=0&&c>=1?'end_cekilme':null,start:'a1',arts:{},scenes:S});
+})();
+
+/* SINIR ÖTESİ · English layer (logic lives in st2_sinir.js) */
+(function(){
+TALE_EN.sinir={
+meta:{ti:'Across the Border',genre:'Cross-border operation · Action',sub:'Rockets hit the town. The attackers are across the border, and they hold a hostage.',
+ pitch:'At midnight, rockets rained down on the border town of Sarıkaya. The Shadow Front claimed the attack. Its leader, Scorpion, hides in the mountains across the border, in a cave called the Eagle\'s Nest, where he also holds an engineer kidnapped three weeks ago. You command the commando battalion. You will cross the border, win or lose a village\'s trust, and in the end decide who comes home.',
+ chapters:[{ti:'Sarıkaya',sub:'Rockets in the night'},{ti:'Zerdeli',sub:'The village across the border'},{ti:'Eagle\'s Nest',sub:'The hostage in the cave'},{ti:'Scorpion',sub:'The shepherd\'s hut'},{ti:'Return',sub:'No one left behind'}],
+ statDefs:[['moral','Team morale','var(--green)'],['istihbarat','Intelligence','var(--blue)'],['sivil','Civilian trust','var(--acc)']]},
+medal:'Cross-Border Medal of Valor',
+end:{zafer:'Eagle\'s Nest',yarim:'Half a Victory',sehit:'Fallen',kacti:'Scorpion Escaped',bedel:'A Heavy Price',cekilme:'Withdrawal'},
+scenes:{
+a1:{ti:'Sarıkaya',b:`01:40. The crackle of the radio wakes you.
+
+— Sir, rockets are hitting Sarıkaya!
+
+From your quarters' window you see the trails in the sky. They rise from Blackmount across the border and fall on the town. One hits the roof of the primary school.
+
+By dawn the picture is clear: two civilians are dead. Uncle Rıza, the school caretaker, and the baker on the night shift. Eleven wounded. The rockets were fired from the Zerdeli valley across the border. The *Shadow Front* has claimed the attack.
+
+You command the Bora Commando Battalion. On the radio, Brigadier General Selçuk Er, the brigade commander:
+
+— Within forty-eight hours a cross-border operation will be approved. You will draw up the plan. But first, decide what you're doing tonight.`,
+ ch:['Order counter-battery fire. Silence the launchers now.','Launch Lieutenant Elif\'s drone. Watch the firing points.','Go into town. Talk to the wounded and their families.']},
+a2:{ti:'The map table',b:(st,fl)=>`${fl.retal?'The artillery pounded the valley for half an hour. The launchers fell silent, but the morning recon report is cold: they had been set up in empty fields, and the crews were long gone.\n\n':fl.drone?'Elif\'s drone watched the valley all night. By morning the screen showed three pickups and a cave mouth on the mountainside. The place the group calls the "Eagle\'s Nest".\n\n':'In the schoolyard you spoke with Uncle Rıza\'s son. "Sir," he said, "we are not leaving this town. Don\'t you leave us either." The whole town is watching you.\n\n'}At noon you gather around the map table in the operations tent.
+
+*Captain Kaan Demirel*, your deputy, puts his finger on Blackmount's ridge:
+
+— Let's fly onto the ridge tonight and march on Zerdeli at dawn. Fast and hard.
+
+*Master Sergeant Mehmet Arslan*, the twenty-two-year sniper everyone calls "Hoca", shakes his head:
+
+— Rotor noise echoes in that valley, sir. Let's cross on foot, up the stream bed. Slow but silent.
+
+*Lieutenant Elif Tunç*, the drone operator, turns her screen:
+
+— The group's field leader, code name Scorpion, is most likely in the Eagle's Nest. I need one more day to pin him down.
+
+In the corner, Private Yusuf from Sarıkaya quietly hands out tea. His family lives in that town.`,
+ ch:['Kaan\'s plan: helicopters onto the ridge tonight.','Hoca\'s plan: infiltrate on foot up the stream bed.','Give Elif one more day.']},
+a3:{ti:'The last night',b:(st,fl)=>`${fl.wait?'During the night of waiting, two more rockets hit the town. Nobody died, but by morning a crowd gathered in the square: "What is the army waiting for?" Elif, though, came in at dawn with exact coordinates.\n\n':''}The last night before the operation. From the outpost's watchtower you look across the border. Blackmount is pitch-black.
+
+Someone coughs behind you. Private Yusuf.
+
+— Sir, take me with you. I know Zerdeli. My uncle used to bring sheep from there; I spent my childhood summers in that village. I speak their dialect, I know the goat paths.
+
+He is twenty. Four months into his service. His eyes are determined.
+
+Kaan steps up and says quietly:
+
+— Sir, he's a rookie. But he's right: nobody knows that village better than he does.`,
+ ch:['Take Yusuf on the team. He knows the paths.','No. I won\'t take a rookie across the border.']},
+b1:{ti:'Across the border',b:(st,fl)=>`${fl.heli?'The helicopters glide in a hundred meters below the ridgeline. Doors open, ropes drop. In ninety seconds everyone is on the ground. The landing zone is quiet.\n\nHalf an hour later Elif whispers on the radio: "Movement in the valley. They may have heard the rotors."':'Six hours in the stream bed. Ice-cold water up to your knees. Nobody speaks; only breathing and the sound of water. Before dawn you reach the ridge. No one saw you.'}
+
+As the day breaks, mist rises from the valley. Suddenly Hoca raises his hand. Everyone drops flat.
+
+Twenty meters away, a shepherd boy. Twelve at most. He stands among his goats, staring at you. He holds a cheap mobile phone.
+
+Nobody moves. Neither does he.`,
+ ch:['Let the boy go. Take his phone, give him some bread.','Keep the boy with you until the operation is over.','Let Yusuf talk to him in his own dialect.'],why:[null,null,'Yusuf must be on the team']},
+b2:{ti:'Zerdeli',b:(st,fl)=>`${fl.boyTalk?'The boy\'s name is Mirza. He talks with Yusuf for ten minutes, shy at first, then quickly. Then he points at the upper village: "Armed men are in Hacı Nuri\'s barn. The villagers are afraid of them."':fl.boyHeld?'The boy doesn\'t say a word all day. Towards evening he starts murmuring his mother\'s name. Hoca gives him his own ration and doesn\'t look at anyone again.':'The boy disappears behind the hill with his goats. An hour later a pickup roars out of the village towards the mountain, raising a cloud of dust.'}
+
+Zerdeli is a village of forty houses. Stone walls, flat roofs, a fountain in the middle. Elif's drone shows a large barn at the top of the village. Two armed guards in front, and a truck by the door.
+
+— Thermal shows crates inside, Elif says. The rockets may be there. But sir, there are women and children in the village too.
+
+Kaan checks his magazine. Hoca lowers his binoculars.
+
+— The village headman, Hacı Nuri, Elif says. The barn is his. Whether he's with them or in their grip, we don't know.`,
+ ch:['Raid the barn silently tonight.','Meet Hacı Nuri in secret.','Call in an airstrike on the barn.']},
+b3:{ti:'The barn',b:(st,fl)=>`${fl.raid&&!fl.raidFail?'When the barn door gave way, inside were four rocket launchers, ammunition crates and a map on the wall. A red mark on it and, next to it, two handwritten words: *Eagle\'s Nest.* Not a single civilian in the village was hurt.':fl.raidFail?'The fight dragged on. A truck escaped into the dark through the barn\'s back door. Only empty crates and a torn map were left. One piece shows the goat path up to the Eagle\'s Nest.':fl.nuri?'Hacı Nuri met you behind the stable. His hands were shaking. "They took my son by force," he said. "He\'s twenty. The barn is theirs now. Every midnight a truck comes and carries the rockets up the mountain." Then he handed you a folded sheet: a hand-drawn map of the goat path to the Eagle\'s Nest.':fl.nuriFail?'Hacı Nuri didn\'t open his door. An hour later whistles rose from one end of the village. A warning. The barn was emptied and the guards fled up the mountain by truck.':'The bomb flattened the barn. Secondary explosions went on for half an hour; the ammunition really was there. But the fire spread to two houses next door. In the morning the villagers pulled an old woman from the rubble. Wounded, but alive. The village women won\'t even look at you.'}
+
+At midnight Elif brings you one of the radio conversations she has intercepted. Her face is white:
+
+— Sir, remember the road engineer Cem Kaya, kidnapped at the border three weeks ago? He's alive. They're holding him in the Eagle's Nest. Scorpion is there too.
+
+Kaan leans over the map:
+
+— Four hours of climbing. Tonight or never.`,
+ ch:['The whole team climbs the goat path.','Push fast up the main trail.','Send Hoca to the opposite ridge as a sniper; you approach from below.'],why:['You need the map of the path',null,null]},
+c1:{ti:'Eagle\'s Nest',b:(st,fl)=>`${fl.fast?'Halfway up the main trail Kaan suddenly stops. Twenty centimeters from his boot, a half-buried wire. By morning you find three more mines. The climb takes two hours longer and everyone is exhausted.':fl.goat?'The goat path is narrow and steep, but empty. Hacı Nuri\'s drawing, or the map from the barn, proves right stone by stone. At three in the morning you are right above the cave.':'Hoca settles on the opposite ridge. His calm voice comes over the radio: "Two guards at the entrance, one with a radio. Both are mine."'}
+
+A generator hums at the cave mouth. Elif's thermal camera counts about fifteen people inside. And in a side room, someone chained to the wall. Not moving, but warm. *Cem Kaya.*
+
+A voice on the group's frequency. Calm, mocking:
+
+— Don't let the soldiers freeze on the mountain. Let them come up. Tea is ready.
+
+Elif looks up:
+
+— That's Scorpion. Whether they're expecting us or bluffing, I can't tell.
+
+Kaan:
+
+— If we go in, we can save the hostage, but it's a maze in there, sir.
+
+Brigadier General Selçuk on the radio:
+
+— Air support is ready. One bomb seals the entrance. But the hostage stays inside. Your call.`,
+ ch:['Go in. The hostage first.','Bomb the entrance. Catch whoever runs outside.','Hoca takes out the guards silently; slip inside.'],why:[null,null,'Hoca must be on the opposite ridge']},
+c2:{ti:'The tunnels',b:(st,fl)=>`${fl.rescued?'You find Cem Kaya in the side room. Thin, bearded, his wrists raw, but alive. His first word: "Mom. Does my mom know I\'m alive?"':fl.rescueFail?'The side room is empty. The chains hang on the wall, the blanket on the floor is still warm. They took the hostage out through another tunnel. A name is chalked on the wall: *Cem.* A date beneath it.':'The bomb collapses the entrance. When the dust settles, the thermal camera shows no movement inside. You don\'t want to think about how Cem Kaya\'s mother will be told.'}
+
+${fl.yusuf&&!fl.bomb?'On the way out a bullet hits Yusuf in the shoulder. Kaan hoists him onto his back. Yusuf clenches his teeth: "I\'m fine, sir, I\'m fine."\n\n':''}Elif's voice on the radio:
+
+— Sir, a group came out of the back tunnel! Three people, heading down the far side of the mountain. One is on the radio. Voice analysis: Scorpion.
+
+Kaan's face glistens with sweat. The team is tired, there are wounded${fl.rescued?', and a rescued hostage':''}. The helicopter landing zone is an hour behind you.`,
+ ch:['Go after Scorpion.','First get the wounded and the hostage to the landing zone.']},
+d1:{ti:'The shepherd\'s hut',b:(st,fl)=>`${fl.chase?'You follow the back tunnel\'s trail. As dawn breaks, Elif\'s drone finds him.':'While you carry the wounded to the landing zone, Elif\'s drone finds him.'}
+
+On the far side of the mountain, by a stream, a stone shepherd's hut. Scorpion and two bodyguards are inside. In front of the hut a woman is hanging laundry. Two small children play by the door.
+
+— We don't know whose family they are, Elif says. Maybe the shepherd's. Scorpion may be using them as shields.
+
+Brigadier General Selçuk:
+
+— Air support is ten minutes out. This man fired forty rockets in two years. Don't forget Sarıkaya. But it's your call.
+
+${fl.nuri?'Hacı Nuri\'s voice on the spare radio Elif gave him: "Commander, that hut belongs to Halil the shepherd. The woman is his daughter-in-law, the children his grandchildren. Scorpion is holding them hostage."':''}`,
+ ch:['Surround the hut and call on him to surrender.','Order the airstrike.','Wait until the woman and children are clear.']},
+d2:{ti:'Scorpion',b:(st,fl)=>`${fl.strike?'The bomb levels the hut. Scorpion is dead. So are the woman and the two children. On the evening news, the group\'s channels show the children\'s photos and call it a "massacre". Nobody in Sarıkaya celebrates.':fl.escaped?'At dusk you see four people leave the hut. But the woman and children are between them. Hoca takes aim, then slowly takes his finger off the trigger. You can\'t fire. Scorpion disappears into the dark along the stream.':fl.kaanHurt?'They answer the call with bullets. The firefight lasts ten minutes. One bodyguard is killed; Scorpion is taken wounded. The woman and children are saved. But Kaan is shot in the leg. He\'s losing blood.':fl.waited?'In the afternoon the woman takes the children down to the stream. They don\'t come back. Hoca drops the guard at the door with a single shot and the team storms in. Scorpion is on the floor before he can reach his rifle. In handcuffs, his face looks older than on the posters you\'ve seen for months.':'Hoca makes the call in the local dialect. For half an hour, nothing. Then the door opens. First the woman and children come out. Then the bodyguards, throwing their rifles down. Last comes Scorpion, hands on his head. His face looks older than on the posters you\'ve seen for months.'}
+
+Elif on the radio:
+
+— Sir, at least thirty men are climbing up from the valley. Survivors from the Eagle's Nest and men gathered from the villages. The helicopters are twenty minutes out.`,
+ ch:['Continue']},
+e1:{ti:'Return',b:(st,fl)=>`The landing zone is on the flat of the ridge. Rocks all around, the valley below. The militants' voices grow louder; the first bullets hit the rocks.
+
+${fl.caught?'Scorpion sits handcuffed at the foot of a rock, smiling: "You won\'t get me out of here alive, Major."\n\n':''}${fl.rescued?'Cem Kaya is wrapped in a blanket, shaking, but he doesn\'t take his eyes off you.\n\n':''}${fl.kaanHurt?'There\'s a tourniquet on Kaan\'s leg. His face is chalk-white.\n\n':''}${fl.yusuf?'Yusuf rests his rifle on a rock with his wounded shoulder.\n\n':''}Hoca crawls up beside you:
+
+— Twenty minutes, sir. Either we hold this place, or we find another way.`,
+ ch:['Defend the landing zone. Everyone goes home together.','Go down to the village and wait for the helicopter at Hacı Nuri\'s house.','Put the wounded on the helicopter; you stay behind as rear guard.'],why:[null,'You must have met Hacı Nuri',null]},
+end_zafer:{b:(st,fl)=>`As the helicopters descend over the ridge, the last group of militants falls back into the valley. Everyone boards. Everyone. ${fl.village?'Hacı Nuri stands at his door, hand on his heart, seeing you off.':''}
+
+When you land in Sarıkaya, the whole town is in the square. Cem Kaya's mother pushes through the crowd, embraces her son and doesn't let go for a long time.
+
+A week later Scorpion is in court. He lays out the group's network on the border: depots, routes, names. Within three months, the Shadow Front's presence on Blackmount collapses.
+
+${fl.yusuf?'Yusuf\'s shoulder heals. On the day he\'s discharged from hospital he brings you a photo: Mirza and his goats. "They sent it from the village, sir."\n\n':''}The school's new roof is finished before spring. At the opening, the children unfurl a banner: *Thank you for not leaving us.*
+
+*You went across the border. And you brought everyone back.*`},
+end_yarim:{b:(st,fl)=>`The helicopters pick you up from the ridge. Scorpion is handcuffed, head bowed.
+
+Sarıkaya greets you with applause. Scorpion's capture leads the evening news.
+
+But there is one house where the lights stay off. Cem Kaya's mother won't open the door.
+
+${fl.bomb?'Three days later, the search team finds Cem in the rubble of the Eagle\'s Nest.':'A month later, in his testimony, Scorpion says they "sold" Cem to another group. The teams tracking him are still in the mountains.'}
+
+One evening you knock on that door yourself. The woman looks at you for a long time, then says only one thing:
+
+— You did everything you could. I know. But I want my son.
+
+*You hit the target. But you left someone behind, and you will never forget it.*`},
+end_sehit:{b:(st,fl)=>`When the helicopters dropped onto the ridge, the fight had reached its final moment. ${fl.yusuf?'Yusuf, despite his wounded shoulder, kept firing from behind the rock to the very end. As soon as he boarded the last helicopter he closed his eyes and never opened them again.':'Hoca kept firing from behind the rock until everyone was aboard. He was the last to board the last helicopter. There was a bullet in his chest. He closed his eyes before you reached Sarıkaya.'}
+
+${fl.caught?'Scorpion was captured. ':''}${fl.rescued?'Cem Kaya was reunited with his mother. ':''}The papers called the operation a "success".
+
+The funeral is held in Sarıkaya. The whole town is there. You carry the flag-draped coffin on your shoulder.
+
+${fl.yusuf?'Yusuf\'s mother draws you aside: "He wanted to go with you, sir. He always talked about you." She gives you Yusuf\'s service photo.':'You keep Hoca\'s twenty-two-year-old binoculars on your desk. You look at them every morning.'}
+
+*You completed the mission. But you paid for it with a name.*`},
+end_kacti:{b:(st,fl)=>`The helicopters pick you up. Everyone is alive. ${fl.rescued?'Cem Kaya is with you too.':''}
+
+But Scorpion isn't.
+
+A week later the group's channel posts a video. Scorpion, Blackmount behind him, smiles at the camera: "The soldiers came to our mountain and went home empty-handed."
+
+But in the comments under that same video there's something else. Someone from Zerdeli wrote: "The soldiers didn't fire, to save the woman and the children. You hid behind them."
+
+That comment is shared thousands of times overnight. Support for the group in the valley melts away. ${fl.nuri?'A month later, Hacı Nuri\'s son escapes the group and surrenders at the outpost.':''}
+
+*You couldn't catch Scorpion. But in the eyes of a valley, you beat him.*`},
+end_bedel:{b:(st,fl)=>`The helicopters pick you up. Scorpion is dead. The official statement is short: "Neutralized across the border."
+
+But the photos left on the mountain live longer. Two children, a woman, a destroyed shepherd's hut. The photos make headlines around the world.
+
+An international inquiry begins. Brigade command asks you for a written statement. Within a month, hundreds of new recruits join the Shadow Front; those two children's faces are on their posters.
+
+The next rocket hits Sarıkaya forty days later.
+
+One night Hoca knocks on your door, two cups of tea in hand.
+
+— Sir, he says, sometimes hitting the enemy isn't the same as beating him.
+
+*You killed Scorpion. But a hundred more Scorpions were born in his place.*`},
+end_cekilme:{b:`The team is spent. The wounded can't be carried, ammunition is running low, Kaan's voice trembles on the radio.
+
+Brigadier General Selçuk's order is short: "Abort the operation. Come back."
+
+All night you withdraw down the stream bed. When you cross the border at dawn, nobody speaks.
+
+In Sarıkaya, journalists wait outside the outpost. The group's channel screams: "We drove the soldiers off our mountain."
+
+A week later a new battalion commander is appointed in your place. They give you a desk job.
+
+Some nights you still see Blackmount's ridge in your dreams.
+
+*To lead a team into battle, first they have to believe in you.*`}
+}};
+})();
+
+/* =====================================================================
+   HİKÂYE · SON HÜCRE (v71 · 1.1.27) · Terörle mücadele
+   Sen: Yarbay, Karaşehir Ortak Harekât Merkezi komutanı
+   Komiser Selin Aydın (emniyet istihbarat) · Yüzbaşı Burak Yalçın (özel harekât timi)
+   Muhbir "Kuzen" · Emre Yıldız (19, kandırılmış genç) · annesi Nermin Hanım
+   Hücre lideri: "Doktor" · Kurgusal şehir ve örgüt.
+   ===================================================================== */
+(function(){
+const S={
+/* ---------------- 1. BÖLÜM · İHBAR ---------------- */
+t1:{c:0,art:'room',ti:'İhbar',b:`Saat 05.30. Telefon çalıyor. Komiser Selin Aydın, emniyet istihbaratından:
+
+— Yarbayım, sanayi sitesindeki bir inşaat deposundan dün gece patlayıcı malzeme çalınmış. Kamera kayıtları silinmiş. Bir de şu var: iki saat önce yakaladığımız bir mesaj. Tek cümle: *"Bayram sabahı, meydanda."*
+
+Bayrama üç gün var. Cumhuriyet Meydanı'nda tören yapılacak: protokol, bando, okullar, binlerce aile.
+
+Sen Karaşehir Ortak Harekât Merkezi'nin komutanısın. Jandarma özel harekât, emniyet istihbaratı ve savcılık senin masanda buluşuyor.
+
+Yarım saat sonra merkezdesin. Duvardaki ekranda Karaşehir haritası, masada soğumuş çaylar.
+
+— Ne yapıyoruz? diye soruyor Selin.`,
+ ch:[{t:"Tehdit seviyesini açıkça yükselt. Halkı uyar.",set:{public:1},fx:{halk:6,iz:-6},go:'t2'},
+     {t:"Sessiz soruşturma. Bu bilgi bu odadan çıkmayacak.",set:{quiet:1},fx:{iz:8,halk:-2},go:'t2'},
+     {t:"Eski muhbirimiz Kuzen'e ulaş.",set:{kuzen:1},fx:{iz:10,tim:-4},go:'t2'}]},
+t2:{c:0,art:'desk',ti:'Yüz',b:(st,fl)=>`${fl.public?'Valilik açıklaması öğle haberlerinde. Karaşehir tedirgin; okullar velilere mesaj atıyor. Ama Selin\'in yüzü asık: "Şimdi onlar da biliyor ki biz biliyoruz."\n\n':fl.kuzen?'Kuzen telefonu üçüncü çalışta açıyor. "Akşam, eski yerde," deyip kapatıyor.\n\n':''}Öğleden sonra teknik ekip silinen kayıtların bir parçasını kurtarıyor. Depodan çıkan iki kişiden birinin yüzü net: genç, zayıf, kapüşonlu.
+
+Yüz tanıma iki dakika sürüyor. *Emre Yıldız.* On dokuz yaşında. Yeşiltepe mahallesinden. Üniversiteyi birinci sınıfta bırakmış.
+
+Selin bir dosya daha açıyor:
+
+— İki ay önce annesi Nermin Hanım kayıp başvurusu yapmış. "Oğlum yeni arkadaşlar edindi, sonra kayboldu" demiş. Kimse peşine düşmemiş.`,
+ ch:[{t:"Annesiyle konuş.",set:{mother:1},fx:{halk:8,iz:6},go:'t3'},
+     {t:"Aile evine şafak baskını yap.",set:{homeRaid:1},fx:{iz:6,halk:-12,tim:4},go:'t3'},
+     {t:"Emre'nin eski telefon kayıtlarını çıkar.",set:{phone:1},fx:{iz:10},go:'t3'}]},
+t3:{c:0,art:'night',ti:'Kuzen',b:(st,fl)=>`${fl.mother?'Nermin Hanım\'ın evi küçük ve tertemiz. Duvarda Emre\'nin lise mezuniyet fotoğrafı. Kadın sana uzun uzun bakıyor: "Oğlum kötü biri değil. Onu kandırdılar. Ne olur onu öldürmeyin." Ayrılırken sana Emre\'nin eski telefon numarasını veriyor.\n\n':fl.homeRaid?'Şafakta kapı kırılıyor. Ev boş; sadece Nermin Hanım ve küçük kızı var. Kadın çığlık atıyor, komşular pencerelerde. Bir saat sonra baskının videosu internette: "Yaşlı kadının evini bastılar."\n\n':'Emre\'nin eski kayıtları ilginç: son iki ayda hep aynı numarayla konuşmuş. Numara artık kapalı, ama son sinyal eski Dokuma Fabrikası\'nın çevresinden.\n\n'}Gece yarısı. Eski otogarın arkasında, kapalı bir çay ocağı. ${fl.kuzen?'Kuzen seni bekliyor.':'Kuzen kendisi aradı. Seni bekliyor.'}
+
+Bir zamanlar örgüt üyesiydi; yıllar önce ayrıldı, o günden beri arada sırada bilgi veriyor. Elleri titriyor, sigarası sönmüş.
+
+— Doktor diyorlar ona, diyor. Gerçek doktor değil, ama herkesi iyileştirdiğini söyler. Dört kişilik bir hücre. Biri çocuk, yeni katılmış, şoför olacakmış. Eski Dokuma'daki bloklardan birindeler.
+
+Sigarasını yakmaya çalışıyor, beceremiyor.
+
+— Bunu söylediğimi öğrenirlerse beni öldürürler Yarbayım. Bana ne vereceksiniz?`,
+ ch:[{t:"Ona tam koruma sözü ver.",set:{protect:1},fx:{iz:8},go:'u1'},
+     {t:"Para ver, ama koruma yok.",set:{paid:1},fx:{iz:4},go:'u1'},
+     {t:"Konuşmazsa tutuklanacağını söyle.",set:{threat:1},fx:{iz:2,halk:-4},go:'u1'}]},
+
+/* ---------------- 2. BÖLÜM · HÜCRE ---------------- */
+u1:{c:1,art:'city',ti:'Eski Dokuma',b:(st,fl)=>`${fl.threat?'Kuzen korkuyla konuşuyor ama eksik. Bloğun adını vermiyor; sadece "fabrikanın arkası" diyor. Ekip iki gün boyunca kapı kapı geziyor.\n\n':''}Eski Dokuma Fabrikası'nın arkasındaki işçi blokları. Yarısı boş, yarısında yaşlı kiracılar. Sivil ekipler karşı binanın çatısına yerleşiyor.
+
+İkinci gün öğlen Selin telsize sarılıyor:
+
+— Hedef görüldü. C Blok, üçüncü kat. Emre markete indi. Ekmek, su, sigara aldı. Yalnız.
+
+Akşamüstü bloğun önüne gri bir sedan yanaşıyor. İnen adam kırklı yaşlarda, gözlüklü, elinde bir doktor çantası. Merdivenlerden hızla çıkıyor, yirmi dakika sonra ayrılıyor.
+
+— Doktor, diyor Selin. Bayrama iki gün var.
+
+Yüzbaşı Burak Yalçın, özel harekât timinin komutanı, telsizde:
+
+— Timim hazır Yarbayım. Söyleyin, bu gece gireriz.`,
+ ch:[{t:"Savcıdan dinleme kararı iste.",set:{tap:1},fx:{iz:12,tim:-2},go:'u2'},
+     {t:"Doktor'un arabasını takip ettir.",p:(st,fl)=>fl.protect?.7:.55,okset:{follow:1},okfx:{iz:12},noset:{burned:1},nofx:{iz:-8,tim:-6},ok:'u2',no:'u2'},
+     {t:"Emre markete indiğinde onu sessizce al.",p:(st,fl)=>fl.mother?.8:.6,okset:{grabbed:1},okfx:{iz:10},noset:{grabFail:1},nofx:{iz:-6,halk:-4},ok:'u2',no:'u2'}]},
+u2:{c:1,art:(st,fl)=>fl.grabbed?'desk':'van',ti:'Plan',b:(st,fl)=>`${fl.tap?'Dinleme kararı gece yarısı çıkıyor. Sabaha karşı kayıtta Doktor\'un sesi: "Minibüs hazır. Bayram sabahı saat dokuzda, bando meydana girerken. Çocuk sürecek."':fl.follow?'Gri sedan şehrin öbür ucundaki sanayi sitesine gidiyor. Bir garaja giriyor. Kapı kapanmadan önce ekip içeriyi görüyor: beyaz bir minibüs ve yanında sandıklar.':fl.burned?'Doktor üçüncü kavşakta takibi fark ediyor. Araba bir alışveriş merkezinin otoparkında terk edilmiş halde bulunuyor. Hücre sessizliğe gömülüyor. Selin dişlerini sıkıyor: "Bir şey hazırlıyorlar ve artık biz de körüz."':fl.grabbed?'Emre sorgu odasında. Ellerini dizlerinin arasına sıkıştırmış, titriyor. Uzun süre konuşmuyor. Sonra fısıldıyor: "Minibüs sanayideki garajda. Doktor beni şoför yapacaktı. Bayram sabahı. Ben, ben ne taşıdığımı bilmiyordum."':'Emre marketin kapısında ekibi fark ediyor, ekmeği yere atıp ara sokağa koşuyor. On dakika sonra C Blok\'un ışıkları sönüyor. Hücre her şeyi biliyor artık.'}
+
+Gece valilikte bir toplantı. Vali, emniyet müdürü, garnizon komutanı. Hepsi sana bakıyor.
+
+— Yarbay, diyor vali. Tören yapılacak mı?`,
+ ch:[{t:"Töreni iptal ettir.",set:{cancel:1},fx:{halk:-14,tim:4},go:'v1'},
+     {t:"Tören sürsün. Meydanı gizlice güvenliğe al.",set:{secret:1},fx:{halk:6},go:'v1'},
+     {t:"Töreni sessizce başka meydana taşıt.",set:{moved:1},fx:{halk:-4,iz:4},go:'v1'}]},
+
+/* ---------------- 3. BÖLÜM · SIZINTI ---------------- */
+v1:{c:2,art:'night',ti:'Sızıntı',b:(st,fl)=>`${fl.cancel?'İptal kararı sabah açıklanıyor. Sosyal medya kaynıyor: "Teröre boyun eğdik!" Muhalefet de, iktidar da seni suçluyor.\n\n':''}Sabah 06.00. Kuzen'in numarasından bir mesaj geliyor. Ama yazan Kuzen değil: bir fotoğraf. ${fl.protect?'Kuzen\'in güvenli evinin kapısı. Kapı açık, ev boş, Kuzen yok. Yarım saat sonra Kuzen\'in kendisi arıyor, nefes nefese: "Beni almaya geldiler. Arka pencereden kaçtım. Aranızda biri var Yarbayım. Kimseye söylemediğim adresi biliyorlardı."':'Kuzen, bir hastane yatağında, yüzü mosmor. Altında tek bir cümle: "Muhbirlerin akıbeti budur."'}
+
+Selin kapıyı kapatıyor. Sesini alçaltıyor:
+
+— Kuzen'in yerini bilen beş kişi vardı. Biri bilgi sızdırıyor. Komiser Muavini Okan'dan şüpheleniyorum; son iki haftada üç kez gece mesaisine kaldı ve kayıtlara girmedi. Ama elimde kanıt yok.
+
+Burak omuz silkiyor:
+
+— Benim timimden kimse değil. Bundan eminim.`,
+ ch:[{t:"Ekibi küçült. Planı sadece Selin ve Burak bilsin.",set:{small:1},fx:{tim:6,iz:-2},go:'v2'},
+     {t:"Okan'a sahte bir bilgi ver, sızıntıyı yakala.",p:(st,fl)=>st.iz>=50?.65:.5,okset:{moleFound:1},okfx:{iz:12,tim:6},noset:{moleWarned:1},nofx:{iz:-10},ok:'v2',no:'v2'},
+     {t:"Herkesi iç soruşturmaya al.",set:{probe:1},fx:{tim:-12,iz:4},go:'v2'}]},
+v2:{c:2,art:(st,fl)=>fl.grabbed?'desk':'night',ti:'Gece telefonu',b:(st,fl)=>`${fl.moleFound?'Sahte bilgi iki saat içinde örgütün kanalına düşüyor. Okan, gece otoparkta gözaltına alınıyor; telefonunda Doktor\'la yazışmalar var. Sızıntı kapandı.\n\n':fl.moleWarned?'Okan tuzağı sezmiş olmalı; sahte bilgi hiçbir yere ulaşmıyor. Ertesi gün rapor alıp ortadan kayboluyor.\n\n':fl.probe?'İç soruşturma merkezi felç ediyor. Kimse kimseye güvenmiyor; iki komiser tayin istiyor.\n\n':''}${fl.grabbed?'Gece saat ikide Emre gözaltı odasından seni çağırtıyor. Gözleri kıpkırmızı.\n\n— Doktor beni arayacak, diyor. Telefonumu açmazsam şüphelenir. Açarsam... onu bir yere çağırabilirim. Garaja. Gelir. Bana güvenir.\n\nSelin kulağına eğiliyor: "Ya bizi tuzağa çekiyorsa?"':fl.mother?'Gece saat ikide telefonun çalıyor. Nermin Hanım ağlıyor:\n\n— Emre aradı. Gizli numaradan. "Anne beni affet" dedi. Sonra sustu. Sesi çok korkmuş geliyordu. Bir daha arayacağını söyledi. Ne yapayım? Ona ne diyeyim?':fl.phone?'Gece saat ikide teknik ekip arıyor: Emre\'nin eski numarasına bağlı yeni bir hat bir dakikalığına açıldı. Annesinin evini aramış. Sinyal Eski Dokuma\'dan.':'Gece saat ikide hiçbir şey olmuyor. Merkezde sadece ekranların uğultusu var. Bayrama bir gün kaldı.'}`,
+ ch:[{t:"Emre'yi yem olarak kullan: Doktor'u garaja çağırsın.",req:(st,fl)=>!!fl.grabbed,p:(st,fl)=>fl.moleFound||fl.small?.75:.55,okset:{docTrap:1},okfx:{iz:10},noset:{docWarned:1},nofx:{iz:-8,tim:-4},ok:'w1',no:'w1'},
+     {t:"Annesi onu teslim olmaya ikna etsin.",req:(st,fl)=>!fl.grabbed&&!!fl.mother,p:(st,fl)=>fl.homeRaid?.4:.65,okset:{emreTurn:1},okfx:{halk:8},noset:{emreLost:1},nofx:{halk:-4},ok:'w1',no:'w1'},
+     {t:"Aramanın yerini tespit et, gece baskınına hazırlan.",req:(st,fl)=>!fl.grabbed,set:{locate:1},fx:{iz:8},go:'w1'},
+     {t:"Emre'yi koruma altında tut, baskına hazırlan.",req:(st,fl)=>!!fl.grabbed,set:{locate:1},fx:{tim:4},go:'w1'}]},
+
+/* ---------------- 4. BÖLÜM · GECE OPERASYONU ---------------- */
+w1:{c:3,art:'van',ti:'Saat 04.00',b:(st,fl)=>`${fl.docTrap?'Emre telefonu açıyor. Sesi titremiyor bile: "Abi, minibüste bir sorun var, garaja gelebilir misin?" Kısa bir sessizlik. Sonra: "Geliyorum." Sanayi sitesinde bir garaj, saat 04.00.':fl.docWarned?'Emre telefonu açıyor ama Doktor ilk cümlede susuyor. Sonra hat kapanıyor. Biliyor. Ekip yine de C Blok\'a yöneliyor; ya oradalar, ya da çoktan gittiler.':fl.emreTurn?'Sabaha karşı Nermin Hanım arıyor: "Emre teslim olacak. Ama sadece size. Bloğun arka kapısından çıkacak, saat dörtte." Selin derin bir nefes alıyor.':'Teknik ekip sinyali doğruluyor: C Blok, üçüncü kat. İçeride dört kişi. Isı kamerası bir de yan dairede yaşlı bir çifti gösteriyor.'}
+
+Saat 03.40. Burak'ın timi zırhlı araçlarda, motorlar kapalı. Sokak lambaları söndürülmüş. Yağmur başlıyor.
+
+Burak telsizde:
+
+— Yarbayım, timim yerinde. Emrinizi bekliyoruz.
+
+${fl.burned||fl.grabFail?'Selin ekliyor: "Bu kadar dikkatli olduklarına göre kapıya bir şey kurmuş olabilirler."\n\n':''}Bayram sabahına beş saat var.`,
+ ch:[{t:"Burak'ın timiyle şimdi gir.",okset:{raidOk:1},noset:{raidBad:1},go:'w2'},
+     {t:"Doktor'un gelmesini bekle.",p:(st,fl)=>Math.min(.85,.5+(fl.moleFound?.2:0)+(fl.small?.1:0)+(fl.docTrap?.1:0)),okset:{raidOk:1,docHere:1},okfx:{iz:8},noset:{docMissed:1},nofx:{iz:-8},ok:'w2',no:'w2'},
+     {t:"Önce yandaki daireleri tahliye et, sonra gir.",p:(st,fl)=>fl.emreTurn?.75:.55,okset:{raidOk:1,evac:1},okfx:{halk:10},noset:{docMissed:1,evac:1},nofx:{halk:4,iz:-6},ok:'w2',no:'w2'}]},
+w2:{c:3,art:(st,fl)=>terorDoc71(fl)?'desk':'city',ti:'Sabah',b:(st,fl)=>{const doc=terorDoc71(fl),em=terorEmre71(fl),out=terorOut71(fl);
+ return `${fl.raidBad?'Kapıya kurulu tuzak patlıyor. İki özel harekât polisi yaralı. Çatışma yirmi dakika sürüyor.':fl.docMissed?'Saatler geçiyor. Doktor gelmiyor. Sabah altıda içeri girdiğinizde daire boş: arka merdivenden çıkmışlar. Sadece bir harita ve bir bayram programı kalmış.':'Tim kapıyı on saniyede açıyor. Kimse silahına uzanamıyor.'}
+
+${doc?'*Doktor yakalandı.* Kelepçelenirken gözlüklerini düzeltiyor ve kameraya bakıyor: "Bir hücre yakaladınız. Fikirleri yakalayamazsınız."':'*Doktor kaçtı.* Kameralar onu en son bir şehirlerarası otobüsün kapısında gösteriyor.'}
+
+${em==='safe'?'Emre güvende. Annesiyle aynı odada, battaniyeye sarılı. Konuşmuyorlar, sadece el ele tutuşuyorlar.':em==='dead'?'Emre çatışmada hayatını kaybetti. On dokuz yaşındaydı. Yanında bulunan tek şey cebindeki bir fotoğraftı: annesi ve küçük kız kardeşi.':em==='arrested'?'Emre gözaltında. Ağlıyor, sürekli aynı şeyi söylüyor: "Ben sadece şoför olacaktım."':'Emre de yok. Doktor onu da yanında götürmüş.'}
+
+${out?'Ama garajdaki minibüs de yok. Selin\'in sesi çatallaşıyor: "Minibüs yolda Yarbayım. Bayram sabahı geldi."':'Sanayideki garaj basıldı. Beyaz minibüs ve sandıklar ele geçirildi. Meydana giden yol kapandı.'}`},
+ ch:[{t:"Devam et",go:'x1'}]},
+
+/* ---------------- 5. BÖLÜM · BAYRAM SABAHI ---------------- */
+x1:{c:4,art:'podium',ti:'Bayram sabahı',b:(st,fl)=>{const out=terorOut71(fl);
+ return `Saat 08.30. ${fl.cancel?'Meydan bomboş; tören iptal edildi. Ama şehrin ana caddesinde kendiliğinden toplanan binlerce insan bayraklarla yürüyor.':fl.moved?'Tören, son anda Kale Meydanı\'na taşındı. Halk şaşkın ama orada.':'Cumhuriyet Meydanı dolu. Bando hazırlanıyor, okul çocukları ellerinde bayraklarla sıra olmuş.'}
+
+${out?'Merkezin büyük ekranında trafik kameraları. Selin bağırıyor:\n\n— Buldum! Beyaz minibüs, çevre yolundan meydana doğru geliyor. Dört dakika!\n\nBurak\'ın timi kontrol noktasında. Keskin nişancılar çatılarda.':'Ekranlar sakin. Kontrol noktalarından gelen raporlar tek kelime: "Temiz."\n\nBando ilk marşı çalmaya başlıyor. Selin sandalyesinde ilk kez geriye yaslanıyor.'}`},
+ ch:[{t:"Minibüsü kontrol noktasında durdur.",req:(st,fl)=>terorOut71(fl),okset:{stopped:1},noset:{hit:1},go:(st,fl)=>terorEnd71(st,fl)},
+     {t:"Meydanı hemen tahliye ettir.",req:(st,fl)=>terorOut71(fl),p:(st,fl)=>fl.cancel?.9:fl.moved?.75:.55,okset:{stopped:1},okfx:{halk:-4},noset:{hit:1},nofx:{halk:-10},ok:(st,fl)=>terorEnd71(st,fl),no:(st,fl)=>terorEnd71(st,fl)},
+     {t:"Minibüsü boş caddeye yönlendir, keskin nişancılar beklesin.",req:(st,fl)=>terorOut71(fl)&&(!!fl.moved||!!fl.cancel),p:.8,okset:{stopped:1},okfx:{tim:6},noset:{hit:1},ok:(st,fl)=>terorEnd71(st,fl),no:(st,fl)=>terorEnd71(st,fl)},
+     {t:"Törene git.",req:(st,fl)=>!terorOut71(fl),go:(st,fl)=>terorEnd71(st,fl)}]},
+
+/* ---------------- SONLAR ---------------- */
+end_onlendi:{c:4,art:'flag',end:{k:'onlendi',ti:'Bayram Sabahı',tone:'good',medal:'Terörle Mücadele Üstün Hizmet Madalyası'},b:(st,fl)=>`Bando marşı bitirdiğinde meydanda bir alkış kopuyor. Kimse neden bu kadar uzun alkışladığını bilmiyor. Sen biliyorsun.
+
+Doktor üç hafta sonra mahkemede. Hücrenin bağlantıları tek tek çözülüyor; iki şehirde daha operasyon yapılıyor.${fl.moleFound?' Okan\'ın davası da aynı gün başlıyor.':''}
+
+Emre, örgütten ayrılanlara yönelik yasadan yararlanıyor. Mahkeme ona eğitimini tamamlama şartı koyuyor. Bir yıl sonra sana bir mektup geliyor:
+
+*"Yarbayım, üniversiteye geri döndüm. Annem her akşam sizin için dua ediyor. Ben de ediyorum. Beni öldürebilirdiniz. Öldürmediniz."*
+
+Mektubu çerçeveletip merkezdeki odanın duvarına asıyorsun. Selin her geçişte ona bakıp gülümsüyor.
+
+*Bir saldırıyı önledin. Ve bir hayatı geri kazandın.*`},
+end_emre:{c:4,art:'night',end:{k:'emre',ti:'Kayıp Bir Genç',tone:'mid'},b:`Tören sorunsuz geçiyor. Akşam haberlerinde "büyük bir saldırı önlendi" diye yazıyor. Vali seni tebrik ediyor, bakanlıktan bir plaket geliyor.
+
+Doktor mahkemede. Hücre çökertildi.
+
+Ama Yeşiltepe'de bir evde perdeler kapalı. Emre'nin cenazesine az kişi geliyor. Mahalle sessiz, kimse ne diyeceğini bilmiyor.
+
+Bir hafta sonra Nermin Hanım merkeze geliyor. Bağırmıyor, ağlamıyor. Sadece masana bir fotoğraf bırakıyor: lise mezuniyetinde gülümseyen bir çocuk.
+
+— Onu ilk kandıranlar onlardı, diyor. Ama son kurşun sizdendi. Bunu bilin.
+
+Fotoğrafı çekmecene koyuyorsun. Atamıyorsun.
+
+*Saldırıyı önledin. Ama birini kurtarmak için geç kaldın.*`},
+end_kacti:{c:4,art:'city',end:{k:'kacti',ti:'Doktor Kaçtı',tone:'mid'},b:(st,fl)=>`Tören sorunsuz geçiyor. Meydan bayraklar içinde. Kimse ne kadar yaklaştığını bilmiyor.
+
+Ama Doktor kayıp. Bir ay sonra sınır kapısındaki bir kamera onu sahte pasaportla yakalıyor. Fotoğraf merkeze ulaştığında çoktan öbür taraftadır.
+
+${terorEmre71(fl)==='safe'?'Emre ifade veriyor. Doktor\'un bütün ağını anlatıyor; iki ilde daha hücreler çökertiliyor.':terorEmre71(fl)==='lost'?'Emre de onunla gitmiş. Nermin Hanım her gece kapının önünde bekliyor.':'Hücrenin geri kalanı yakalandı.'}
+
+Doktor'un fotoğrafı merkezin duvarında, kırmızı bir çerçevenin içinde asılı. Her sabah ona bakıyorsun.
+
+Selin bir gün yanına geliyor:
+
+— Bir gün geri gelecek, diyor. O gün biz de burada olacağız.
+
+*Bu sabahı kurtardın. Ama savaş bitmedi.*`},
+end_saldiri:{c:4,art:'attack',end:{k:'saldiri',ti:'Kara Sabah',tone:'bad'},b:`Saat 08.56. Minibüs kontrol noktasını yarıp geçiyor. Keskin nişancılar ateş ediyor, araç meydana yüz metre kala bir duvara çarpıyor.
+
+Patlama ana caddeyi sarsıyor. Meydan kurtuldu. Ama caddedeki bir otobüs durağı kurtulamadı.
+
+Akşama kadar televizyonlar aynı görüntüyü gösteriyor. Hastanelerin önünde kan bağışı için kuyruklar.
+
+Bir hafta sonra soruşturma başlıyor. Basın her kararını tartışıyor. Haklı oldukların da, yanlış yaptıkların da.
+
+Selin istifa dilekçesini masana koyuyor. Sen yırtıyorsun.
+
+— Daha işimiz bitmedi, diyorsun. Sesin kendine bile inandırıcı gelmiyor.
+
+*Her şeyi doğru yapmaya çalıştın. Ama düşmanın bir kez şanslı olması yetti.*`},
+end_ifsa:{c:2,art:'press',end:{k:'ifsa',ti:'İfşa',tone:'bad'},b:`Sabah gazetelerinin manşeti senin adın.
+
+Kuzen'in kimliği, baskın görüntüleri, iç yazışmalar. Hepsi bir gecede internete düşüyor. Halk öfkeli, siyasetçiler daha da öfkeli. Herkes bir suçlu arıyor.
+
+Öğlen valilik seni görevden alıyor. Operasyon başka bir ekibe devrediliyor; dosyayı sıfırdan okumaları üç gün sürecek.
+
+Bayram sabahı evinde, televizyonun karşısında oturuyorsun. Tören canlı yayında. Her geçen dakika ellerin daha çok terliyor.
+
+Hiçbir şey olmuyor. Belki de Doktor sadece bekliyor.
+
+*Bir terör soruşturmasında güven, delil kadar değerlidir. Seninki tükendi.*`}
+};
+/* hücrenin durumu */
+window.terorDoc71=fl=>!!((fl.docTrap&&fl.raidOk)||((fl.raidOk||fl.raidBad)&&(fl.docHere||fl.tap||fl.follow)));
+window.terorEmre71=fl=>fl.grabbed||fl.emreTurn?'safe':(fl.raidBad&&!fl.docTrap)?'dead':(!terorDoc71(fl)&&!fl.raidOk)?'lost':'arrested';
+window.terorOut71=fl=>!(terorDoc71(fl)&&(fl.tap||fl.follow||fl.grabbed));
+window.terorEnd71=function(st,fl){if(fl.hit)return 'end_saldiri';if(!terorDoc71(fl))return 'end_kacti';if(terorEmre71(fl)==='dead')return 'end_emre';return 'end_onlendi'};
+registerTale({id:'teror',ti:'Son Hücre',genre:'Terörle mücadele · Gerilim',color:'#c0392b',cover:'cover',isNew:1,
+ sub:'Bayram sabahına üç gün var. Bir hücre meydanı hedefliyor.',
+ pitch:'Bir depodan patlayıcı malzeme çalındı ve tek cümlelik bir mesaj yakalandı: "Bayram sabahı, meydanda." Karaşehir\'deki ortak harekât merkezinin komutanı sensin. Elinde bir muhbir, kandırılmış on dokuz yaşında bir genç ve içeride bir yerde bilgi sızdıran biri var. Yetmiş iki saat içinde hücreyi bulacaksın. Kimi kurtaracağına ve kime güveneceğine de sen karar vereceksin.',
+ chapters:[{ti:'İhbar',sub:'Bayram sabahı, meydanda'},{ti:'Hücre',sub:'Eski Dokuma blokları'},{ti:'Sızıntı',sub:'Aramızdaki biri'},{ti:'Saat 04.00',sub:'Gece operasyonu'},{ti:'Bayram sabahı',sub:'Meydan'}],
+ stats:{iz:35,halk:55,tim:60},statDefs:[['iz','İstihbarat','var(--blue)'],['halk','Kamu güveni','var(--acc)'],['tim','Ekip uyumu','var(--green)']],
+ fail:(st,fl,c)=>st.halk<=0&&c>=1?'end_ifsa':null,start:'t1',arts:{},scenes:S});
+})();
+
+/* SON HÜCRE · English layer (logic lives in st2_teror.js) */
+(function(){
+TALE_EN.teror={
+meta:{ti:'The Last Cell',genre:'Counter-terrorism · Thriller',sub:'Three days until the holiday morning. A cell is targeting the square.',
+ pitch:'Explosive material was stolen from a depot, and a one-line message was intercepted: "Holiday morning, in the square." You command the joint operations center in Karaşehir. You have an informant, a deceived nineteen-year-old, and someone on the inside who is leaking information. You have seventy-two hours to find the cell. And you will decide whom to save and whom to trust.',
+ chapters:[{ti:'The Tip',sub:'Holiday morning, in the square'},{ti:'The Cell',sub:'The old mill blocks'},{ti:'The Leak',sub:'One of us'},{ti:'04:00',sub:'Night operation'},{ti:'Holiday morning',sub:'The square'}],
+ statDefs:[['iz','Intelligence','var(--blue)'],['halk','Public trust','var(--acc)'],['tim','Team cohesion','var(--green)']]},
+medal:'Counter-Terrorism Distinguished Service Medal',
+end:{onlendi:'Holiday Morning',emre:'A Lost Boy',kacti:'The Doctor Escaped',saldiri:'Black Morning',ifsa:'Exposed'},
+scenes:{
+t1:{ti:'The Tip',b:`05:30. The phone rings. Inspector Selin Aydın, police intelligence:
+
+— Colonel, last night explosive material was stolen from a construction depot in the industrial zone. The camera footage has been wiped. And there's this: a message we intercepted two hours ago. One sentence: *"Holiday morning, in the square."*
+
+The holiday is three days away. The ceremony will be held in Republic Square: officials, the band, schools, thousands of families.
+
+You command the Karaşehir Joint Operations Center. Gendarmerie special operations, police intelligence and the prosecutor's office all meet at your desk.
+
+Half an hour later you're at the center. The city map on the wall screen, cold tea on the table.
+
+— What do we do? Selin asks.`,
+ ch:['Raise the threat level openly. Warn the public.','A quiet investigation. This stays in this room.','Reach our old informant, the Cousin.']},
+t2:{ti:'A face',b:(st,fl)=>`${fl.public?'The governor\'s statement leads the noon news. Karaşehir is uneasy; schools are texting parents. But Selin looks grim: "Now they know that we know."\n\n':fl.kuzen?'The Cousin picks up on the third ring. "Tonight, the usual place," he says, and hangs up.\n\n':''}In the afternoon the tech team recovers part of the wiped footage. One of the two people leaving the depot is clearly visible: young, thin, hooded.
+
+Facial recognition takes two minutes. *Emre Yıldız.* Nineteen. From the Yeşiltepe neighborhood. Dropped out of university in his first year.
+
+Selin opens another file:
+
+— Two months ago his mother, Nermin Hanım, filed a missing-person report. She said, "My son made new friends, then he disappeared." Nobody followed it up.`,
+ ch:['Talk to his mother.','Raid the family home at dawn.','Pull Emre\'s old phone records.']},
+t3:{ti:'The Cousin',b:(st,fl)=>`${fl.mother?'Nermin Hanım\'s home is small and spotless. On the wall, Emre\'s high school graduation photo. She looks at you for a long time: "My son is not a bad person. They deceived him. Please don\'t kill him." As you leave, she gives you Emre\'s old phone number.\n\n':fl.homeRaid?'At dawn the door is broken in. The house is empty except for Nermin Hanım and her little daughter. The woman screams; neighbors appear at their windows. An hour later the video of the raid is online: "They raided an old woman\'s home."\n\n':'Emre\'s old records are interesting: for the last two months he kept calling the same number. It\'s switched off now, but the last signal came from around the old textile mill.\n\n'}Midnight. Behind the old bus station, a closed tea house. ${fl.kuzen?'The Cousin is waiting for you.':'The Cousin called you himself. He\'s waiting.'}
+
+He was once a member of the group; he left years ago and has passed on information now and then ever since. His hands are shaking, his cigarette has gone out.
+
+— They call him the Doctor, he says. Not a real doctor, but he says he heals everyone. A four-man cell. One is a kid, newly joined, supposed to be the driver. They're in one of the blocks behind the old mill.
+
+He tries to light his cigarette and fails.
+
+— If they find out I told you, they'll kill me, Colonel. What will you give me?`,
+ ch:['Promise him full protection.','Give him money, but no protection.','Tell him he\'ll be arrested if he doesn\'t talk.']},
+u1:{ti:'The old mill',b:(st,fl)=>`${fl.threat?'The Cousin talks out of fear, but not everything. He won\'t name the block; he only says "behind the mill". The team goes door to door for two days.\n\n':''}The workers' blocks behind the old textile mill. Half empty, the other half rented by elderly tenants. Plainclothes teams settle on the roof of the building opposite.
+
+At noon on the second day Selin grabs the radio:
+
+— Target sighted. Block C, third floor. Emre went down to the shop. Bread, water, cigarettes. Alone.
+
+Late in the afternoon a grey sedan pulls up in front of the block. The man who gets out is in his forties, glasses, carrying a doctor's bag. He goes up the stairs quickly and leaves twenty minutes later.
+
+— The Doctor, says Selin. Two days to the holiday.
+
+Captain Burak Yalçın, commander of the special operations team, on the radio:
+
+— My team is ready, Colonel. Say the word and we go in tonight.`,
+ ch:['Ask the prosecutor for a wiretap warrant.','Have the Doctor\'s car followed.','Quietly grab Emre when he goes to the shop.']},
+u2:{ti:'The plan',b:(st,fl)=>`${fl.tap?'The warrant comes through at midnight. Towards morning, the Doctor\'s voice on the recording: "The minibus is ready. Holiday morning at nine, as the band enters the square. The kid drives."':fl.follow?'The grey sedan drives to the industrial zone on the other side of the city and enters a garage. Before the door closes, the team sees inside: a white minibus and crates beside it.':fl.burned?'At the third junction the Doctor spots the tail. His car is found abandoned in a shopping mall car park. The cell goes silent. Selin grits her teeth: "They\'re preparing something, and now we\'re blind."':fl.grabbed?'Emre is in the interrogation room. Hands clamped between his knees, shaking. For a long time he says nothing. Then he whispers: "The minibus is in the garage in the industrial zone. The Doctor was going to make me the driver. Holiday morning. I, I didn\'t know what I\'d be carrying."':'Emre spots the team at the shop door, drops the bread and runs into a side street. Ten minutes later the lights in Block C go out. The cell knows everything now.'}
+
+That night there's a meeting at the governor's office. The governor, the police chief, the garrison commander. They all look at you.
+
+— Colonel, says the governor. Will the ceremony go ahead?`,
+ ch:['Have the ceremony cancelled.','The ceremony goes on. Secure the square quietly.','Quietly move the ceremony to another square.']},
+v1:{ti:'The leak',b:(st,fl)=>`${fl.cancel?'The cancellation is announced in the morning. Social media erupts: "We bowed to terror!" The opposition and the government both blame you.\n\n':''}06:00. A message arrives from the Cousin's number. But it's not the Cousin writing: it's a photo. ${fl.protect?'The door of the Cousin\'s safe house. The door is open, the house empty, no Cousin. Half an hour later the Cousin himself calls, out of breath: "They came for me. I got out through the back window. There\'s someone among you, Colonel. They knew an address I never told anyone."':'The Cousin, in a hospital bed, his face black and blue. Beneath it, one sentence: "This is what happens to informants."'}
+
+Selin closes the door and lowers her voice:
+
+— Five people knew where the Cousin was. Someone is leaking. I suspect Deputy Inspector Okan; three times in the last two weeks he stayed for night shifts and didn't log them. But I have no proof.
+
+Burak shrugs:
+
+— It's no one on my team. I'm sure of that.`,
+ ch:['Shrink the team. Only Selin and Burak know the plan.','Feed Okan false information and catch the leak.','Put everyone under internal investigation.']},
+v2:{ti:'A call in the night',b:(st,fl)=>`${fl.moleFound?'Within two hours the false information turns up on the group\'s channel. Okan is detained in a car park that night; his phone holds messages with the Doctor. The leak is sealed.\n\n':fl.moleWarned?'Okan must have sensed the trap; the false information goes nowhere. The next day he calls in sick and vanishes.\n\n':fl.probe?'The internal investigation paralyzes the center. Nobody trusts anybody; two inspectors ask for a transfer.\n\n':''}${fl.grabbed?'At two in the morning Emre asks for you from the holding cell. His eyes are red.\n\n— The Doctor will call me, he says. If I don\'t answer he\'ll get suspicious. If I do... I can bring him somewhere. To the garage. He\'ll come. He trusts me.\n\nSelin leans to your ear: "What if he\'s leading us into a trap?"':fl.mother?'At two in the morning your phone rings. Nermin Hanım is crying:\n\n— Emre called. From a hidden number. He said "Mom, forgive me." Then he went quiet. He sounded so scared. He said he\'d call again. What should I do? What do I tell him?':fl.phone?'At two in the morning the tech team calls: a new line linked to Emre\'s old number went live for one minute. It called his mother\'s home. The signal came from the old mill.':'At two in the morning nothing happens. Only the hum of the screens in the center. One day to the holiday.'}`,
+ ch:['Use Emre as bait: have him call the Doctor to the garage.','Let his mother persuade him to surrender.','Trace the call and prepare a night raid.','Keep Emre under protection and prepare the raid.']},
+w1:{ti:'04:00',b:(st,fl)=>`${fl.docTrap?'Emre answers the phone. His voice doesn\'t even shake: "Brother, there\'s a problem with the minibus, can you come to the garage?" A short silence. Then: "I\'m coming." A garage in the industrial zone, 04:00.':fl.docWarned?'Emre answers, but the Doctor falls silent after the first sentence. Then the line goes dead. He knows. The team still heads for Block C; either they\'re there, or long gone.':fl.emreTurn?'Towards morning Nermin Hanım calls: "Emre will surrender. But only to you. He\'ll come out the back door of the block at four." Selin takes a deep breath.':'The tech team confirms the signal: Block C, third floor. Four people inside. The thermal camera also shows an elderly couple in the flat next door.'}
+
+03:40. Burak's team waits in armored vehicles, engines off. The streetlights have been cut. It starts to rain.
+
+Burak on the radio:
+
+— Colonel, my team is in position. Awaiting your order.
+
+${fl.burned||fl.grabFail?'Selin adds: "As careful as they are, they may have rigged the door."\n\n':''}Five hours to the holiday morning.`,
+ ch:['Go in now with Burak\'s team.','Wait for the Doctor to arrive.','Evacuate the neighboring flats first, then go in.']},
+w2:{ti:'Morning',b:(st,fl)=>{const doc=terorDoc71(fl),em=terorEmre71(fl),out=terorOut71(fl);
+ return `${fl.raidBad?'A trap rigged on the door goes off. Two special operations officers are wounded. The firefight lasts twenty minutes.':fl.docMissed?'Hours pass. The Doctor doesn\'t come. When you go in at six, the flat is empty: they left by the back stairs. Only a map and a holiday program remain.':'The team opens the door in ten seconds. Nobody manages to reach a weapon.'}
+
+${doc?'*The Doctor is captured.* As he\'s cuffed, he straightens his glasses and looks into the camera: "You caught a cell. You can\'t catch ideas."':'*The Doctor escaped.* Cameras last show him at the door of an intercity bus.'}
+
+${em==='safe'?'Emre is safe. In the same room as his mother, wrapped in a blanket. They don\'t talk; they just hold hands.':em==='dead'?'Emre was killed in the firefight. He was nineteen. The only thing found on him was a photo in his pocket: his mother and his little sister.':em==='arrested'?'Emre is in custody. He\'s crying, repeating the same thing over and over: "I was only going to be the driver."':'Emre is gone too. The Doctor took him along.'}
+
+${out?'But the minibus in the garage is gone as well. Selin\'s voice cracks: "The minibus is on the road, Colonel. The holiday morning is here."':'The garage in the industrial zone has been raided. The white minibus and the crates are seized. The road to the square is closed.'}`},
+ ch:['Continue']},
+x1:{ti:'Holiday morning',b:(st,fl)=>{const out=terorOut71(fl);
+ return `08:30. ${fl.cancel?'The square is empty; the ceremony was cancelled. But on the main avenue thousands of people have gathered on their own and are marching with flags.':fl.moved?'The ceremony was moved to Castle Square at the last minute. People are confused, but they\'re there.':'Republic Square is packed. The band is getting ready; schoolchildren stand in rows holding flags.'}
+
+${out?'Traffic cameras fill the center\'s big screen. Selin shouts:\n\n— Got it! White minibus, coming off the ring road toward the square. Four minutes!\n\nBurak\'s team is at the checkpoint. Snipers on the rooftops.':'The screens are calm. Reports from the checkpoints are one word: "Clear."\n\nThe band strikes up its first march. For the first time, Selin leans back in her chair.'}`},
+ ch:['Stop the minibus at the checkpoint.','Evacuate the square immediately.','Divert the minibus to an empty street; snipers wait.','Go to the ceremony.']},
+end_onlendi:{b:(st,fl)=>`When the band finishes its march, applause breaks out across the square. Nobody knows why they clap for so long. You do.
+
+Three weeks later the Doctor is in court. The cell's connections unravel one by one; operations follow in two more cities.${fl.moleFound?' Okan\'s trial begins the same day.':''}
+
+Emre benefits from the law for those who leave such groups. The court requires him to finish his education. A year later a letter arrives:
+
+*"Colonel, I've gone back to university. My mother prays for you every evening. So do I. You could have killed me. You didn't."*
+
+You have the letter framed and hang it on the wall of your office at the center. Selin smiles at it every time she walks by.
+
+*You stopped an attack. And you won a life back.*`},
+end_emre:{b:`The ceremony goes off without a hitch. The evening news reports "a major attack prevented". The governor congratulates you; a plaque arrives from the ministry.
+
+The Doctor is in court. The cell has been dismantled.
+
+But in a house in Yeşiltepe, the curtains are closed. Few people come to Emre's funeral. The neighborhood is silent; nobody knows what to say.
+
+A week later Nermin Hanım comes to the center. She doesn't shout, she doesn't cry. She just leaves a photo on your desk: a boy smiling at his high school graduation.
+
+— They were the ones who deceived him first, she says. But the last bullet was yours. Know that.
+
+You put the photo in your drawer. You can't throw it away.
+
+*You stopped the attack. But you were too late to save someone.*`},
+end_kacti:{b:(st,fl)=>`The ceremony goes off without a hitch. The square is full of flags. Nobody knows how close it came.
+
+But the Doctor is gone. A month later a camera at a border gate catches him with a fake passport. By the time the photo reaches the center, he's long across.
+
+${terorEmre71(fl)==='safe'?'Emre gives a statement. He lays out the Doctor\'s whole network; cells in two more provinces are dismantled.':terorEmre71(fl)==='lost'?'Emre went with him. Every night Nermin Hanım waits at her door.':'The rest of the cell was caught.'}
+
+The Doctor's photo hangs on the center's wall in a red frame. You look at it every morning.
+
+One day Selin comes over:
+
+— He'll come back one day, she says. And on that day, we'll be here too.
+
+*You saved this morning. But the war isn't over.*`},
+end_saldiri:{b:`08:56. The minibus smashes through the checkpoint. The snipers open fire; the vehicle hits a wall a hundred meters short of the square.
+
+The explosion shakes the main avenue. The square is spared. But a bus stop on the avenue is not.
+
+Until evening the TV channels show the same images. Queues to give blood outside the hospitals.
+
+A week later an inquiry begins. The press debates every decision you made. The ones you got right, and the ones you got wrong.
+
+Selin puts her resignation letter on your desk. You tear it up.
+
+— We're not done yet, you say. Your voice doesn't convince even you.
+
+*You tried to do everything right. But the enemy only had to be lucky once.*`},
+end_ifsa:{b:`The morning papers' headline is your name.
+
+The Cousin's identity, raid footage, internal messages. All of it hits the internet overnight. The public is angry, the politicians angrier. Everyone wants someone to blame.
+
+At noon the governor removes you from duty. The operation is handed to another team; it will take them three days just to read the file.
+
+On the holiday morning you sit at home in front of the TV. The ceremony is live. With every passing minute your hands sweat more.
+
+Nothing happens. Maybe the Doctor is just waiting.
+
+*In a terror investigation, trust is as valuable as evidence. Yours ran out.*`}
+}};
+})();
+
+/* =====================================================================
+   v71 · 1.1.27 · Yorumlardan gelen istekler
+   1) Rütbeye göre olaylar: üst rütbede er/koğuş olayları gelmez,
+      üst subay/general ve devlet zirvesine özel olaylar gelir.
+      General ve üstünde koğuş yerine kurmay heyeti.
+   2) Telsiz: taktik kumanda ve 3D çatışmada birliğe telsizle emir.
+   3) Deniz Kuvvetleri: harekât kıyı şehrinde geçer.
+   4) Harekât çeşitliliği: en uzun süredir oynanmayan görev önce gelir.
+   ===================================================================== */
+
+/* ---------- 1) RÜTBEYE GÖRE OLAYLAR ---------- */
+(function(){
+ /* v48 bunların 11–17 arası komutan sürümlerini veriyor; devlet zirvesinde hiç gelmesin */
+ const LOW={'Koğuşta provokasyon':18,'Yağmurda talim':18,'Birlikler arası atış yarışması':18,'Koğuş arkadaşı':18,'Gece alarmı':18,'Sürpriz teftiş':18,'Takdir':18,'Bayram izni':18,'Silah bakım denetimi':18};
+ if(typeof EV!=='undefined')EV.forEach(e=>{const s=String(e.f0||e.f);for(const t in LOW){if(s.includes("ti:'"+t+"'")){const lim=LOW[t],c0=e.c;e.c=()=>S.rank<lim&&c0();break}}});
+ const tr=n=>()=>{S.trust=clamp(S.trust+n)};
+ const HI=[
+  ['Kurmay toplantısı','Haftalık kurmay toplantısında iki albayın harekât planları çatıştı. Son söz sende.',[['Planları birleştir, iki ekibi ortak çalıştır',{lider:2,strat:1}],['Daha cesur planı seç',{strat:2,hirs:2}]]],
+  ['Şehit ailesi ziyareti','Birliğinden bir askerin ailesini ziyaret ettin. Babası elini sıkıp uzun süre bırakmadı.',[['Aileye her zaman ulaşabilecekleri bir numara bırak',{mental:-3,lider:2},tr(3)],['Kısa tut, duygularının seni dağıtmasına izin verme',{mental:-6,disiplin:1}]]],
+  ['Basına sızan rapor','Bir gazete, karargâhındaki bir tatbikat raporunu yayımladı. Bilgi içeriden çıkmış olmalı.',[['Sessiz bir iç soruşturma başlat',{strat:2}],['Basın açıklaması yap, şeffaf ol',{lider:2,mental:-2}]]],
+  ['Sınır karakolu teftişi','Helikopterle uzak bir sınır karakoluna indin. Askerler seni görünce toparlandı, ama erzak deposu yarı boş.',[['Lojistik komutanını hemen ara, sorunu bugün çöz',{lider:2},tr(4)],['Askerlerle birlikte yemek ye, dertlerini dinle',{mental:5,lider:1}]]],
+  ['Yabancı askerî heyet','Müttefik bir ülkenin generalleri ortak tatbikat önerisiyle karargâhına geldi.',[['Kabul et, ayrıntıları kurmaylar çalışsın',{strat:1,lider:1}],['Önce kendi hazırlığımızı tamamlayalım',{disiplin:2}]]],
+  ['Bütçe kesintisi','Bakanlık, komutanlığının bütçesinden yüzde on kesinti istiyor.',[['Tatbikatlardan kıs, teçhizata dokunma',{strat:2}],['Başkente git, kesintiye itiraz et',{hirs:3,lider:1}]]],
+  ['Gece brifingi','Saat 02:40\'ta istihbarat başkanı aradı: sınırın ötesinde olağan dışı bir telsiz trafiği var.',[['Birlikleri teyakkuza al',{disiplin:2},()=>{S.fatigue=clamp(S.fatigue+8)}],['İzlemeye devam edin, panik yok',{strat:2}]]],
+  ['Genç subayın raporu','Bir teğmen, birliğindeki bir yolsuzluğu doğrudan sana yazdı. Komuta zincirini atladığı için ona kızanlar var.',[['Teğmeni koru, iddiayı soruştur',{lider:2,disiplin:1},tr(2)],['Raporu komuta zincirine geri gönder',{disiplin:2,mental:-2}]]],
+ ];
+ const TOP=[
+  ['Kabine krizi','Savunma ve maliye bakanları toplantıda birbirine girdi. İkisi de senden destek bekliyor.',[['Savunmadan yana ol',{hirs:2,strat:1}],['İkisini de dinle, orta yol bul',{lider:3}]]],
+  ['Uluslararası zirve','Bir uluslararası zirvede yabancı bir lider kameraların önünde ülkeni eleştirdi.',[['Sakin ama sert bir cevap ver',{lider:2,disiplin:1}],['Görmezden gel, ikili görüşmede konuş',{strat:2}]]],
+  ['Şehit cenazesi','Sınırda iki asker şehit oldu. Cenaze törenine katılıp katılmayacağın soruluyor.',[['Törene katıl, ailelerle tek tek görüş',{mental:-5,lider:3}],['Bir bakanı gönder, sen kriz masasında kal',{strat:2,mental:-2}]]],
+  ['Darbe söylentisi','İstihbarat, bazı üst rütbeli subayların gizli toplantılar yaptığını bildirdi.',[['Sessizce izlemeye al',{strat:2}],['İsimleri derhal görevden al',{hirs:3,disiplin:1}]]],
+  ['Canlı yayında soru','Canlı yayında bir gazeteci sınır ötesi harekâtların maliyetini sordu.',[['Rakamları açıkça paylaş',{lider:2}],['Güvenlik gerekçesiyle ayrıntı verme',{disiplin:2,mental:-1}]]],
+  ['Savunma sanayii projesi','Yerli insansız hava aracı projesi için ek bütçe isteniyor.',[['Onayla, yerli üretim önceliğimiz',{strat:2,hirs:1}],['Önce test sonuçlarını görelim',{disiplin:2}]]],
+  ['Gece yarısı telefonu','Gece yarısı komşu ülkenin lideri seni aradı. Sınırdaki gerginliği düşürmek istiyor.',[['Görüşmeyi kabul et, kanal açık kalsın',{lider:2,mental:3}],['Önce somut bir adım atsınlar',{hirs:2,strat:1}]]],
+  ['Bayram ziyareti','Bayramda sınır birliklerini ziyaret ettin ve askerlerle aynı sofraya oturdun.',null,{mental:8,lider:1}],
+ ];
+ const mk=(L,cond)=>L.forEach(([ti,b,ch,e])=>EV.push({c:cond,f:()=>(ch?{ti,body:'<p>'+b+'</p>',ch}:{ti,body:'<p>'+b+'</p>',e})}));
+ if(typeof EV!=='undefined'){mk(HI,()=>S.rank>=11&&S.rank<18);mk(TOP,()=>S.rank>=18);}
+})();
+
+/* yemekhane/koğuş planları subaydan sonra gelmez */
+if(typeof kplanEvent==='function'){const _kp=kplanEvent;kplanEvent=function(){if(S&&S.rank>=8)return;return _kp.apply(this,arguments)}}
+
+/* General ve üstü: koğuş yerine kurmay heyeti */
+const KUR71=[['yemek','Kurmay yemeği','Ruh hali · Liderlik',800],['ziyaret','Birlik ziyareti','Güven · Ruh hali',0],['harp','Harp oyunu oturumu','Strateji +',0],['kosu','Sabah koşusu','Güç · Dayanıklılık',0]];
+{const _lk=lifeKogus;lifeKogus=function(){if(!S||S.rank<14)return _lk.apply(this,arguments);S.kd=S.kd||{};
+ return `<div class="card hero"><div class="sec-h"><h2>Kurmay heyetin</h2></div><p class="small muted">Artık koğuşun değil, kurmay heyetin var. Onlarla geçirdiğin zaman stratejini, liderliğini ve birliklerin sana güvenini etkiler.</p></div>
+ <div class="sec-t">Kurmay etkinlikleri · 1 eylem</div><div class="tiles">${KUR71.map(([k,n,d,c])=>`<button class="tile" data-a="kog" data-v="k71${k}|0" ${S.kd['k71'+k]===S.day||(c&&S.money<c)?'disabled':''}><b>${esc(n)}</b><small>${esc(d)}${c?' · '+money(c):''}</small></button>`).join('')}</div>`}}
+{const _ka=kogusAct;kogusAct=function(v){const a=String(v).split('|')[0];if(!a.startsWith('k71'))return _ka.apply(this,arguments);
+ S.kd=S.kd||{};if(S.kd[a]===S.day)return toast('Bunu bugün zaten yaptın.');const k=a.slice(3);const it=KUR71.find(x=>x[0]===k);if(!it)return;if(it[3]&&S.money<it[3])return toast('Paran yetmiyor.');if(!useAP())return;S.kd[a]=S.day;
+ if(k==='yemek'){S.money-=it[3];addSt('mental',4);addSt('lider',.6);toast('Kurmaylarınla uzun bir akşam yemeği. Masada ilk kez açık açık konuşuldu.')}
+ else if(k==='ziyaret'){S.trust=clamp(S.trust+3);addSt('mental',2);S.fatigue=clamp(S.fatigue+8);toast('Habersiz bir birlik ziyareti. Askerlerin gözündeki şaşkınlık ve gurur görülmeye değerdi.')}
+ else if(k==='harp'){addSt('strat',1);S.fatigue=clamp(S.fatigue+4);toast('Harita masasında üç senaryo oynadınız. Zayıf noktaları önceden gördün.')}
+ else if(k==='kosu'){addSt('guc',.6);addSt('dayan',.6);S.fatigue=clamp(S.fatigue+6);toast('Muhafız timiyle sabah koşusu. Rütbe değişse de nefes aynı.')}
+ save();render()}}
+
+/* ---------- 2) TELSİZ ---------- */
+const RD71={
+ tac:[['moral','Moral konuşması','Birlik hasarı +%25 · 15 sn',35],['baski','Baskı ateşi','Düşman ateşi yavaşlar · 10 sn',30],['kanat','Yandan dolaş','Seçili birlikler hedefi yandan sarar',25],['kesif','Keşif raporu','Hedefler işaretlenir · hasar +%15',40],['sihhiye','Sıhhiye!','Birliklere %25 can · 1 kez',0],['teslim','Düşmana: Teslim ol!','Zayıflamış düşman teslim olabilir',45]],
+ fps:[['moral','Moral konuşması','Tim hasarı +%60 · 15 sn',35],['havan','Havan desteği','Hattaki düşmanlara üç atım · hat başına 1',0],['sihhiye','Sıhhiye!','Can +40 · 1 kez',0],['teslim','Düşmana: Teslim ol!','Zayıflamış düşman teslim olabilir',40]],
+ L:{moral:['Herkes beni dinlesin! Bu hattı geri vermiyoruz. Yanınızdayım!','Emredersiniz komutanım! Sonuna kadar!'],
+  baski:['Tüm birlikler, hedefe baskı ateşi! Başlarını kaldırmasınlar!','Anlaşıldı, baskı ateşi açılıyor!'],
+  kanat:['Seçili birlikler yandan dolaşsın, hedefi yandan sarın!','Anlaşıldı, yan tarafa kayıyoruz.'],
+  kesif:['Keşif, hedeflerin yerini teyit edin!','Hedefler işaretlendi komutanım, koordinatlar sizde.'],
+  sihhiye:['Sıhhiye! Yaralıları hemen geri taşıyın!','Sıhhiye yolda, yaralılar toplanıyor.'],
+  havan:['Havan ekibi, önümüzdeki hatta üç atım ateş!','Anlaşıldı, mermiler yolda!'],
+  teslim:['Düşman birliklerine! Kuşatıldınız, silahları bırakın!','Ateş etmeyin! Teslim oluyoruz!','Teslim olmayacağız!']}
+};
+const SND71=(function(){let ctx=null,nb=null;const on=()=>{try{return localStorage.getItem('by_music')!=='0'}catch(e){return true}};
+ function init(){if(ctx||!on())return;try{ctx=new (window.AudioContext||window.webkitAudioContext)();nb=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){ctx=null}}
+ function cr(dur,v){init();if(!ctx)return;try{const t=ctx.currentTime,s=ctx.createBufferSource();s.buffer=nb;const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=1700;f.Q.value=1.2;const g=ctx.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(ctx.destination);s.start(t);s.stop(t+dur+.02)}catch(e){}}
+ function beep(){init();if(!ctx)return;try{const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=1250;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.1)}catch(e){}}
+ return {key(){beep();cr(.22,.18)},rx(){cr(.3,.14);setTimeout(beep,260)}}})();
+function rdT71(s){try{return (typeof tr1==='function'&&typeof LANG!=='undefined'&&LANG!=='tr')?(tr1(s,['tr','en','ja','es','fr','de'].indexOf(LANG))||s):s}catch(e){return s}}
+function rdSay71(host,who,txt,who2,txt2){let el=host.querySelector('.rds71');if(!el){el=document.createElement('div');el.className='rds71';host.appendChild(el)}
+ clearTimeout(el._t);clearTimeout(el._t2);SND71.key();el.innerHTML=`<div><b>${esc(rdT71(who))}:</b> ${esc(rdT71(txt))}</div>`;el.classList.add('on');
+ if(txt2)el._t2=setTimeout(()=>{SND71.rx();el.innerHTML+=`<div class="r2"><b>${esc(rdT71(who2))}:</b> ${esc(rdT71(txt2))}</div>`},1100);
+ el._t=setTimeout(()=>el.classList.remove('on'),txt2?4600:3200)}
+function rdPanel71(host,mode,g){let p=host.querySelector('.rdp71');if(p){p.remove();return}
+ p=document.createElement('div');p.className='rdp71';const L=RD71[mode];
+ p.innerHTML=`<div class="rdh71"><b>TELSİZ</b><button class="rdx71" data-rx="1">✕</button></div>`+L.map(([k,n,d])=>`<button class="rdc71" data-rc="${k}"><b>${esc(rdT71(n))}</b><i>${esc(rdT71(d))}</i><s class="rdcd71" data-cd="${k}"></s></button>`).join('');
+ host.appendChild(p);SND71.key();
+ p.addEventListener('click',e=>{if(e.target.closest('[data-rx]')){p.remove();return}const b=e.target.closest('[data-rc]');if(!b||b.disabled)return;(mode==='tac'?rdTac71:rdFps71)(b.dataset.rc,host,g);rdRefresh71(host,mode,g);setTimeout(()=>{const q=host.querySelector('.rdp71');if(q)q.remove()},350)});
+ rdRefresh71(host,mode,g)}
+function rdRefresh71(host,mode,g){const p=host.querySelector('.rdp71');if(!p||!g)return;g.rd=g.rd||{cd:{},used:{}};
+ RD71[mode].forEach(([k,n,d,cd])=>{const b=p.querySelector(`[data-rc="${k}"]`);const s=p.querySelector(`[data-cd="${k}"]`);if(!b)return;const left=g.rd.cd[k]||0;const used=(cd===0)&&g.rd.used[k];
+  b.disabled=!!(left>0||used);if(s)s.textContent=used?rdT71('Kullanıldı'):left>0?Math.ceil(left)+' sn':rdT71('Hazır')})}
+function rdTick71(g,dt){if(!g||!g.rd)return;const c=g.rd.cd;for(const k in c){c[k]=Math.max(0,c[k]-dt)}const B=g.rd.b||(g.rd.b={});for(const k in B)B[k]=Math.max(0,B[k]-dt)}
+
+/* taktik kumanda */
+function rdTac71(k,host,g){g.rd=g.rd||{cd:{},used:{}};const def=RD71.tac.find(x=>x[0]===k);if(def[3])g.rd.cd[k]=def[3];else g.rd.used[k]=1;const B=g.rd.b||(g.rd.b={});const Lx=RD71.L[k];
+ const alive=g.own.filter(u=>u.hp>0),foes=g.foe.filter(u=>u.hp>0);
+ if(k==='moral')B.moral=15;
+ if(k==='baski')B.baski=10;
+ if(k==='kesif'){B.kesif=12;[0,800,1600].forEach(ms=>setTimeout(()=>{if(G57===g)foes.filter(u=>u.d.obj&&u.hp>0).forEach(u=>g.marks.push({x:u.x,y:u.y,t:.8,k:'atk'}))},ms))}
+ if(k==='sihhiye')alive.forEach(u=>{u.hp=Math.min(u.mx,u.hp+u.mx*.25);g.fx.push({k:'txt',x:u.x,y:u.y,t:1.2,v:'+'+Math.round(u.mx*.25)})});
+ if(k==='kanat'){const sel=alive.filter(u=>u.sel&&u.d.d!=='air');const grp=sel.length?sel:alive.filter(u=>u.d.d!=='air');const obj=foes.find(u=>u.d.obj)||foes[0];
+  if(obj)grp.forEach((u,i)=>{const side=u.x<obj.x?-1:1;u.tx=Math.max(.05,Math.min(.95,obj.x+side*(.17+i*.03)));u.ty=Math.max(.05,Math.min(.95,obj.y+.06));u.tgt=null;u.hide=0;u.fl71=10});
+  if(obj)g.marks.push({x:obj.x,y:obj.y+.06,t:.8,k:'mv'})}
+ if(k==='teslim'){const oh=alive.reduce((a,u)=>a+u.hp,0),fh=foes.reduce((a,u)=>a+u.hp,0)||1;const p=Math.max(.1,Math.min(.8,oh/(oh+fh)*1.2-.15));
+  const weak=foes.filter(u=>!u.d.obj&&u.hp<u.mx*.55);let n=0;weak.forEach(u=>{if(Math.random()<p){u.hp=0;n++;g.fx.push({k:'txt',x:u.x,y:u.y,t:1.8,v:'TESLİM OLDU'})}});
+  if(n){rdSay71(host,'KOMUTAN',Lx[0],'DÜŞMAN',Lx[1]);return}B.enr=8;rdSay71(host,'KOMUTAN',Lx[0],'DÜŞMAN',Lx[2]);return}
+ rdSay71(host,'KOMUTAN',Lx[0],'TİM',Lx[1])}
+if(typeof tacUI57==='function'){
+ const _ui=tacUI57;tacUI57=function(){_ui.apply(this,arguments);const el=document.getElementById('tac57');if(!el)return;const bt=el.querySelector('.tbtns57');if(!bt)return;
+  bt.classList.add('t5');const b=document.createElement('button');b.id='tb_rd71';b.innerHTML='<b>TELSİZ</b><i>'+esc(rdT71('Emir ver'))+'</i>';bt.insertBefore(b,bt.querySelector('#tb_ret'));
+  b.addEventListener('click',e=>{e.stopPropagation();rdPanel71(el,'tac',G57)})};
+ const _sh=tacShoot57;tacShoot57=function(u,e,mul){_sh.apply(this,arguments);const g=G57;if(!g||!g.rd||!g.rd.b)return;const B=g.rd.b;const p=g.pr[g.pr.length-1];if(!p)return;
+  if(u.own){if(B.moral>0)p.dmg*=1.25;if(B.kesif>0)p.dmg*=1.15}else if(B.enr>0)p.dmg*=1.1};
+ const _up=tacUpd57;tacUpd57=function(dt){const g=G57;if(g&&g.rd){rdTick71(g,dt);const B=g.rd.b||{};if(B.baski>0)g.foe.forEach(u=>{if(u.hp>0)u.cd+=dt*.55});
+   if(!g._rdr||(g._rdr-=dt)<=0){g._rdr=.5;const el=document.getElementById('tac57');if(el)rdRefresh71(el,'tac',g)}}
+  const r=_up.apply(this,arguments);const g2=G57;
+  if(g2&&!g2.done)g2.own.forEach(u=>{if(u.fl71>0){u.fl71-=dt;if(u.hp>0&&u.tx!=null&&!u.hide){const dx=u.tx-u.x,dy=u.ty-u.y,l=Math.hypot(dx,dy)||1;const s=u.d.spd*dt*.9;u.x+=dx/l*Math.min(s,l);u.y+=dy/l*Math.min(s,l)}}});
+  return r};
+}
+
+/* 3D çatışma */
+function rdFps71(k,host,g){g.rd=g.rd||{cd:{},used:{}};const def=RD71.fps.find(x=>x[0]===k);const Lx=RD71.L[k];const B=g.rd.b||(g.rd.b={});
+ if(k==='havan'){if(g.rd.hv===g.stage)return;g.rd.hv=g.stage}else if(def[3])g.rd.cd[k]=def[3];else g.rd.used[k]=1;
+ if(k==='moral'){B.moral=15;g.hp=Math.min(100,g.hp+10)}
+ if(k==='sihhiye')g.hp=Math.min(100,g.hp+40);
+ if(k==='havan'){setTimeout(()=>{const G=F58;if(!G||G.done)return;const L=G.en.filter(e=>e.hp>0).slice(0,3);L.forEach((e,i)=>setTimeout(()=>{if(F58&&e.hp>0){try{SND58.boom()}catch(_){}G.shake=Math.max(G.shake||0,.8);fpsTeamDmg58(e,e.d&&e.d.kind==='veh'?e.hp*.6:e.hp+1,0)}},i*420))},2200)}
+ if(k==='teslim'){const al=g.en.filter(e=>e.hp>0&&!(e.d&&(e.d.kind==='veh'||e.d.boss)));const p=Math.max(.15,Math.min(.75,g.hp/100*.6+(g.tk||0)*.03));let n=0;
+  al.forEach(e=>{const mx=(e.d&&e.d.hp)||e.mx||100;if(e.hp<mx*.75&&Math.random()<p&&n<2){n++;fpsTeamDmg58(e,e.hp+1,0);g.toast={s:rdT71('TESLİM OLDU'),t:1.6}}});
+  if(!n&&al.length&&Math.random()<p*.6){const e=al[0];fpsTeamDmg58(e,e.hp+1,0);n=1;g.toast={s:rdT71('TESLİM OLDU'),t:1.6}}
+  rdSay71(host,'KOMUTAN',Lx[0],'DÜŞMAN',n?Lx[1]:Lx[2]);return}
+ rdSay71(host,'KOMUTAN',Lx[0],'TİM',Lx[1])}
+if(typeof fpsUI58==='function'){
+ const _fu=fpsUI58;fpsUI58=function(){_fu.apply(this,arguments);const st=document.getElementById('fpsr58');if(!st)return;const b=document.createElement('button');b.id='frd71';b.className='fsm58 frd71';b.innerHTML='<b>TELSİZ</b><i>'+esc(rdT71('Emir ver'))+'</i>';st.appendChild(b);
+  b.addEventListener('click',e=>{e.stopPropagation();rdPanel71(st,'fps',F58)})};
+ const _td=fpsTeamDmg58;fpsTeamDmg58=function(e,dm,head){const g=F58;if(g&&g.rd&&g.rd.b&&g.rd.b.moral>0)dm*=1.6;return _td.call(this,e,dm,head)};
+ const _fp=fpsUpd58;fpsUpd58=function(dt){const g=F58;if(g&&g.rd){rdTick71(g,dt);if(!g._rdr||(g._rdr-=dt)<=0){g._rdr=.5;const st=document.getElementById('fpsr58');if(st)rdRefresh71(st,'fps',g)}}return _fp.apply(this,arguments)};
+}
+(function(){const css=`.tbtns57.t5{grid-template-columns:repeat(5,1fr)}.tbtns57.t5 button b{font-size:13px;letter-spacing:.06em}
+#tb_rd71{border-color:rgba(143,209,106,.6)}
+.rdp71{position:absolute;z-index:6;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);width:min(330px,calc(100% - 20px));max-height:70%;overflow:auto;background:rgba(10,12,8,.94);border:1px solid rgba(143,209,106,.5);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.fps58 .rdp71{bottom:60px;right:calc(max(16px,env(safe-area-inset-right,0px)) + 196px);width:300px;max-height:calc(100% - 70px)}
+.rdh71{display:flex;align-items:center;justify-content:space-between;padding:2px 4px}.rdh71 b{font-family:'Barlow Condensed',sans-serif;letter-spacing:.16em;color:#8fd16a}
+.rdx71{background:none;border:0;color:inherit;font-size:16px;padding:2px 8px}
+.rdc71{position:relative;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid rgba(243,234,210,.18);background:rgba(28,29,22,.92);color:inherit}
+.rdc71 b{display:block;font-size:14px}.rdc71 i{display:block;font-style:normal;font-size:11px;opacity:.7;margin-top:1px}
+.rdc71 s{position:absolute;right:10px;top:9px;text-decoration:none;font-size:11px;color:#8fd16a}.rdc71:disabled{opacity:.45}.rdc71:disabled s{color:#e2bf63}
+.rds71{position:absolute;z-index:7;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translate(-50%,-8px);width:min(520px,calc(100% - 24px));background:rgba(8,10,6,.9);border-left:3px solid #8fd16a;border-radius:8px;padding:8px 12px;font-size:13px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.rds71.on{opacity:1;transform:translate(-50%,0)}.rds71 b{color:#8fd16a;font-family:'Barlow Condensed',sans-serif;letter-spacing:.08em}.rds71 .r2{margin-top:4px}.rds71 .r2 b{color:#e2bf63}
+.fps58 .rds71{top:54px}
+.frd71{right:calc(max(16px,env(safe-area-inset-right,0px)) + 116px);bottom:174px;border-color:rgba(143,209,106,.6)}`;
+ try{const s=document.createElement('style');s.textContent=css;document.head.appendChild(s)}catch(e){}})();
+
+/* ---------- 3) DENİZ KUVVETLERİ: KIYI ŞEHİRLERİ ---------- */
+const KIYI71={TR:['İstanbul','İzmir','Antalya','Trabzon'],ABD:['New York','Houston','Los Angeles','Seattle','Norfolk'],RUS:['St. Petersburg','Murmansk','Rostov','Vladivostok'],CIN:['Şanghay','Guangzhou'],ALM:['Hamburg','Kiel'],
+ IGB:['Londra','Glasgow','Edinburgh','Cardiff','Belfast','Plymouth','Newcastle','Aberdeen'],FRA:['Marsilya','Brest','Bordeaux','Nantes','Toulon'],JPN:['Tokyo','Osaka','Nagoya','Sapporo','Fukuoka','Hiroşima','Sendai','Niigata','Kagoşima'],
+ PAK:['Karaçi','Gwadar'],ISR:['Tel Aviv (Kirya)','Hayfa','Eilat','Aşdod'],ITA:['Napoli','Venedik','Bari','Palermo','Cagliari','La Spezia'],SUR:['Lazkiye','Tartus'],AZE:['Bakü','Sumgayıt','Lenkeran']};
+if(typeof threatInfo==='function'){const _ti=threatInfo;threatInfo=function(){const r=_ti.apply(this,arguments);try{if(B().k!=='deniz')return r;
+  const coast=n=>(KIYI71[n]||[]);const isC=(n,c)=>coast(n).includes(c[0]);
+  if(isC(r.cn,r.city))return r;
+  let cn=r.cn;if(!coast(cn).length){cn=S.nation;r.saha='yurtici'}if(!coast(cn).length)return r;
+  const C=NAT[cn].cities.filter(c=>isC(cn,c));const fresh=C.filter(c=>!(S.citySeen||[]).includes(c[0]));const city=pick(fresh.length?fresh:C);
+  r.cn=cn;r.city=city;r.th=[city[0]+' açıkları',city[1]+(R()-.5)*.6,city[2]+(R()-.5)*.6];if(r.saha!=='yurtici')r.th=[NAT[cn].n+' kıyıları',city[1]+(R()-.5)*.6,city[2]+(R()-.5)*.6];
+  S.citySeen=[...(S.citySeen||[]).filter(x=>x!==r.city[0]),city[0]].slice(-5)}catch(e){}return r}}
+
+/* ---------- 4) HAREKÂT ÇEŞİTLİLİĞİ ---------- */
+if(typeof pickOp==='function'){const _po=pickOp;pickOp=function(){if(!S)return _po.apply(this,arguments);
+ try{const H=S.opHist=S.opHist||(S.opSeen||[]).slice();const t=T(),k=B().k;let pool=OPS.filter(o=>o.k.includes(k)&&t>=o.t[0]&&t<=o.t[1]);if(!pool.length)pool=OPS.filter(o=>t>=o.t[0]&&t<=o.t[1]);
+  const last=id=>{const i=H.lastIndexOf(id);return i<0?-1:i};const ord=pool.slice().sort((a,b)=>last(a.id)-last(b.id));const keep=Math.max(1,Math.ceil(ord.length/2));
+  S.opSeen=ord.slice(keep).map(o=>o.id)}catch(e){}
+ const r=_po.apply(this,arguments);
+ try{if(S.op&&S.op.id){S.opHist=[...(S.opHist||[]).filter(x=>x!==S.op.id),S.op.id].slice(-60)}}catch(e){}
+ /* zincir harekâtı da kıyıda geçsin */
+ try{const o=S.op;if(o&&B().k==='deniz'&&o.city&&KIYI71[o.cn]&&!KIYI71[o.cn].includes(o.city[0])){const C=NAT[o.cn].cities.filter(c=>KIYI71[o.cn].includes(c[0]));if(C.length){const c=pick(C);o.city=c;o.thr=[(o.cn===S.nation?c[0]+' açıkları':NAT[o.cn].n+' kıyıları'),c[1]+(R()-.5)*.6,c[2]+(R()-.5)*.6]}}}catch(e){}
+ return r}}
+
+i18Add(`
+Kurmay toplantısı|Staff meeting|幕僚会議|Reunión del Estado Mayor|Réunion d'état-major|Stabsbesprechung
+Haftalık kurmay toplantısında iki albayın harekât planları çatıştı. Son söz sende.|At the weekly staff meeting, two colonels' operation plans clashed. The final word is yours.|週例の幕僚会議で、二人の大佐の作戦計画が対立した。最終判断は君に委ねられている。|En la reunión semanal del Estado Mayor chocaron los planes de dos coroneles. La última palabra es tuya.|Lors de la réunion hebdomadaire d'état-major, les plans de deux colonels se sont opposés. Le dernier mot te revient.|In der wöchentlichen Stabsbesprechung prallten die Einsatzpläne zweier Oberste aufeinander. Das letzte Wort hast du.
+Planları birleştir, iki ekibi ortak çalıştır|Merge the plans and make both teams work together|計画を統合し、両チームを協力させる|Combina los planes y haz que ambos equipos trabajen juntos|Fusionne les plans et fais travailler les deux équipes ensemble|Pläne zusammenführen, beide Teams gemeinsam arbeiten lassen
+Daha cesur planı seç|Choose the bolder plan|より大胆な計画を選ぶ|Elige el plan más audaz|Choisis le plan le plus audacieux|Den kühneren Plan wählen
+Şehit ailesi ziyareti|Visiting a fallen soldier's family|戦死者の遺族を訪問|Visita a la familia de un caído|Visite à la famille d'un soldat tombé|Besuch bei der Familie eines Gefallenen
+Birliğinden bir askerin ailesini ziyaret ettin. Babası elini sıkıp uzun süre bırakmadı.|You visited the family of a soldier from your unit. His father shook your hand and held on for a long time.|部隊の兵士の遺族を訪ねた。父親は君の手を握り、長い間離さなかった。|Visitaste a la familia de un soldado de tu unidad. Su padre te estrechó la mano y no la soltó en mucho rato.|Tu as rendu visite à la famille d'un soldat de ton unité. Son père t'a serré la main longtemps sans la lâcher.|Du hast die Familie eines Soldaten deiner Einheit besucht. Sein Vater drückte dir die Hand und ließ sie lange nicht los.
+Aileye her zaman ulaşabilecekleri bir numara bırak|Leave the family a number they can always reach|いつでも連絡できる番号を家族に渡す|Deja a la familia un número al que siempre puedan llamar|Laisse à la famille un numéro qu'elle pourra toujours joindre|Der Familie eine Nummer geben, unter der sie dich immer erreicht
+Kısa tut, duygularının seni dağıtmasına izin verme|Keep it short; don't let your emotions break you|手短に済ませ、感情に飲まれないようにする|Sé breve; no dejes que las emociones te desarmen|Fais court ; ne laisse pas tes émotions te submerger|Kurz halten, die Gefühle nicht überhandnehmen lassen
+Basına sızan rapor|Report leaked to the press|報道に漏れた報告書|Informe filtrado a la prensa|Rapport divulgué à la presse|An die Presse durchgesickerter Bericht
+Bir gazete, karargâhındaki bir tatbikat raporunu yayımladı. Bilgi içeriden çıkmış olmalı.|A newspaper published an exercise report from your headquarters. The leak must have come from inside.|ある新聞が君の司令部の演習報告を掲載した。情報は内部から漏れたに違いない。|Un periódico publicó un informe de maniobras de tu cuartel general. La filtración tuvo que salir de dentro.|Un journal a publié un rapport d'exercice de ton quartier général. La fuite vient forcément de l'intérieur.|Eine Zeitung hat einen Übungsbericht aus deinem Hauptquartier veröffentlicht. Das Leck muss von innen kommen.
+Sessiz bir iç soruşturma başlat|Start a quiet internal investigation|内密に内部調査を始める|Inicia una investigación interna discreta|Lance une enquête interne discrète|Eine stille interne Untersuchung einleiten
+Basın açıklaması yap, şeffaf ol|Make a press statement and be transparent|記者発表を行い、透明性を示す|Haz una declaración a la prensa y sé transparente|Fais une déclaration à la presse, sois transparent|Eine Presseerklärung abgeben, transparent sein
+Sınır karakolu teftişi|Border outpost inspection|国境哨所の視察|Inspección de un puesto fronterizo|Inspection d'un poste frontière|Inspektion eines Grenzpostens
+Helikopterle uzak bir sınır karakoluna indin. Askerler seni görünce toparlandı, ama erzak deposu yarı boş.|You landed by helicopter at a remote border outpost. The soldiers straightened up when they saw you, but the supply store is half empty.|ヘリで辺境の国境哨所に降り立った。兵士たちは君を見て姿勢を正したが、糧食庫は半分空だ。|Aterrizaste en helicóptero en un remoto puesto fronterizo. Los soldados se cuadraron al verte, pero el almacén de víveres está medio vacío.|Tu as atterri en hélicoptère sur un poste frontière isolé. Les soldats se sont redressés en te voyant, mais le dépôt de vivres est à moitié vide.|Du bist mit dem Hubschrauber an einem abgelegenen Grenzposten gelandet. Die Soldaten nahmen Haltung an, aber das Proviantlager ist halb leer.
+Lojistik komutanını hemen ara, sorunu bugün çöz|Call the logistics commander now and fix it today|すぐに兵站司令官に電話し、今日中に解決する|Llama ya al jefe de logística y resuélvelo hoy|Appelle tout de suite le commandant logistique et règle le problème aujourd'hui|Sofort den Logistikkommandeur anrufen und es heute lösen
+Askerlerle birlikte yemek ye, dertlerini dinle|Eat with the soldiers and listen to their troubles|兵士たちと食事をし、悩みを聞く|Come con los soldados y escucha sus problemas|Mange avec les soldats et écoute leurs soucis|Mit den Soldaten essen und ihnen zuhören
+Yabancı askerî heyet|Foreign military delegation|外国軍事代表団|Delegación militar extranjera|Délégation militaire étrangère|Ausländische Militärdelegation
+Müttefik bir ülkenin generalleri ortak tatbikat önerisiyle karargâhına geldi.|Generals from an allied country came to your headquarters proposing a joint exercise.|同盟国の将官たちが合同演習を提案しに司令部を訪れた。|Generales de un país aliado llegaron a tu cuartel general proponiendo unas maniobras conjuntas.|Des généraux d'un pays allié sont venus à ton quartier général proposer un exercice conjoint.|Generäle eines verbündeten Landes kamen mit dem Vorschlag einer gemeinsamen Übung in dein Hauptquartier.
+Kabul et, ayrıntıları kurmaylar çalışsın|Accept and let the staff work out the details|受け入れ、詳細は幕僚に詰めさせる|Acepta y que el Estado Mayor prepare los detalles|Accepte et laisse l'état-major régler les détails|Annehmen, die Details soll der Stab ausarbeiten
+Önce kendi hazırlığımızı tamamlayalım|Let's finish our own preparations first|まず自軍の準備を整えよう|Primero terminemos nuestra propia preparación|Terminons d'abord nos propres préparatifs|Erst unsere eigene Vorbereitung abschließen
+Bütçe kesintisi|Budget cut|予算削減|Recorte presupuestario|Coupe budgétaire|Budgetkürzung
+Bakanlık, komutanlığının bütçesinden yüzde on kesinti istiyor.|The ministry wants a ten percent cut to your command's budget.|省が君の司令部の予算を10%削減するよう求めている。|El ministerio quiere recortar un diez por ciento el presupuesto de tu mando.|Le ministère exige une coupe de dix pour cent dans le budget de ton commandement.|Das Ministerium will das Budget deines Kommandos um zehn Prozent kürzen.
+Tatbikatlardan kıs, teçhizata dokunma|Cut exercises, don't touch equipment|演習を削り、装備には手をつけない|Recorta maniobras, no toques el equipo|Réduis les exercices, ne touche pas à l'équipement|Bei Übungen sparen, die Ausrüstung nicht antasten
+Başkente git, kesintiye itiraz et|Go to the capital and fight the cut|首都へ行き、削減に異議を唱える|Ve a la capital y oponte al recorte|Va dans la capitale et conteste la coupe|In die Hauptstadt fahren und der Kürzung widersprechen
+Gece brifingi|Night briefing|深夜のブリーフィング|Informe nocturno|Briefing de nuit|Nächtliches Briefing
+Saat 02:40'ta istihbarat başkanı aradı: sınırın ötesinde olağan dışı bir telsiz trafiği var.|At 02:40 the intelligence chief called: there's unusual radio traffic across the border.|午前2時40分、情報部長から電話があった。国境の向こうで異常な無線交信がある。|A las 02:40 llamó el jefe de inteligencia: hay un tráfico de radio inusual al otro lado de la frontera.|À 2 h 40, le chef du renseignement a appelé : trafic radio inhabituel de l'autre côté de la frontière.|Um 02:40 rief der Geheimdienstchef an: ungewöhnlicher Funkverkehr jenseits der Grenze.
+Birlikleri teyakkuza al|Put the units on alert|部隊を警戒態勢に置く|Pon a las unidades en alerta|Mets les unités en alerte|Die Einheiten in Alarmbereitschaft versetzen
+İzlemeye devam edin, panik yok|Keep monitoring, no panic|監視を続けろ、慌てるな|Seguid vigilando, sin pánico|Continuez à surveiller, pas de panique|Weiter beobachten, keine Panik
+Genç subayın raporu|A young officer's report|若い将校の報告|El informe de un joven oficial|Le rapport d'un jeune officier|Der Bericht eines jungen Offiziers
+Bir teğmen, birliğindeki bir yolsuzluğu doğrudan sana yazdı. Komuta zincirini atladığı için ona kızanlar var.|A lieutenant wrote to you directly about corruption in his unit. Some are angry that he skipped the chain of command.|ある少尉が部隊内の不正を直接君に報告してきた。指揮系統を飛び越えたことに腹を立てる者もいる。|Un teniente te escribió directamente sobre una corrupción en su unidad. Algunos están molestos porque se saltó la cadena de mando.|Un lieutenant t'a écrit directement au sujet d'une affaire de corruption dans son unité. Certains lui en veulent d'avoir court-circuité la chaîne de commandement.|Ein Leutnant hat dir direkt über Korruption in seiner Einheit geschrieben. Manche sind verärgert, dass er den Dienstweg übergangen hat.
+Teğmeni koru, iddiayı soruştur|Protect the lieutenant and investigate|少尉を守り、疑惑を調査する|Protege al teniente e investiga la denuncia|Protège le lieutenant et enquête|Den Leutnant schützen und der Sache nachgehen
+Raporu komuta zincirine geri gönder|Send the report back down the chain of command|報告を指揮系統に差し戻す|Devuelve el informe a la cadena de mando|Renvoie le rapport à la chaîne de commandement|Den Bericht an den Dienstweg zurückgeben
+Kabine krizi|Cabinet crisis|内閣の危機|Crisis de gabinete|Crise gouvernementale|Kabinettskrise
+Savunma ve maliye bakanları toplantıda birbirine girdi. İkisi de senden destek bekliyor.|The defense and finance ministers clashed in the meeting. Both expect your support.|国防相と財務相が会議で衝突した。二人とも君の支持を期待している。|Los ministros de Defensa y Hacienda se enfrentaron en la reunión. Ambos esperan tu apoyo.|Les ministres de la Défense et des Finances se sont affrontés en réunion. Tous deux attendent ton soutien.|Verteidigungs- und Finanzminister sind in der Sitzung aneinandergeraten. Beide erwarten deine Unterstützung.
+Savunmadan yana ol|Side with defense|国防側につく|Ponte del lado de Defensa|Prends le parti de la Défense|Dich auf die Seite der Verteidigung stellen
+İkisini de dinle, orta yol bul|Hear both out and find a middle way|両者の話を聞き、妥協点を探る|Escucha a ambos y busca un término medio|Écoute-les tous les deux et trouve un compromis|Beide anhören und einen Mittelweg finden
+Uluslararası zirve|International summit|国際サミット|Cumbre internacional|Sommet international|Internationaler Gipfel
+Bir uluslararası zirvede yabancı bir lider kameraların önünde ülkeni eleştirdi.|At an international summit, a foreign leader criticized your country in front of the cameras.|国際サミットで、外国の指導者がカメラの前で君の国を批判した。|En una cumbre internacional, un líder extranjero criticó a tu país ante las cámaras.|Lors d'un sommet international, un dirigeant étranger a critiqué ton pays devant les caméras.|Auf einem internationalen Gipfel kritisierte ein ausländischer Staatschef dein Land vor laufenden Kameras.
+Sakin ama sert bir cevap ver|Give a calm but firm reply|冷静だが毅然と応じる|Responde con calma pero con firmeza|Réponds calmement mais fermement|Ruhig, aber deutlich antworten
+Görmezden gel, ikili görüşmede konuş|Ignore it and raise it in a bilateral meeting|無視して、二国間会談で話す|Ignóralo y háblalo en una reunión bilateral|Ignore-le et parles-en en tête-à-tête|Ignorieren und im bilateralen Gespräch ansprechen
+Şehit cenazesi|Funeral of the fallen|戦死者の葬儀|Funeral de los caídos|Funérailles des soldats tombés|Beerdigung der Gefallenen
+Sınırda iki asker şehit oldu. Cenaze törenine katılıp katılmayacağın soruluyor.|Two soldiers fell at the border. You are asked whether you will attend the funeral.|国境で兵士二人が戦死した。葬儀に参列するかどうか問われている。|Dos soldados cayeron en la frontera. Te preguntan si asistirás al funeral.|Deux soldats sont tombés à la frontière. On te demande si tu assisteras aux funérailles.|Zwei Soldaten sind an der Grenze gefallen. Man fragt dich, ob du zur Trauerfeier kommst.
+Törene katıl, ailelerle tek tek görüş|Attend and meet each family personally|葬儀に参列し、遺族一人ひとりと話す|Asiste y habla con cada familia en persona|Assiste à la cérémonie et rencontre chaque famille|Teilnehmen und mit jeder Familie einzeln sprechen
+Bir bakanı gönder, sen kriz masasında kal|Send a minister; stay at the crisis desk|大臣を派遣し、自分は危機対策室に残る|Envía a un ministro y quédate en la mesa de crisis|Envoie un ministre, reste à la cellule de crise|Einen Minister schicken, selbst am Krisentisch bleiben
+Darbe söylentisi|Coup rumors|クーデターの噂|Rumores de golpe|Rumeurs de coup d'État|Putschgerüchte
+İstihbarat, bazı üst rütbeli subayların gizli toplantılar yaptığını bildirdi.|Intelligence reports that some senior officers have been holding secret meetings.|情報機関が、一部の高級将校が秘密会合を開いていると報告した。|Inteligencia informa de que algunos altos oficiales celebran reuniones secretas.|Le renseignement signale que des officiers supérieurs tiennent des réunions secrètes.|Der Geheimdienst meldet, dass einige hohe Offiziere geheime Treffen abhalten.
+Sessizce izlemeye al|Quietly put them under surveillance|密かに監視下に置く|Ponlos bajo vigilancia discretamente|Place-les discrètement sous surveillance|Sie still überwachen lassen
+İsimleri derhal görevden al|Remove them from duty at once|名前の挙がった者を直ちに解任する|Destitúyelos de inmediato|Relève-les immédiatement de leurs fonctions|Die Genannten sofort absetzen
+Canlı yayında soru|A question on live TV|生放送での質問|Una pregunta en directo|Une question en direct|Eine Frage live im Fernsehen
+Canlı yayında bir gazeteci sınır ötesi harekâtların maliyetini sordu.|On live TV, a journalist asked about the cost of cross-border operations.|生放送で記者が越境作戦の費用について質問した。|En directo, un periodista preguntó por el coste de las operaciones transfronterizas.|En direct, un journaliste a demandé le coût des opérations transfrontalières.|Live im Fernsehen fragte ein Journalist nach den Kosten der grenzüberschreitenden Einsätze.
+Rakamları açıkça paylaş|Share the figures openly|数字を率直に公表する|Comparte las cifras abiertamente|Partage les chiffres ouvertement|Die Zahlen offen nennen
+Güvenlik gerekçesiyle ayrıntı verme|Give no details, citing security|安全保障を理由に詳細を伏せる|No des detalles por motivos de seguridad|Ne donne pas de détails, pour raisons de sécurité|Aus Sicherheitsgründen keine Details nennen
+Savunma sanayii projesi|Defense industry project|防衛産業プロジェクト|Proyecto de industria de defensa|Projet d'industrie de défense|Rüstungsprojekt
+Yerli insansız hava aracı projesi için ek bütçe isteniyor.|Extra funding is requested for the domestic drone project.|国産無人機プロジェクトに追加予算が求められている。|Se pide presupuesto adicional para el proyecto de dron nacional.|Un budget supplémentaire est demandé pour le projet de drone national.|Für das heimische Drohnenprojekt wird zusätzliches Geld beantragt.
+Onayla, yerli üretim önceliğimiz|Approve it; domestic production comes first|承認する。国産化が最優先だ|Apruébalo; la producción nacional es prioridad|Approuve ; la production nationale est notre priorité|Genehmigen, heimische Produktion hat Vorrang
+Önce test sonuçlarını görelim|Let's see the test results first|まず試験結果を見よう|Veamos primero los resultados de las pruebas|Voyons d'abord les résultats des essais|Erst die Testergebnisse sehen
+Gece yarısı telefonu|Midnight phone call|真夜中の電話|Llamada de medianoche|Appel de minuit|Anruf um Mitternacht
+Gece yarısı komşu ülkenin lideri seni aradı. Sınırdaki gerginliği düşürmek istiyor.|At midnight the neighboring country's leader called you. He wants to ease tension on the border.|真夜中、隣国の指導者から電話があった。国境の緊張を和らげたいという。|A medianoche te llamó el líder del país vecino. Quiere rebajar la tensión en la frontera.|À minuit, le dirigeant du pays voisin t'a appelé. Il veut apaiser les tensions à la frontière.|Um Mitternacht rief dich der Staatschef des Nachbarlandes an. Er will die Spannungen an der Grenze abbauen.
+Görüşmeyi kabul et, kanal açık kalsın|Accept the talk; keep the channel open|対話を受け入れ、窓口を開いておく|Acepta la conversación; que el canal siga abierto|Accepte l'échange, garde le canal ouvert|Das Gespräch annehmen, den Kanal offen halten
+Önce somut bir adım atsınlar|Let them take a concrete step first|まず具体的な行動を示させる|Que den primero un paso concreto|Qu'ils fassent d'abord un geste concret|Sie sollen zuerst einen konkreten Schritt machen
+Bayram ziyareti|Holiday visit|祝日の訪問|Visita festiva|Visite de fête|Feiertagsbesuch
+Bayramda sınır birliklerini ziyaret ettin ve askerlerle aynı sofraya oturdun.|On the holiday you visited the border units and sat at the same table as the soldiers.|祝日に国境部隊を訪れ、兵士たちと同じ食卓を囲んだ。|En la fiesta visitaste a las unidades fronterizas y te sentaste a la mesa con los soldados.|Pour la fête, tu as rendu visite aux unités frontalières et partagé la table des soldats.|Am Feiertag hast du die Grenzeinheiten besucht und mit den Soldaten an einem Tisch gesessen.
+Kurmay heyetin|Your staff|君の幕僚団|Tu Estado Mayor|Ton état-major|Dein Stab
+Artık koğuşun değil, kurmay heyetin var. Onlarla geçirdiğin zaman stratejini, liderliğini ve birliklerin sana güvenini etkiler.|You no longer have a barracks — you have a staff. Time spent with them shapes your strategy, leadership and your units' trust in you.|もう兵舎ではなく、幕僚団がいる。彼らと過ごす時間が戦略、統率力、部隊からの信頼を左右する。|Ya no tienes barracón, tienes un Estado Mayor. El tiempo con ellos influye en tu estrategia, tu liderazgo y la confianza de tus unidades.|Tu n'as plus de chambrée, tu as un état-major. Le temps passé avec eux influe sur ta stratégie, ton leadership et la confiance de tes unités.|Du hast keine Stube mehr, sondern einen Stab. Die Zeit mit ihm prägt deine Strategie, deine Führung und das Vertrauen deiner Truppen.
+Kurmay etkinlikleri · 1 eylem|Staff activities · 1 action|幕僚との活動 · 行動1|Actividades del Estado Mayor · 1 acción|Activités d'état-major · 1 action|Stabsaktivitäten · 1 Aktion
+Kurmay yemeği|Staff dinner|幕僚との会食|Cena con el Estado Mayor|Dîner d'état-major|Stabsessen
+Birlik ziyareti|Unit visit|部隊訪問|Visita a una unidad|Visite d'unité|Truppenbesuch
+Harp oyunu oturumu|War game session|兵棋演習|Sesión de juego de guerra|Séance de jeu de guerre|Planspielsitzung
+Sabah koşusu|Morning run|朝のランニング|Carrera matinal|Footing du matin|Morgenlauf
+Ruh hali · Liderlik|Mood · Leadership|気分 · 統率|Ánimo · Liderazgo|Moral · Leadership|Stimmung · Führung
+Güven · Ruh hali|Trust · Mood|信頼 · 気分|Confianza · Ánimo|Confiance · Moral|Vertrauen · Stimmung
+Strateji +|Strategy +|戦略 +|Estrategia +|Stratégie +|Strategie +
+Bunu bugün zaten yaptın.|You've already done this today.|今日はもうこれをした。|Ya lo has hecho hoy.|Tu l'as déjà fait aujourd'hui.|Das hast du heute schon gemacht.
+Kurmaylarınla uzun bir akşam yemeği. Masada ilk kez açık açık konuşuldu.|A long dinner with your staff. For the first time, people spoke openly at the table.|幕僚たちとの長い夕食。初めて本音で話し合えた。|Una larga cena con tu Estado Mayor. Por primera vez se habló con franqueza en la mesa.|Un long dîner avec ton état-major. Pour la première fois, on a parlé franchement à table.|Ein langes Abendessen mit deinem Stab. Zum ersten Mal wurde offen gesprochen.
+Habersiz bir birlik ziyareti. Askerlerin gözündeki şaşkınlık ve gurur görülmeye değerdi.|An unannounced unit visit. The surprise and pride in the soldiers' eyes were worth seeing.|抜き打ちの部隊訪問。兵士たちの驚きと誇らしげな目は見ものだった。|Una visita sin avisar a una unidad. La sorpresa y el orgullo en los ojos de los soldados valieron la pena.|Une visite surprise dans une unité. La surprise et la fierté dans les yeux des soldats valaient le détour.|Ein unangekündigter Truppenbesuch. Überraschung und Stolz in den Augen der Soldaten waren es wert.
+Harita masasında üç senaryo oynadınız. Zayıf noktaları önceden gördün.|You played three scenarios at the map table. You spotted the weak points in advance.|作戦地図の上で三つのシナリオを検討した。弱点を事前に見抜けた。|Jugasteis tres escenarios en la mesa de mapas. Viste los puntos débiles de antemano.|Vous avez joué trois scénarios sur la table des cartes. Tu as repéré les points faibles à l'avance.|Am Kartentisch habt ihr drei Szenarien durchgespielt. Du hast die Schwachstellen früh erkannt.
+Muhafız timiyle sabah koşusu. Rütbe değişse de nefes aynı.|A morning run with your guard team. The rank changes, the breathing doesn't.|護衛チームと朝のランニング。階級が変わっても息遣いは同じだ。|Carrera matinal con tu escolta. Cambia el rango, no la respiración.|Footing matinal avec ton équipe de protection. Le grade change, le souffle reste le même.|Morgenlauf mit deinem Begleitschutz. Der Rang ändert sich, der Atem nicht.
+TELSİZ|RADIO|無線|RADIO|RADIO|FUNK
+Emir ver|Give orders|命令する|Dar órdenes|Donner des ordres|Befehle geben
+Hazır|Ready|準備完了|Listo|Prêt|Bereit
+Kullanıldı|Used|使用済み|Usado|Utilisé|Verwendet
+KOMUTAN|COMMANDER|指揮官|COMANDANTE|COMMANDANT|KOMMANDEUR
+TİM|SQUAD|分隊|EQUIPO|ÉQUIPE|TRUPP
+DÜŞMAN|ENEMY|敵|ENEMIGO|ENNEMI|FEIND
+TESLİM OLDU|SURRENDERED|投降|SE RINDIÓ|S'EST RENDU|ERGEBEN
+Moral konuşması|Morale speech|士気演説|Arenga|Discours de motivation|Moralansprache
+Baskı ateşi|Suppressive fire|制圧射撃|Fuego de supresión|Tir de suppression|Niederhaltefeuer
+Yandan dolaş|Flank them|側面へ回り込め|Flanquear|Contourner par le flanc|Flankieren
+Keşif raporu|Recon report|偵察報告|Informe de reconocimiento|Rapport de reconnaissance|Aufklärungsbericht
+Sıhhiye!|Medic!|衛生兵！|¡Sanitario!|Infirmier !|Sanitäter!
+Düşmana: Teslim ol!|To the enemy: Surrender!|敵へ：投降せよ！|Al enemigo: ¡Ríndanse!|À l'ennemi : Rendez-vous !|An den Feind: Ergebt euch!
+Havan desteği|Mortar support|迫撃砲支援|Apoyo de morteros|Appui mortier|Mörserunterstützung
+Birlik hasarı +%25 · 15 sn|Unit damage +25% · 15 s|部隊の与ダメージ+25% · 15秒|Daño de la unidad +25 % · 15 s|Dégâts des unités +25 % · 15 s|Einheitenschaden +25 % · 15 s
+Düşman ateşi yavaşlar · 10 sn|Enemy fire slows · 10 s|敵の射撃が鈍る · 10秒|El fuego enemigo se ralentiza · 10 s|Le tir ennemi ralentit · 10 s|Feindfeuer verlangsamt · 10 s
+Seçili birlikler hedefi yandan sarar|Selected units close in from the side|選択した部隊が側面から目標を包囲する|Las unidades seleccionadas rodean el objetivo por el flanco|Les unités sélectionnées encerclent l'objectif par le flanc|Ausgewählte Einheiten umfassen das Ziel von der Seite
+Hedefler işaretlenir · hasar +%15|Targets marked · damage +15%|目標をマーク · ダメージ+15%|Objetivos marcados · daño +15 %|Cibles marquées · dégâts +15 %|Ziele markiert · Schaden +15 %
+Birliklere %25 can · 1 kez|Units +25% health · once|部隊の体力+25% · 1回|Unidades +25 % de vida · 1 vez|Unités +25 % de vie · 1 fois|Einheiten +25 % Leben · einmal
+Zayıflamış düşman teslim olabilir|Weakened enemies may surrender|弱った敵が投降することがある|Los enemigos debilitados pueden rendirse|Les ennemis affaiblis peuvent se rendre|Geschwächte Feinde können sich ergeben
+Tim hasarı +%60 · 15 sn|Squad damage +60% · 15 s|分隊の与ダメージ+60% · 15秒|Daño del equipo +60 % · 15 s|Dégâts de l'équipe +60 % · 15 s|Truppschaden +60 % · 15 s
+Hattaki düşmanlara üç atım · hat başına 1|Three rounds on the enemy line · once per line|前線の敵に3発 · 各戦線1回|Tres disparos sobre la línea enemiga · 1 por línea|Trois obus sur la ligne ennemie · 1 par ligne|Drei Schuss auf die feindliche Linie · einmal pro Linie
+Can +40 · 1 kez|Health +40 · once|体力+40 · 1回|Vida +40 · 1 vez|Vie +40 · 1 fois|Leben +40 · einmal
+Herkes beni dinlesin! Bu hattı geri vermiyoruz. Yanınızdayım!|Everyone listen! We are not giving up this line. I'm right here with you!|全員聞け！この戦線は渡さない。俺はお前たちと共にいる！|¡Escuchadme todos! No vamos a ceder esta línea. ¡Estoy con vosotros!|Écoutez-moi tous ! On ne cède pas cette ligne. Je suis avec vous !|Alle herhören! Diese Linie geben wir nicht her. Ich bin bei euch!
+Emredersiniz komutanım! Sonuna kadar!|Yes, sir! To the very end!|了解しました！最後まで！|¡A sus órdenes, mi comandante! ¡Hasta el final!|À vos ordres, mon commandant ! Jusqu'au bout !|Jawohl! Bis zum Ende!
+Tüm birlikler, hedefe baskı ateşi! Başlarını kaldırmasınlar!|All units, suppressive fire on the target! Keep their heads down!|全部隊、目標に制圧射撃！頭を上げさせるな！|¡Todas las unidades, fuego de supresión sobre el objetivo! ¡Que no levanten la cabeza!|Toutes les unités, tir de suppression sur l'objectif ! Qu'ils ne relèvent pas la tête !|Alle Einheiten, Niederhaltefeuer aufs Ziel! Köpfe unten halten!
+Anlaşıldı, baskı ateşi açılıyor!|Copy, opening suppressive fire!|了解、制圧射撃開始！|¡Recibido, abrimos fuego de supresión!|Bien reçu, tir de suppression !|Verstanden, Niederhaltefeuer eröffnet!
+Seçili birlikler yandan dolaşsın, hedefi yandan sarın!|Selected units, go around and hit the target from the flank!|選択した部隊は回り込み、側面から目標を包囲しろ！|¡Unidades seleccionadas, rodead y atacad el objetivo por el flanco!|Unités sélectionnées, contournez et prenez l'objectif par le flanc !|Ausgewählte Einheiten, umgehen und das Ziel von der Flanke fassen!
+Anlaşıldı, yan tarafa kayıyoruz.|Copy, moving to the flank.|了解、側面へ移動する。|Recibido, nos desplazamos al flanco.|Bien reçu, on se déplace sur le flanc.|Verstanden, wir weichen zur Flanke aus.
+Keşif, hedeflerin yerini teyit edin!|Recon, confirm the target positions!|偵察班、目標位置を確認せよ！|¡Reconocimiento, confirmad la posición de los objetivos!|Reconnaissance, confirmez la position des cibles !|Aufklärung, Zielpositionen bestätigen!
+Hedefler işaretlendi komutanım, koordinatlar sizde.|Targets marked, sir; you have the coordinates.|目標をマークしました。座標を送ります。|Objetivos marcados, mi comandante; tiene las coordenadas.|Cibles marquées, mon commandant, vous avez les coordonnées.|Ziele markiert, die Koordinaten haben Sie.
+Sıhhiye! Yaralıları hemen geri taşıyın!|Medic! Get the wounded back now!|衛生兵！負傷者をすぐ後方へ運べ！|¡Sanitario! ¡Llevad a los heridos atrás ya!|Infirmier ! Évacuez les blessés tout de suite !|Sanitäter! Verwundete sofort nach hinten!
+Sıhhiye yolda, yaralılar toplanıyor.|Medic on the way, gathering the wounded.|衛生兵が向かっている。負傷者を収容中。|El sanitario va en camino, recogiendo a los heridos.|L'infirmier arrive, on regroupe les blessés.|Sanitäter unterwegs, Verwundete werden gesammelt.
+Havan ekibi, önümüzdeki hatta üç atım ateş!|Mortar team, three rounds on the line ahead!|迫撃砲班、前方の戦線に3発撃て！|¡Equipo de morteros, tres disparos sobre la línea de delante!|Équipe mortier, trois obus sur la ligne devant nous !|Mörsertrupp, drei Schuss auf die Linie vor uns!
+Anlaşıldı, mermiler yolda!|Copy, rounds on the way!|了解、弾着まもなく！|¡Recibido, proyectiles en camino!|Bien reçu, obus en route !|Verstanden, Schuss unterwegs!
+Düşman birliklerine! Kuşatıldınız, silahları bırakın!|To the enemy units! You are surrounded, lay down your arms!|敵部隊に告ぐ！包囲されている、武器を捨てろ！|¡A las unidades enemigas! ¡Estáis rodeados, deponed las armas!|Aux unités ennemies ! Vous êtes encerclés, déposez les armes !|An die feindlichen Einheiten! Ihr seid umzingelt, legt die Waffen nieder!
+Ateş etmeyin! Teslim oluyoruz!|Don't shoot! We surrender!|撃つな！投降する！|¡No disparen! ¡Nos rendimos!|Ne tirez pas ! On se rend !|Nicht schießen! Wir ergeben uns!
+Teslim olmayacağız!|We will not surrender!|投降などしない！|¡No nos rendiremos!|Nous ne nous rendrons pas !|Wir ergeben uns nicht!
+{} açıkları|Off $1|$1沖|Frente a $1|Au large de $1|Vor $1
+{} kıyıları|$1 coast|$1沿岸|Costa de $1|Côtes de $1|Küste von $1
+`);
+
+/* ---------- 5) YENİ HİKÂYELER: Sınır Ötesi ve Son Hücre ---------- */
+(function(){
+ try{TALEIMG56.sinir='cover attack brief outpost heli ridge valley fire cave tunnel drone dawn flag';TALEIMG56.teror='cover room desk night city van podium press attack flag';
+  ['sinir','teror'].forEach(id=>TALEIMG56[id].split(' ').forEach(k=>TALESET56.add(id+'_'+k)))}catch(e){}
+ /* yeni hikâyeler listenin başına */
+ try{const nw=TALES.filter(t=>t.isNew);for(let i=nw.length-1;i>=0;i--){TALES.splice(TALES.indexOf(nw[i]),1);TALES.unshift(nw[i])}}catch(e){}
+ /* elle oynanan çatışmalar */
+ try{
+  FIGHT61.sinir={
+   b2:{0:{ti:'Ambar baskını',d:'Gece yarısı köyün üst mahallesindeki ambara giriyorsun. Nöbetçileri sustur, cephaneliği ele geçir. Sivillere zarar gelmesin.',arena:'yerleske',allies:3,cv:{p:.65,ok:{istihbarat:10,moral:8},no:{moral:-10,sivil:-6}},
+       q:[['rifle','kneel','rifle'],['rifle','rpg','kneel','truck']],sn:['Köy yolu','Ambar'],
+       w:'Nöbetçiler tek kurşun sesi köye yayılmadan susturuldu. Ambar senin elinde.',l:'Çatışma uzadı, köy uyandı. Bir kamyon ambarın arka kapısından kaçtı.'}},
+   c1:{0:{ti:'Kartal Yuvası',d:'Mağaranın içi dar ve karanlık. Timinle tünelleri temizle, esirin tutulduğu odaya ulaş.',arena:'tunel',allies:3,cv:{p:.6,ok:{moral:10,istihbarat:6},no:{moral:-12}},
+       q:[['rifle','kneel','rifle'],['rifle','rpg','rifle','kneel']],sn:['Mağara ağzı','Derin tüneller'],
+       w:'Tüneller temizlendi. Yan odanın kapısı açıldığında zincirli adam başını kaldırdı.',l:'Tünellerde ilerlemek çok uzun sürdü. Yan odaya vardığınızda geç kalmıştınız.'}},
+   e1:{0:{ti:'İniş bölgesi',d:'Helikopterler yirmi dakika uzakta. Vadiden çıkan militanlara karşı sırtı tut. Kimse geride kalmayacak.',arena:'dag',allies:4,tier:2,cv:{p:.6,ok:{moral:10},no:{moral:-14}},
+       q:[['rifle','kneel','rifle','truck'],['rifle','rpg','kneel','rifle','truck']],sn:['Sırt','İniş bölgesi'],
+       w:'Sırt tutuldu. Helikopterler indiğinde son militan grubu vadiye çekiliyordu.',l:'Sırt tutuldu ama bedeli ağır oldu. Son helikoptere biri sedyeyle bindi.'}}};
+  FIGHT61.teror={
+   w1:{0:{ti:'C Blok baskını',d:'Saat 04.00. Burak\'ın timiyle üçüncü kata çıkıyorsun. Hücreyi etkisiz hale getir, kimse kaçmasın.',arena:'sehir',allies:3,cv:{p:.62,ok:{iz:10,tim:8},no:{tim:-12,halk:-6}},
+       q:[['rifle','kneel','rifle'],['rifle','rpg','kneel','rifle']],sn:['Merdiven boşluğu','Üçüncü kat'],
+       w:'Kapı on saniyede açıldı. Hücre silahlarına uzanamadan yerdeydi.',l:'Kapıya kurulu tuzak patladı. Çatışma uzadı, iki polis yaralandı.'}},
+   x1:{0:{ti:'Kontrol noktası',d:'Beyaz minibüs meydana dört dakika uzakta. Kontrol noktasında Burak\'ın timiyle aracı durdur.',arena:'sehir',allies:2,tier:2,cv:{p:.65,ok:{tim:10,halk:6},no:{halk:-14}},
+       q:[['rifle','truck','rifle'],['rifle','rpg','truck','kneel']],sn:['Çevre yolu','Kontrol noktası'],
+       w:'Minibüs kontrol noktasının yüz metre önünde durduruldu. Meydan hiçbir şey fark etmedi.',l:'Minibüs bariyeri yarıp geçti. Keskin nişancılar son anda ateş açtı.'}}};
+  if(typeof fight61Patch==='function')fight61Patch();
+ }catch(e){}
+ /* "YENİ" etiketi: hikâye kartlarında */
+ const NEWID=()=>TALES.filter(t=>t.isNew).map(t=>t.id);
+ function badge(){try{NEWID().forEach(id=>document.querySelectorAll(`[data-a="tale"][data-v="${id}"]`).forEach(b=>{if(b.querySelector('.new71'))return;const s=document.createElement('span');s.className='new71';s.textContent=rdT71('YENİ');b.appendChild(s)}))}catch(e){}}
+ {const _r=render;render=function(){const r=_r.apply(this,arguments);badge();return r}}
+ /* bir kerelik duyuru */
+ window.newTales71=function(){try{if(localStorage.getItem('by_nt71'))return true;if(typeof pushModal!=='function')return true;localStorage.setItem('by_nt71','1');
+  const pk=typeof hasStory32==='function'&&hasStory32();
+  pushModal({k:'Hikâye modu',ti:'İki yeni hikâye geldi',art:`<div class="nt71">${['sinir','teror'].map(id=>`<img src="img/t/t_${id}_cover.webp" alt="">`).join('')}</div>`,
+   body:`<p><b>Sınır Ötesi:</b> Sınır kasabasına roket yağdı. Komando taburuyla sınırı geç, dağdaki mağarada tutulan esiri kurtar.</p><p><b>Son Hücre:</b> Bayram sabahına üç gün var. Şehirdeki terör hücresini bul ve saldırıyı önle.</p><p class="small muted">${pk?'Hikâye Paketin olduğu için ikisi de hemen açık.':'Hikâye Paketi ile 6 hikâyenin tamamı açılır.'}</p>`,
+   ch:[{t:pk?'Hemen oyna':'Hikâyelere bak',fn:()=>{try{UI.prev=UI.scr;UI.scr='tales';render()}catch(e){}}},{t:'Daha sonra',fn:()=>{}}]});return true}catch(e){return true}};
+ {const _r2=render;let shown=0,pend=0;render=function(){const r=_r2.apply(this,arguments);try{if(!shown&&!pend&&S&&UI.scr==='game'&&!MO){pend=1;setTimeout(()=>{pend=0;if(!MO&&UI.scr==='game'&&newTales71())shown=1},1500)}}catch(e){}return r}}
+ /* "4 hikâye" yazan yerler */
+ try{const _pl=premList33;premList33=function(){return _pl.apply(this,arguments).map(s=>String(s).replace('4 hikâyenin','6 hikâyenin'))}}catch(e){}
+ try{const _ss=storyShow60;storyShow60=function(){return String(_ss.apply(this,arguments)).replace('4 sinematik hikâye','6 sinematik hikâye')}}catch(e){}
+ try{const s=document.createElement('style');s.textContent=`.new71{position:absolute;top:8px;right:8px;z-index:3;background:#e2bf63;color:#17130a;font:800 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;padding:4px 7px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+ [data-a="tale"]{position:relative}.tposter .new71{top:46px;right:12px}.tcont-r .new71{top:50%;transform:translateY(-50%);right:12px}.nt71{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nt71 img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px}`;document.head.appendChild(s)}catch(e){}
+})();
+i18Add(`
+YENİ|NEW|NEW|NUEVO|NOUVEAU|NEU
+6 hikâye, 23 elle oynanan çatışma|6 stories, 23 battles you play yourself|6つの物語、自分で戦う23の戦闘|6 historias, 23 combates que juegas tú|6 histoires, 23 combats à jouer toi-même|6 Geschichten, 23 selbst gespielte Gefechte
+İki yeni hikâye geldi|Two new stories are here|新しい物語が2つ登場|Llegan dos historias nuevas|Deux nouvelles histoires|Zwei neue Geschichten
+Hikâye modu|Story mode|ストーリーモード|Modo historia|Mode histoire|Story-Modus
+Sınır Ötesi:|Across the Border:|国境の向こう：|Al otro lado de la frontera:|Au-delà de la frontière :|Jenseits der Grenze:
+Son Hücre:|The Last Cell:|最後の細胞：|La última célula:|La dernière cellule :|Die letzte Zelle:
+Sınır kasabasına roket yağdı. Komando taburuyla sınırı geç, dağdaki mağarada tutulan esiri kurtar.|Rockets rained on a border town. Cross the border with your commando battalion and rescue the hostage held in a mountain cave.|国境の町にロケット弾が降り注いだ。コマンド大隊を率いて国境を越え、山の洞窟に囚われた人質を救え。|Cohetes sobre un pueblo fronterizo. Cruza la frontera con tu batallón de comandos y rescata al rehén retenido en una cueva de la montaña.|Des roquettes se sont abattues sur une ville frontalière. Passe la frontière avec ton bataillon de commandos et libère l'otage retenu dans une grotte.|Raketen auf eine Grenzstadt. Überquere mit deinem Kommandobataillon die Grenze und befreie die Geisel aus der Berghöhle.
+Bayram sabahına üç gün var. Şehirdeki terör hücresini bul ve saldırıyı önle.|Three days until the holiday morning. Find the terror cell in the city and stop the attack.|祝日の朝まであと3日。市内のテロ細胞を見つけ、攻撃を阻止せよ。|Faltan tres días para la mañana festiva. Encuentra la célula terrorista en la ciudad y detén el ataque.|Trois jours avant le matin de la fête. Trouve la cellule terroriste en ville et empêche l'attentat.|Drei Tage bis zum Feiertagsmorgen. Finde die Terrorzelle in der Stadt und verhindere den Anschlag.
+Hikâye Paketin olduğu için ikisi de hemen açık.|You own the Story Pack, so both are unlocked right away.|ストーリーパックをお持ちなので、どちらもすぐに遊べます。|Tienes el paquete de historias, así que ambas ya están desbloqueadas.|Tu as le Pack d'histoires : les deux sont déjà débloquées.|Du hast das Story-Paket, beide sind sofort freigeschaltet.
+Hikâye Paketi ile 6 hikâyenin tamamı açılır.|The Story Pack unlocks all 6 stories.|ストーリーパックで全6話が解放されます。|El paquete de historias desbloquea las 6 historias.|Le Pack d'histoires débloque les 6 histoires.|Das Story-Paket schaltet alle 6 Geschichten frei.
+Hemen oyna|Play now|今すぐ遊ぶ|Jugar ahora|Jouer maintenant|Jetzt spielen
+Hikâyelere bak|See the stories|物語を見る|Ver las historias|Voir les histoires|Geschichten ansehen
+6 hikâyenin tamamı|All 6 stories|6つの物語すべて|Las 6 historias|Les 6 histoires|Alle 6 Geschichten
+Hikâye Paketi dahil: 6 hikâyenin tamamı|Story Pack included: all 6 stories|ストーリーパック込み：全6話|Incluye el paquete de historias: las 6 historias|Pack d'histoires inclus : les 6 histoires|Story-Paket inklusive: alle 6 Geschichten
+6 sinematik hikâye · elle oynanan 3D çatışmalar · Hikâye Paketi ile|6 cinematic stories · hands-on 3D battles · with the Story Pack|6つのシネマティックな物語 · 手動で戦う3D戦闘 · ストーリーパックで|6 historias cinematográficas · combates 3D manuales · con el paquete de historias|6 histoires cinématiques · combats 3D jouables · avec le Pack d'histoires|6 filmische Geschichten · selbst gespielte 3D-Gefechte · mit dem Story-Paket
+Ambar baskını|Barn raid|納屋への急襲|Asalto al granero|Raid sur la grange|Überfall auf die Scheune
+Gece yarısı köyün üst mahallesindeki ambara giriyorsun. Nöbetçileri sustur, cephaneliği ele geçir. Sivillere zarar gelmesin.|At midnight you move on the barn in the upper village. Silence the guards and seize the arms cache. No harm to civilians.|深夜、村の上手にある納屋に突入する。見張りを黙らせ、武器庫を押さえろ。民間人に危害を加えるな。|A medianoche entras en el granero de la parte alta del pueblo. Neutraliza a los guardias y toma el arsenal. Sin daños a civiles.|À minuit, tu entres dans la grange du haut du village. Neutralise les gardes et saisis l'arsenal. Aucun civil ne doit être blessé.|Um Mitternacht dringst du in die Scheune im oberen Dorf ein. Schalte die Wachen aus und sichere das Waffenlager. Keine Zivilisten verletzen.
+Köy yolu|Village road|村道|Camino del pueblo|Route du village|Dorfweg
+Ambar|Barn|納屋|Granero|Grange|Scheune
+Nöbetçiler tek kurşun sesi köye yayılmadan susturuldu. Ambar senin elinde.|The guards were silenced before a single shot echoed through the village. The barn is yours.|銃声が村に響く前に見張りは制圧された。納屋は君のものだ。|Los guardias cayeron antes de que un solo disparo resonara en el pueblo. El granero es tuyo.|Les gardes ont été neutralisés avant qu'un seul coup de feu ne résonne. La grange est à toi.|Die Wachen waren ausgeschaltet, bevor ein Schuss durchs Dorf hallte. Die Scheune gehört dir.
+Çatışma uzadı, köy uyandı. Bir kamyon ambarın arka kapısından kaçtı.|The fight dragged on and the village woke up. A truck escaped through the barn's back door.|戦闘が長引き、村が目を覚ました。トラックが納屋の裏口から逃げた。|El combate se alargó y el pueblo despertó. Un camión huyó por la puerta trasera del granero.|Le combat s'est éternisé et le village s'est réveillé. Un camion s'est enfui par l'arrière de la grange.|Das Gefecht zog sich hin, das Dorf erwachte. Ein Lkw floh durch das Hintertor der Scheune.
+Kartal Yuvası|Eagle's Nest|鷲の巣|Nido del Águila|Nid d'Aigle|Adlerhorst
+Mağaranın içi dar ve karanlık. Timinle tünelleri temizle, esirin tutulduğu odaya ulaş.|The cave is narrow and dark. Clear the tunnels with your team and reach the room where the hostage is held.|洞窟は狭く暗い。チームと共にトンネルを制圧し、人質のいる部屋にたどり着け。|La cueva es estrecha y oscura. Limpia los túneles con tu equipo y llega a la sala del rehén.|La grotte est étroite et sombre. Nettoie les tunnels avec ton équipe et atteins la salle de l'otage.|Die Höhle ist eng und dunkel. Säubere mit deinem Trupp die Tunnel und erreiche den Raum der Geisel.
+Mağara ağzı|Cave mouth|洞窟の入口|Boca de la cueva|Entrée de la grotte|Höhleneingang
+Derin tüneller|Deep tunnels|奥のトンネル|Túneles profundos|Tunnels profonds|Tiefe Tunnel
+Tüneller temizlendi. Yan odanın kapısı açıldığında zincirli adam başını kaldırdı.|The tunnels are clear. When the side room's door opened, the chained man raised his head.|トンネルは制圧された。脇部屋の扉が開くと、鎖につながれた男が顔を上げた。|Túneles despejados. Al abrirse la puerta lateral, el hombre encadenado levantó la cabeza.|Les tunnels sont nettoyés. Quand la porte s'est ouverte, l'homme enchaîné a levé la tête.|Die Tunnel sind frei. Als die Tür aufging, hob der Angekettete den Kopf.
+Tünellerde ilerlemek çok uzun sürdü. Yan odaya vardığınızda geç kalmıştınız.|Moving through the tunnels took too long. By the time you reached the side room, you were too late.|トンネルの前進に時間がかかりすぎた。脇部屋に着いた時には遅すぎた。|Avanzar por los túneles llevó demasiado. Cuando llegasteis a la sala, era tarde.|La progression dans les tunnels a pris trop de temps. Arrivés à la salle, il était trop tard.|Der Vorstoß durch die Tunnel dauerte zu lange. Als ihr ankamt, war es zu spät.
+İniş bölgesi|Landing zone|着陸地点|Zona de aterrizaje|Zone d'atterrissage|Landezone
+Helikopterler yirmi dakika uzakta. Vadiden çıkan militanlara karşı sırtı tut. Kimse geride kalmayacak.|The helicopters are twenty minutes out. Hold the ridge against the militants climbing from the valley. No one gets left behind.|ヘリは20分後に到着する。谷から登ってくる武装勢力から尾根を守れ。誰も置き去りにしない。|Los helicópteros están a veinte minutos. Mantén la cresta frente a los milicianos que suben del valle. Nadie se queda atrás.|Les hélicoptères sont à vingt minutes. Tiens la crête face aux militants qui montent de la vallée. Personne ne reste derrière.|Die Hubschrauber sind zwanzig Minuten entfernt. Halte den Kamm gegen die Kämpfer aus dem Tal. Niemand bleibt zurück.
+Sırt|Ridge|尾根|Cresta|Crête|Bergkamm
+Sırt tutuldu. Helikopterler indiğinde son militan grubu vadiye çekiliyordu.|The ridge held. When the helicopters landed, the last militants were falling back into the valley.|尾根は守られた。ヘリが着陸した時、最後の武装集団は谷へ退いていた。|La cresta resistió. Cuando aterrizaron los helicópteros, los últimos milicianos se retiraban al valle.|La crête a tenu. À l'atterrissage, les derniers militants se repliaient dans la vallée.|Der Kamm hielt. Als die Hubschrauber landeten, zogen sich die letzten Kämpfer ins Tal zurück.
+Sırt tutuldu ama bedeli ağır oldu. Son helikoptere biri sedyeyle bindi.|The ridge held, but at a heavy price. Someone boarded the last helicopter on a stretcher.|尾根は守られたが、代償は大きかった。最後のヘリには担架で運ばれる者がいた。|La cresta resistió, pero a un alto precio. Alguien subió al último helicóptero en camilla.|La crête a tenu, mais à un prix lourd. Quelqu'un est monté dans le dernier hélicoptère sur une civière.|Der Kamm hielt, aber zu einem hohen Preis. Jemand wurde auf einer Trage in den letzten Hubschrauber gebracht.
+C Blok baskını|Block C raid|C棟への急襲|Asalto al bloque C|Assaut du bloc C|Zugriff auf Block C
+Saat 04.00. Burak'ın timiyle üçüncü kata çıkıyorsun. Hücreyi etkisiz hale getir, kimse kaçmasın.|04:00. You climb to the third floor with Burak's team. Neutralize the cell; nobody escapes.|午前4時。ブラクのチームと3階へ上がる。細胞を制圧し、誰も逃がすな。|04:00. Subes al tercer piso con el equipo de Burak. Neutraliza la célula; que nadie escape.|4 h 00. Tu montes au troisième étage avec l'équipe de Burak. Neutralise la cellule, personne ne s'échappe.|04:00 Uhr. Mit Buraks Trupp steigst du in den dritten Stock. Schalte die Zelle aus, niemand entkommt.
+Merdiven boşluğu|Stairwell|階段|Hueco de la escalera|Cage d'escalier|Treppenhaus
+Üçüncü kat|Third floor|3階|Tercer piso|Troisième étage|Dritter Stock
+Kapı on saniyede açıldı. Hücre silahlarına uzanamadan yerdeydi.|The door was open in ten seconds. The cell was on the floor before reaching their weapons.|扉は10秒で開いた。細胞は武器に手を伸ばす前に制圧された。|La puerta se abrió en diez segundos. La célula cayó antes de alcanzar sus armas.|La porte a cédé en dix secondes. La cellule était au sol avant d'atteindre ses armes.|Die Tür war in zehn Sekunden offen. Die Zelle lag am Boden, bevor sie an ihre Waffen kam.
+Kapıya kurulu tuzak patladı. Çatışma uzadı, iki polis yaralandı.|A trap rigged on the door went off. The fight dragged on; two officers were wounded.|扉の罠が爆発した。戦闘は長引き、警官2人が負傷した。|Estalló una trampa en la puerta. El combate se alargó; dos agentes resultaron heridos.|Un piège sur la porte a explosé. Le combat s'est prolongé, deux policiers blessés.|Eine Falle an der Tür explodierte. Das Gefecht zog sich hin, zwei Polizisten wurden verletzt.
+Kontrol noktası|Checkpoint|検問所|Control|Point de contrôle|Kontrollpunkt
+Beyaz minibüs meydana dört dakika uzakta. Kontrol noktasında Burak'ın timiyle aracı durdur.|The white minibus is four minutes from the square. Stop it at the checkpoint with Burak's team.|白いミニバスは広場まであと4分。ブラクのチームと検問所で車両を止めろ。|El minibús blanco está a cuatro minutos de la plaza. Detenlo en el control con el equipo de Burak.|Le minibus blanc est à quatre minutes de la place. Arrête-le au point de contrôle avec l'équipe de Burak.|Der weiße Kleinbus ist vier Minuten vom Platz entfernt. Stoppe ihn mit Buraks Trupp am Kontrollpunkt.
+Çevre yolu|Ring road|環状道路|Circunvalación|Périphérique|Ringstraße
+Minibüs kontrol noktasının yüz metre önünde durduruldu. Meydan hiçbir şey fark etmedi.|The minibus was stopped a hundred meters before the checkpoint. The square noticed nothing.|ミニバスは検問所の100メートル手前で止められた。広場は何も気づかなかった。|El minibús fue detenido cien metros antes del control. La plaza no notó nada.|Le minibus a été arrêté cent mètres avant le point de contrôle. La place n'a rien remarqué.|Der Kleinbus wurde hundert Meter vor dem Kontrollpunkt gestoppt. Der Platz bemerkte nichts.
+Minibüs bariyeri yarıp geçti. Keskin nişancılar son anda ateş açtı.|The minibus crashed through the barrier. The snipers opened fire at the last moment.|ミニバスはバリアを突破した。狙撃手が最後の瞬間に発砲した。|El minibús rompió la barrera. Los francotiradores abrieron fuego en el último momento.|Le minibus a forcé la barrière. Les tireurs d'élite ont ouvert le feu au dernier moment.|Der Kleinbus durchbrach die Schranke. Die Scharfschützen feuerten im letzten Moment.
+`);
+
 /* ============ OLAY BAĞLAMA ============ */
 const A={
  new(){UI.scr='story';UI.d=newDraft();S=null;render()},

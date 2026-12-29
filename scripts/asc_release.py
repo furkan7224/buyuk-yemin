@@ -15,15 +15,21 @@ BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("Sıralama ve performans güncellemesi\n"
-           "• Mareşal ve Büyükamiral puanları artık 18.999'da durmuyor: kazandığın her zafer ve yükseldiğin her makam puanını artırmaya devam eder.\n"
-           "• Eşit puanda o puana ilk ulaşan önde kalır.\n"
-           "• Arka plandayken ve reklam açıkken daha az pil ve işlemci kullanımı.\n"
+    'tr': ("İki yeni hikâye ve harekâtta telsiz\n"
+           "• Yeni hikâye: Sınır Ötesi. Sınır kasabasına roket yağdı; komando taburuyla sınırı geç, dağdaki mağarada tutulan esiri kurtar.\n"
+           "• Yeni hikâye: Son Hücre. Bayram sabahına üç gün var; şehirdeki terör hücresini bul ve saldırıyı önle.\n"
+           "• Hikâye Paketi'ni daha önce alanlar için iki hikâye de ücretsiz açık.\n"
+           "• Telsiz: taktik kumandada ve 3D çatışmada birliğine telsizden emir ver. Moral konuşması, baskı ateşi, yandan dolaşma, sıhhiye, havan desteği ve teslim çağrısı.\n"
+           "• Rütbe yükseldikçe olaylar değişiyor: general ve devlet zirvesinde artık koğuş olayları yok; kurmay heyeti, kabine krizleri, zirveler ve yeni kararlar var.\n"
+           "• Deniz Kuvvetleri harekâtları artık kıyı şehirlerinde geçiyor. Harekâtlar daha az tekrar ediyor.\n"
            "• Hata düzeltmeleri ve iyileştirmeler."),
-    'en-US': ("Leaderboard and performance update\n"
-              "• Marshal and Grand Admiral scores no longer stop at 18,999: every victory and every office you rise to keeps adding points.\n"
-              "• On equal scores, whoever reached it first stays ahead.\n"
-              "• Lower battery and CPU use in the background and while ads are shown.\n"
+    'en-US': ("Two new stories and radio orders\n"
+              "• New story: Across the Border. Rockets hit a border town; cross the border with your commando battalion and rescue the hostage held in a mountain cave.\n"
+              "• New story: The Last Cell. Three days to the holiday morning; find the terror cell in the city and stop the attack.\n"
+              "• Free for everyone who already owns the Story Pack.\n"
+              "• Radio: give your units orders by radio in tactical command and 3D battles. Morale speech, suppressive fire, flanking, medic, mortar support and calls to surrender.\n"
+              "• Events now change with your rank: no more barracks events as a general or head of state; staff, cabinet crises, summits and new decisions instead.\n"
+              "• Navy operations now take place in coastal cities. Operations repeat less often.\n"
               "• Bug fixes and improvements."),
 }
 
