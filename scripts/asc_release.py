@@ -348,7 +348,7 @@ NEW_IAP = {
                       'es-ES': ('Premium · Recluta', 'Premium con 20% de descuento las primeras 48 h'),
                       'fr-FR': ('Premium · Recrue', 'Premium à -20 % pendant tes 48 premières heures'),
                       'de-DE': ('Premium · Rekrut', 'Premium 20 % günstiger in den ersten 48 Std.')}},
-    'hikaye_ind': {'ref': 'Hikaye Paketi Yeni Asker Indirimi', 'type': 'NON_CONSUMABLE', 'price': '79.99',
+    'hikaye_ind': {'ref': 'Hikaye Paketi Yeni Asker Indirimi', 'type': 'NON_CONSUMABLE', 'price': '159.99',
               'note': ('New-recruit price of the Story Pack (one-time, non-consumable, 20% below the regular Story Pack product). It is offered only during the first 48 hours '
                        'after install, in a "YENİ ASKER İNDİRİMİ" card at the top of the Store and on the Headquarters screen, with a visible countdown. '
                        'It unlocks exactly the same four stories as the regular Story Pack and can be restored with "Satın alımları geri yükle".'),
@@ -381,7 +381,7 @@ NEW_IAP = {
                       'es-ES': ('Premium · Recluta', 'Premium con 30% de descuento las primeras 48 h'),
                       'fr-FR': ('Premium · Recrue', 'Premium à -30 % pendant tes 48 premières heures'),
                       'de-DE': ('Premium · Rekrut', 'Premium 30 % günstiger in den ersten 48 Std.')}},
-    'hikaye_yeni': {'ref': 'Hikaye Paketi Yeni Asker 30', 'type': 'NON_CONSUMABLE', 'price': '69.99',
+    'hikaye_yeni': {'ref': 'Hikaye Paketi Yeni Asker 30', 'type': 'NON_CONSUMABLE', 'price': '139.99',
               'note': ('New-recruit price of the Story Pack (one-time, non-consumable, 30% below the regular Story Pack product). It is offered only during the first 48 hours '
                        'after install, in a "YENİ ASKER İNDİRİMİ" card at the top of the Store and on the Headquarters screen, with a visible countdown. '
                        'It unlocks exactly the same four stories as the regular Story Pack and can be restored with "Satın alımları geri yükle".'),
@@ -416,7 +416,8 @@ def _pp(iid, price):
 # Yılbaşı kampanyası 1.1.18: mağaza fiyatı DEĞİŞMEZ (%50 planı iptal; %20 indirim oyunda premium_ind/hikaye_ind ile).
 # fiyatplan yalnızca KMP_IPTAL=1 ile eski fiyatlara sıfırlama için kalır.
 FIYAT_PLAN = {}
-FIYAT_HEMEN = {}
+# 1.1.27: Hikâye Paketi 6 hikâyeye çıktı → ₺199,99 (indirimli %20 ve yeni asker %30 aynı oranda)
+FIYAT_HEMEN = {'hikaye': '199.99', 'hikaye_ind': '159.99', 'hikaye_yeni': '139.99'}
 KMP_BAS, KMP_BIT = os.environ.get('KMP_BAS', '2026-12-18'), os.environ.get('KMP_BIT', '2027-01-01')
 
 

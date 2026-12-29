@@ -1,4 +1,4 @@
-const P32=k=>{try{if(typeof price33==='function')return price33(k)}catch(e){}return({story:'₺99,99',premium:'₺299,99'})[k]};
+const P32=k=>{try{if(typeof price33==='function')return price33(k)}catch(e){}return({story:'₺199,99',premium:'₺299,99'})[k]};
 /* =====================================================================
    v32 · HİKÂYE MODU MOTORU
    Hikâyeler TALES dizisine registerTale() ile eklenir.

@@ -26,7 +26,7 @@ function cdd69(ms) { ms = Math.max(0, ms); const d = Math.floor(ms / 864e5); ret
 PID33.premiumN = B69 + 'premium_yeni';
 PID33.storyN = B69 + 'hikaye_yeni';
 PROD33.premiumN = {ti: 'Premium', price: '₺209,99', type: 'non'};
-PROD33.storyN = {ti: 'Hikâye Paketi', price: '₺69,99', type: 'non'};
+PROD33.storyN = {ti: 'Hikâye Paketi', price: '₺139,99', type: 'non'};
 function newLeft69() { return first47() + 48 * 36e5 - Date.now() }
 /* %30 ürünleri: ilk 48 saat + (uygulamada) mağaza fiyatı gelmiş olmalı; yoksa eski %20 ürünleri kullanılır */
 function new30_69() {

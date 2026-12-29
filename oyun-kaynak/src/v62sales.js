@@ -13,7 +13,7 @@
 PID33.premiumI = 'com.gulergamestudios.buyukyemin.premium_ind';
 PID33.storyI = 'com.gulergamestudios.buyukyemin.hikaye_ind';
 PROD33.premiumI = {ti: 'Premium', price: '₺239,99', type: 'non'};
-PROD33.storyI = {ti: 'Hikâye Paketi', price: '₺79,99', type: 'non'};
+PROD33.storyI = {ti: 'Hikâye Paketi', price: '₺159,99', type: 'non'};
 const DISC62 = {h: 48, pct: 20, map: {premium: 'premiumI', story: 'storyI'}};
 function native62() { try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) } catch (e) { return false } }
 function discLeft62() { return first47() + DISC62.h * 36e5 - Date.now() }
