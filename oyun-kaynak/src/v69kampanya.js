@@ -8,10 +8,12 @@
    "start"/"end" (ISO) ile tarihler değiştirilebilir. Dosya yoksa yerleşik tarihler geçerli.
    ===================================================================== */
 const B69 = 'com.gulergamestudios.buyukyemin.';
-const KMP69 = {start: Date.parse('2026-12-18T00:00:00+03:00'), end: Date.parse('2027-01-01T00:00:00+03:00'), on: true, pct: 20};
+const KMP69 = {start: Date.parse('2026-12-18T00:00:00+03:00'), end: Date.parse('2027-01-07T00:00:00+03:00'), on: true, pct: 20};
+/* 1.1.28: Kış Harekâtı Paketi indirimden ayrı, kış boyunca satışta (uzaktan: {"kis":{"end":ISO}}) */
+const KIS69 = {end: Date.parse('2027-03-01T00:00:00+03:00')};
 /* uzaktan ayar (önbellekli) */
 (function () {
-  const ap = j => { try { const y = j && j.yilbasi; if (!y) return; if (y.on === false) KMP69.on = false; else if (y.on === true) KMP69.on = true;
+  const ap = j => { try { const k = j && j.kis; if (k) { const ke = Date.parse(k.end || ''); if (ke) KIS69.end = ke } const y = j && j.yilbasi; if (!y) return; if (y.on === false) KMP69.on = false; else if (y.on === true) KMP69.on = true;
     const s = Date.parse(y.start || ''), e = Date.parse(y.end || ''); if (s) KMP69.start = s; if (e) KMP69.end = e } catch (e) {} };
   try { ap(JSON.parse(localStorage.getItem('by_kmp') || 'null')) } catch (e) {}
   try { if (typeof fetch === 'function') fetch('https://furkan7224.github.io/kampanya.json?t=' + Math.floor(Date.now() / 6e5), {cache: 'no-store'})
@@ -20,6 +22,9 @@ const KMP69 = {start: Date.parse('2026-12-18T00:00:00+03:00'), end: Date.parse('
 function plat69() { try { return window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : 'web' } catch (e) { return 'web' } }
 function kmpOn69() { const n = Date.now(); return KMP69.on && n >= KMP69.start && n < KMP69.end }
 function kmpLeft69() { return KMP69.end - Date.now() }
+function kisSaleOn69() { const n = Date.now(); return KMP69.on && n >= KMP69.start && n < Math.max(KIS69.end, KMP69.end) }
+function kisLeft69() { return Math.max(KIS69.end, KMP69.end) - Date.now() }
+setInterval(() => { const els = document.getElementsByClassName('cdk69'); if (!els.length) return; const t = cdd69(kisLeft69()); for (const e of els) e.textContent = t }, 1000);
 function cdd69(ms) { ms = Math.max(0, ms); const d = Math.floor(ms / 864e5); return (d ? d + ' gün ' : '') + cd62(ms - d * 864e5) }
 
 /* ---------- 0) YENİ ASKER İNDİRİMİ: ilk 48 saat %30 (premium_yeni, hikaye_yeni) ---------- */
@@ -71,7 +76,7 @@ setInterval(() => { const els = document.getElementsByClassName('cd30'); if (!el
   if (disc62('story')) rows.push(`<button class="d62-r" data-a="buy" data-v="story"><span class="d62-n">Hikâye Paketi</span><s>${esc(basePrice62('story'))}</s><b>${esc(price33('story'))}</b><em>›</em></button>`);
   return `<div class="card d62 k69${where === 'store' ? ' d62s' : ''}"><div class="tpk-shine"></div>
    <div class="d62-h"><span class="d62-b">YILBAŞI İNDİRİMİ</span><span class="d62-t">⏱ <i class="cd69">${cdd69(kmpLeft69())}</i></span></div>
-   <div class="d62-m"><b class="stencil">%20</b><span><b>1 Ocak'a kadar herkese</b><small>Premium ve Hikâye Paketi'nde. 1 Ocak'ta fiyatlar normale döner.</small></span></div>
+   <div class="d62-m"><b class="stencil">%20</b><span><b>Sınırlı süre herkese</b><small>Premium ve Hikâye Paketi'nde. Süre bitince fiyatlar normale döner.</small></span></div>
    ${rows.join('')}</div>`;
 } }
 setInterval(() => { const els = document.getElementsByClassName('cd69'); if (!els.length) return; const t = cdd69(kmpLeft69()); for (const e of els) e.textContent = t; if (kmpLeft69() <= 0) try { render() } catch (e) {} }, 1000);
@@ -92,8 +97,8 @@ if (typeof showOffer62 === 'function') { const _so = showOffer62; showOffer62 = 
     if (disc62('premium')) ch.push({t: `Premium · ${price33('premium')}`, fn: () => go62(k, 'premium')});
     if (disc62('story')) ch.push({t: `Hikâye Paketi · ${price33('story')}`, fn: () => go62(k, 'story')});
     ch.push({t: 'Şimdi değil', fn: () => rest62(k)});
-    return pushModal({k: 'Yılbaşı indirimi', ti: "1 Ocak'a kadar %20 indirim", art: `<div class="d62-art"><b class="stencil">%20</b><span>⏱ <i class="cd69">${cdd69(kmpLeft69())}</i></span></div>`,
-      body: `<p>Yılbaşına özel: Premium ve Hikâye Paketi 1 Ocak'a kadar herkese %20 indirimli. Süre bitince fiyatlar normale döner.</p>
+    return pushModal({k: 'Yılbaşı indirimi', ti: 'Sınırlı süre %20 indirim', art: `<div class="d62-art"><b class="stencil">%20</b><span>⏱ <i class="cd69">${cdd69(kmpLeft69())}</i></span></div>`,
+      body: `<p>Yılbaşına özel: Premium ve Hikâye Paketi kampanya süresince herkese %20 indirimli. Süre bitince fiyatlar normale döner.</p>
       ${disc62('premium') ? `<div class="d62-li"><span>Premium</span><s>${esc(basePrice62('premium'))}</s><b>${esc(price33('premium'))}</b></div>` : ''}
       ${disc62('story') ? `<div class="d62-li"><span>Hikâye Paketi</span><s>${esc(basePrice62('story'))}</s><b>${esc(price33('story'))}</b></div>` : ''}`, ch});
   }
@@ -130,7 +135,7 @@ function kisOwn69() { try { return !!ENT32.kis } catch (e) { return false } }
 function kisOn69() { return kisOwn69() && !ENT32.kisOff }
 window.kisOn69 = kisOn69;
 function pakOk69() {
-  if (kisOwn69() || !kmpOn69()) return false;
+  if (kisOwn69() || !kisSaleOn69()) return false;
   if (plat69() !== 'web') { try { return !!(window.IAPBridge && window.IAPBridge.price(PID33.ylbPak)) } catch (e) { return false } }
   return true;
 }
@@ -145,13 +150,13 @@ function pakGrant69(silent) {
   entSave32();
   cashAdd36(PROD33.ylbPak.cash, '');
   an33('purchase', 'yilbasi_paketi');
-  if (!silent) pushModal({k: 'Yılbaşı Özel Paketi', ti: 'Kış Harekâtı teçhizatın hazır!', art: `<div class="ylb69-art">${kisHero69()}</div>`,
+  if (!silent) pushModal({k: 'Kış Özel Paketi', ti: 'Kış Harekâtı teçhizatın hazır!', art: `<div class="ylb69-art">${kisHero69()}</div>`,
     body: `<p>${money(PROD33.ylbPak.cash)} oyun parası hesabına yattı. ${msg}</p><p>Kış Harekâtı zırh setin profilinde, Kış Kurdu tüfeğin 3D çatışmalarda elinde. Mağaza'dan açıp kapatabilirsin.</p>`});
   try { save33() } catch (e) {} render();
 }
 { const _g = grant33; grant33 = function (k, silent) { if (k === 'ylbPak') return pakGrant69(silent); return _g.apply(this, arguments) } }
 { const _ig = window.IAPGrant; window.IAPGrant = function (k) { if (k === 'ylbPak') { if (!kisOwn69()) pakGrant69(true); return } return _ig(k) } }
-{ const _sb = storeBuy; storeBuy = function (k) { if (k === 'ylbPak' && kisOwn69()) return toast('Yılbaşı Özel Paketi zaten sende.'); return _sb.apply(this, arguments) } }
+{ const _sb = storeBuy; storeBuy = function (k) { if (k === 'ylbPak' && kisOwn69()) return toast('Kış Harekâtı Paketi zaten sende.'); return _sb.apply(this, arguments) } }
 /* afişteki omuz yamasına oyuncunun ülke bayrağı işlenir (gerçek bayrak çizimi; ülke başına bir kez) */
 const KISART69 = {}, KISBUSY69 = {};
 function kisNat69() { try { return (typeof S !== 'undefined' && S && S.nation) || (UI.d && UI.d.nation) || 'TR' } catch (e) { return 'TR' } }
@@ -199,7 +204,7 @@ function segs69(ms) {
   const c = (v, l) => `<span class="sg69"><b>${String(v).padStart(2, '0')}</b><small>${l}</small></span>`;
   return c(d, 'GÜN') + c(h, 'SAAT') + c(m, 'DK') + c(x, 'SN');
 }
-setInterval(() => { const els = document.getElementsByClassName('cdx69'); if (!els.length) return; const t = segs69(kmpLeft69()); for (const e of els) e.innerHTML = t }, 1000);
+setInterval(() => { const els = document.getElementsByClassName('cdx69'); if (!els.length) return; const t = segs69(kisLeft69()); for (const e of els) e.innerHTML = t }, 1000);
 /* ayrı alım değeri (yalnızca TL fiyatlarda, mağaza fiyatlarından hesaplanır) */
 function tl69(s) { const m = /₺\s*([\d.]+,\d{2})/.exec(s || '') || /([\d.]+,\d{2})\s*(?:TL|TRY|₺)/.exec(s || ''); return m ? parseFloat(m[1].replace(/\./g, '').replace(',', '.')) : 0 }
 function val69() {
@@ -215,10 +220,10 @@ function pakCard69() {
   if (!pakOk69()) return '';
   const v = val69(), pr = esc(price33('ylbPak'));
   return `<div class="ylbx69"><div class="card ylb69">
-   <div class="ylb69-rib">YILBAŞI ÖZEL</div>
+   <div class="ylb69-rib">KIŞA ÖZEL</div>
    <div class="kh69 kh69x"><img class="kh69-art" src="${kisArt69(kisNat69())}" alt="" decoding="async"><div class="kh69-snow"></div><div class="kh69-shine"></div><div class="kh69-fade"></div>
-    <div class="kh69-tt"><span class="kh69-k">YILBAŞINA ÖZEL · SINIRLI SÜRE</span><b class="stencil">KIŞ HAREKÂTI</b><span class="kh69-s">Yılbaşı Özel Paketi</span></div></div>
-   <div class="ylb69-cdb"><span class="ylb69-lb">KAMPANYA BİTİMİNE</span><div class="cdx69">${segs69(kmpLeft69())}</div></div>
+    <div class="kh69-tt"><span class="kh69-k">KIŞ DÖNEMİNE ÖZEL · SINIRLI SÜRE</span><b class="stencil">KIŞ HAREKÂTI</b><span class="kh69-s">Kış Özel Paketi</span></div></div>
+   <div class="ylb69-cdb"><span class="ylb69-lb">KAMPANYA BİTİMİNE</span><div class="cdx69">${segs69(kisLeft69())}</div></div>
    <div class="ylb69-grid">
     <div class="yt69"><img src="img/k/${kisPor69()}.webp" alt="" decoding="async"><b>Kış zırh seti</b><small>Kamuflaj, altın işlemeli yelek, gece görüşlü kask</small></div>
     <div class="yt69 gun"><img src="img/g/kis_silah.webp" alt="" decoding="async"><b>Kış Kurdu tüfeği</b><small>3D çatışmalarda elinde</small></div>
@@ -226,7 +231,7 @@ function pakCard69() {
     <div class="yt69 ic"><i>${RANK69}</i><b>1 Terfi Emri</b><small>Bir üst rütbeye</small></div>
    </div>
    ${v ? `<div class="ylb69-val"><span>Oyun parası ve Terfi Emri'ni ayrı alsan</span><s>${v}</s><span class="ylb69-plus">Zırh seti ve tüfek pakette <b>bedava</b> gibi</span></div>` : ''}
-   <p class="ylb69-warn">Bu fırsat yalnızca <b>yılbaşı kampanyası süresince</b> geçerli. Kış Harekâtı teçhizatı ve Kış Kurdu tüfeğini kaçırma!</p>
+   <p class="ylb69-warn">Bu fırsat yalnızca <b>kış dönemi boyunca</b> geçerli. Kış Harekâtı teçhizatı ve Kış Kurdu tüfeğini kaçırma!</p>
    <button class="btn block ylb69-buy" data-a="buy" data-v="ylbPak"><span>HEMEN AL</span><b>${pr}</b></button>
    <small class="pr33-n">Satın aldığında zırh seti ve tüfek kalıcı olarak senin olur.</small></div></div>`;
 }
@@ -234,7 +239,7 @@ function pakCard69() {
 function kisTeaser69() {
   if (!pakOk69()) return '';
   return `<button class="ylbt69" data-a="store33" data-v="p"><span class="ylbt69-img"><img src="${kisArt69(kisNat69())}" alt="" decoding="async"></span>
-   <span class="ylbt69-tx"><span class="ylbt69-k">YILBAŞI ÖZEL · SINIRLI SÜRE</span><b>Kış Harekâtı Paketi</b><small>Zırh seti, Kış Kurdu tüfeği, 200.000 ₺, Terfi Emri</small><span class="ylbt69-cd">⏱ <i class="cd69">${cdd69(kmpLeft69())}</i></span></span>
+   <span class="ylbt69-tx"><span class="ylbt69-k">KIŞ DÖNEMİNE ÖZEL · SINIRLI SÜRE</span><b>Kış Harekâtı Paketi</b><small>Zırh seti, Kış Kurdu tüfeği, 200.000 ₺, Terfi Emri</small><span class="ylbt69-cd">⏱ <i class="cdk69">${cdd69(kisLeft69())}</i></span></span>
    <span class="ylbt69-p">${esc(price33('ylbPak'))}<em>İncele ›</em></span></button>`;
 }
 { const _hq = vHQ; vHQ = function () { return kisTeaser69() + _hq.apply(this, arguments) } }
@@ -274,8 +279,8 @@ Object.assign(A33, {
 /* fırsat döngüsü: kampanyada paket önce */
 if (typeof offerList62 === 'function') { const _ol = offerList62; offerList62 = function (ctx) { const L = _ol.apply(this, arguments) || []; if (pakOk69() && !L.includes('ylbPak')) L.unshift('ylbPak'); return L } }
 if (typeof showOffer62 === 'function') { const _so = showOffer62; showOffer62 = function (k, ctx) {
-  if (k === 'ylbPak') return pushModal({k: 'Yılbaşı Özel', ti: 'Kış Harekâtı Paketi', art: `<div class="ylb69-art">${kisHero69()}</div>`,
-    body: `<p>Kış Harekâtı zırh seti, altın işlemeli <b>Kış Kurdu</b> özel tüfeği, <b>200.000 ₺</b> oyun parası ve <b>1 Terfi Emri</b>.</p><p><b>Sınırlı süre:</b> Bu paket yalnızca yılbaşı kampanyası süresince satışta. Bitmesine <b>${cdd69(kmpLeft69())}</b> kaldı.</p>`,
+  if (k === 'ylbPak') return pushModal({k: 'Kışa Özel', ti: 'Kış Harekâtı Paketi', art: `<div class="ylb69-art">${kisHero69()}</div>`,
+    body: `<p>Kış Harekâtı zırh seti, altın işlemeli <b>Kış Kurdu</b> özel tüfeği, <b>200.000 ₺</b> oyun parası ve <b>1 Terfi Emri</b>.</p><p><b>Sınırlı süre:</b> Bu paket yalnızca kış dönemi boyunca satışta. Bitmesine <b>${cdd69(kisLeft69())}</b> kaldı.</p>`,
     ch: [{t: 'Al · ' + price33('ylbPak'), fn: () => go62('ylbPak', 'ylbPak')}, {t: 'Şimdi değil', fn: () => rest62('ylbPak')}]});
   return _so.apply(this, arguments) } }
 /* portre: kış üniforması ve karlı altın çerçeve */

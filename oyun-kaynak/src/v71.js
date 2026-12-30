@@ -336,6 +336,17 @@ Teslim olmayacağız!|We will not surrender!|投降などしない！|¡No nos r
 })();
 i18Add(`
 YENİ|NEW|NEW|NUEVO|NOUVEAU|NEU
+KIŞA ÖZEL|WINTER SPECIAL|冬季限定|ESPECIAL DE INVIERNO|SPÉCIAL HIVER|WINTER-SPEZIAL
+KIŞ DÖNEMİNE ÖZEL · SINIRLI SÜRE|WINTER SPECIAL · LIMITED TIME|冬季限定・期間限定|ESPECIAL DE INVIERNO · TIEMPO LIMITADO|SPÉCIAL HIVER · DURÉE LIMITÉE|WINTER-SPEZIAL · BEGRENZTE ZEIT
+Kış Özel Paketi|Winter Special Pack|冬季限定パック|Pack especial de invierno|Pack spécial hiver|Winter-Spezialpaket
+Kışa Özel|Winter Special|冬季限定|Especial de invierno|Spécial hiver|Winter-Spezial
+kış dönemi boyunca|throughout the winter|冬の期間中|durante todo el invierno|pendant tout l'hiver|den ganzen Winter über
+Bu paket yalnızca kış dönemi boyunca satışta. Bitmesine|This pack is only on sale throughout the winter. Time left:|このパックは冬の期間中のみ販売。残り|Este paquete solo está a la venta durante el invierno. Quedan|Ce pack n'est en vente que pendant l'hiver. Il reste|Dieses Paket gibt es nur im Winter. Noch
+Sınırlı süre herkese|For everyone, limited time|期間限定で全員に|Para todos, por tiempo limitado|Pour tous, durée limitée|Für alle, begrenzte Zeit
+Premium ve Hikâye Paketi'nde. Süre bitince fiyatlar normale döner.|On Premium and the Story Pack. Prices return to normal when time runs out.|プレミアムとストーリーパックが対象。期間終了後は通常価格に戻ります。|En Premium y el paquete de historias. Al terminar, los precios vuelven a la normalidad.|Sur Premium et le Pack d'histoires. Les prix reviennent à la normale à la fin.|Für Premium und das Story-Paket. Danach gelten wieder normale Preise.
+Sınırlı süre %20 indirim|20% off for a limited time|期間限定20%オフ|20% de descuento por tiempo limitado|-20 % pour une durée limitée|20 % Rabatt für begrenzte Zeit
+Yılbaşına özel: Premium ve Hikâye Paketi kampanya süresince herkese %20 indirimli. Süre bitince fiyatlar normale döner.|New Year special: Premium and the Story Pack are 20% off for everyone during the campaign. Prices return to normal when it ends.|新年限定：キャンペーン期間中、プレミアムとストーリーパックが全員20%オフ。終了後は通常価格に戻ります。|Especial de Año Nuevo: Premium y el paquete de historias con un 20 % de descuento para todos durante la campaña. Después, los precios vuelven a la normalidad.|Spécial Nouvel An : Premium et le Pack d'histoires à -20 % pour tous pendant la campagne. Ensuite, les prix reviennent à la normale.|Neujahrs-Spezial: Premium und das Story-Paket sind während der Aktion für alle 20 % günstiger. Danach gelten wieder normale Preise.
+Kış Harekâtı Paketi zaten sende.|You already own the Winter Operation Pack.|冬季作戦パックはすでに所持しています。|Ya tienes el paquete Operación Invierno.|Tu possèdes déjà le pack Opération Hiver.|Du hast das Winteroperation-Paket bereits.
 6 hikâye, 23 elle oynanan çatışma|6 stories, 23 battles you play yourself|6つの物語、自分で戦う23の戦闘|6 historias, 23 combates que juegas tú|6 histoires, 23 combats à jouer toi-même|6 Geschichten, 23 selbst gespielte Gefechte
 İki yeni hikâye geldi|Two new stories are here|新しい物語が2つ登場|Llegan dos historias nuevas|Deux nouvelles histoires|Zwei neue Geschichten
 Hikâye modu|Story mode|ストーリーモード|Modo historia|Mode histoire|Story-Modus

@@ -15,21 +15,15 @@ BASE = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'status'
 
 WHATS_NEW = {
-    'tr': ("İki yeni hikâye ve harekâtta telsiz\n"
-           "• Yeni hikâye: Sınır Ötesi. Sınır kasabasına roket yağdı; komando taburuyla sınırı geç, dağdaki mağarada tutulan esiri kurtar.\n"
-           "• Yeni hikâye: Son Hücre. Bayram sabahına üç gün var; şehirdeki terör hücresini bul ve saldırıyı önle.\n"
-           "• Hikâye Paketi'ni daha önce alanlar için iki hikâye de ücretsiz açık.\n"
-           "• Telsiz: taktik kumandada ve 3D çatışmada birliğine telsizden emir ver. Moral konuşması, baskı ateşi, yandan dolaşma, sıhhiye, havan desteği ve teslim çağrısı.\n"
-           "• Rütbe yükseldikçe olaylar değişiyor: general ve devlet zirvesinde artık koğuş olayları yok; kurmay heyeti, kabine krizleri, zirveler ve yeni kararlar var.\n"
-           "• Deniz Kuvvetleri harekâtları artık kıyı şehirlerinde geçiyor. Harekâtlar daha az tekrar ediyor.\n"
+    'tr': ("Kış Harekâtı devam ediyor\n"
+           "• Yılbaşı indirimi 6 Ocak'a kadar uzatıldı: Premium ve Hikâye Paketi herkese %20 indirimli.\n"
+           "• Kış Harekâtı Paketi kış boyunca, 1 Mart'a kadar satışta.\n"
+           "• Yeni hikâyeler Sınır Ötesi ve Son Hücre, telsiz emirleri ve rütbeye göre değişen olaylar.\n"
            "• Hata düzeltmeleri ve iyileştirmeler."),
-    'en-US': ("Two new stories and radio orders\n"
-              "• New story: Across the Border. Rockets hit a border town; cross the border with your commando battalion and rescue the hostage held in a mountain cave.\n"
-              "• New story: The Last Cell. Three days to the holiday morning; find the terror cell in the city and stop the attack.\n"
-              "• Free for everyone who already owns the Story Pack.\n"
-              "• Radio: give your units orders by radio in tactical command and 3D battles. Morale speech, suppressive fire, flanking, medic, mortar support and calls to surrender.\n"
-              "• Events now change with your rank: no more barracks events as a general or head of state; staff, cabinet crises, summits and new decisions instead.\n"
-              "• Navy operations now take place in coastal cities. Operations repeat less often.\n"
+    'en-US': ("Winter Operation continues\n"
+              "• The New Year sale is extended to January 6: Premium and the Story Pack are 20% off for everyone.\n"
+              "• The Winter Operation Pack stays on sale all winter, until March 1.\n"
+              "• New stories Across the Border and The Last Cell, radio orders and rank-based events.\n"
               "• Bug fixes and improvements."),
 }
 
